@@ -1,9 +1,9 @@
-import { IACP_CARDS } from './data/iacp.js?v=48bf1e7794';
-import { queue, settings, cards as customCards } from './store.js?v=48bf1e7794';
-import { makePdf, perPage } from './print.js?v=48bf1e7794';
-import { loadImage, renderTrimmed, customBack, TEMPLATES } from './render.js?v=48bf1e7794';
-import { creatorView } from './creator.js?v=48bf1e7794';
-import { h, toast, stepper, FACTIONS } from './ui.js?v=48bf1e7794';
+import { IACP_CARDS } from './data/iacp.js?v=6bca356c18';
+import { queue, settings, cards as customCards } from './store.js?v=6bca356c18';
+import { makePdf, perPage } from './print.js?v=6bca356c18';
+import { loadImage, renderTrimmed, customBack, TEMPLATES } from './render.js?v=6bca356c18';
+import { creatorView } from './creator.js?v=6bca356c18';
+import { h, toast, stepper, FACTIONS } from './ui.js?v=6bca356c18';
 
 const app = document.getElementById('app');
 const BY_ID = new Map(IACP_CARDS.map((c) => [c.id, c]));
@@ -115,7 +115,7 @@ function libraryView() {
     h('section', { class: 'panel' },
       h('div', { class: 'eyebrow' }, 'IA Continuity Project'),
       h('h1', {}, 'Print IACP cards'),
-      h('p', { class: 'muted' }, 'Community cards from the IA Continuity Project, hosted with their permission. Filter the list, add the cards you want, then print them from the Print tab.'),
+      h('p', { class: 'muted' }, 'Community cards from the IA Continuity Project. Filter the list, add the cards you want, then print them from the Print tab.'),
       filterBox),
     h('div', { class: 'result-bar' }, count,
       h('div', { class: 'row' }, h('button', { type: 'button', class: 'btn small', onclick: addAll }, 'Add all shown'))),
