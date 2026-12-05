@@ -58,6 +58,17 @@ const SHOTS = process.env.SHOTS || '';
     ok(fs.statSync(p).size > 50000, `PDF with backs=${mode} is ${Math.round(fs.statSync(p).size / 1024)} KB`);
   }
   if (SHOTS) await page.screenshot({ path: SHOTS + '/print.png', fullPage: true });
+  await page.goto(BASE + '#campaign/maps');
+  await page.waitForSelector('.mission');
+  const all = await page.locator('.mission').count();
+  ok(all === 138, `mission maps lists ${all} missions`);
+  await page.getByRole('button', { name: 'Twin Shadows' }).click();
+  ok((await page.locator('.mission').count()) === 6, 'box filter shows 6 Twin Shadows missions');
+  await page.getByRole('button', { name: 'Clear filters' }).click();
+  await page.fill('input.search', 'brushfire');
+  await page.locator('.mission').first().click();
+  await page.waitForSelector('.map-holder svg');
+  ok(await page.getByText('Fenn Signis').first().isVisible(), 'mission detail shows map and briefing');
   await page.goto(BASE + '#about');
   ok(await page.getByText('IA Continuity Project').first().isVisible(), 'about page credits IACP');
   ok(errors.length === 0, 'no console errors' + (errors.length ? ': ' + errors.join(' | ') : ''));

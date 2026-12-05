@@ -7,7 +7,7 @@
 <meta name="description" content="Fan tool for Star Wars: Imperial Assault. Print IA Continuity Project cards and make your own deployment and command cards.">
 <meta name="theme-color" content="#121726">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/styles.css?v=6bca356c18">
+<link rel="stylesheet" href="css/styles.css?v=b8f714feab">
 <script>
   try { const s = JSON.parse(localStorage.getItem('swia-settings') || '{}'); if (s.theme) document.documentElement.dataset.theme = s.theme; } catch (e) {}
 </script>
@@ -26,6 +26,7 @@
   <nav class="tabs" aria-label="Sections">
     <a href="#library" data-tab="library">IACP cards</a>
     <a href="#create" data-tab="create">Create</a>
+    <a href="#campaign" data-tab="campaign">Campaign</a>
     <a href="#print" data-tab="print">Print <span class="badge" id="queue-badge" hidden>0</span></a>
     <a href="#about" data-tab="about">About</a>
   </nav>
@@ -36,7 +37,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <dialog id="viewer" class="viewer"></dialog>
 
-<script src="vendor/jspdf.umd.min.js?v=6bca356c18" defer></script>
-<script type="module" src="js/app.js?v=6bca356c18"></script>
+<script src="vendor/jspdf.umd.min.js?v=b8f714feab" defer></script>
+<script type="module" src="js/app.js?v=b8f714feab"></script>
 </body>
 </html>
