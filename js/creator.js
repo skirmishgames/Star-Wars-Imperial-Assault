@@ -1,7 +1,7 @@
-import { h, toast, stepper, FACTIONS } from './ui.js?v=4413118e42';
-import { cards, newId, queue, exportBackup, importBackup } from './store.js?v=4413118e42';
-import { renderTrimmed, TEMPLATES } from './render.js?v=4413118e42';
-import { SYMBOL_BUTTONS, SYMBOLS } from './markup.js?v=4413118e42';
+import { h, toast, stepper, FACTIONS } from './ui.js?v=d2dc2264b2';
+import { cards, newId, queue, exportBackup, importBackup } from './store.js?v=d2dc2264b2';
+import { renderTrimmed, TEMPLATES } from './render.js?v=d2dc2264b2';
+import { SYMBOL_BUTTONS, SYMBOLS } from './markup.js?v=d2dc2264b2';
 
 const KINDS = {
   deployment: 'Deployment card',

@@ -11,7 +11,7 @@ Things to confirm with the IACP community. Fix them in `tools/iacp-meta.json` an
 | Dio (companion), BD-1 (companion) | S5-6, S8 | Listed as Imperial and Rebel by their owners. |
 | Mara Jade | S5-6 | Neutral icon on the card. Confirm. |
 | Shyla Varad | S1 | Grey (regular) frame while other unique figures are red. Confirm this is intended. |
-| Older versions | Same name in a later season | The earlier card is marked "Older version" and hidden by default. Confirm each replacement (Dengar S5-6 and S10 by S11, Leia Organa S1 and S7 by S12, and so on). |
+| Older versions | Same name in a later season | Only the latest version is on the site; 27 earlier ones were removed (Dengar S5-6 and S10 for S11, Leia Organa S1 and S7 for S12, and so on). `tools/build-iacp.py` prints the full list. Tell me if any pair is actually two different cards. |
 | Electrobatons, Electrohammer, Electrostaff | S7 loadouts | Each file holds both faces. Front is the top face. Check the cut lines on a test print. |
 
 ## Skirmish map puzzle guides

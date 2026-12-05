@@ -14,19 +14,6 @@ export const IACP_CARDS = [
   "back": "back-standard"
  },
  {
-  "id": "74-z-speeder-bike-s10",
-  "name": "74-Z Speeder Bike",
-  "type": "deployment",
-  "faction": "imperial",
-  "season": "10",
-  "size": "standard",
-  "orient": "portrait",
-  "elite": true,
-  "note": "",
-  "back": "back-standard",
-  "replacedBy": "74-z-speeder-bike-s12"
- },
- {
   "id": "74-z-speeder-bike-s12",
   "name": "74-Z Speeder Bike",
   "type": "deployment",
@@ -61,19 +48,6 @@ export const IACP_CARDS = [
   "elite": false,
   "note": "",
   "back": "back-standard"
- },
- {
-  "id": "agent-blaise-s4",
-  "name": "Agent Blaise",
-  "type": "deployment",
-  "faction": "imperial",
-  "season": "4",
-  "size": "standard",
-  "orient": "portrait",
-  "elite": true,
-  "note": "",
-  "back": "back-standard",
-  "replacedBy": "agent-blaise-s5-6"
  },
  {
   "id": "agent-blaise-s5-6",
@@ -158,19 +132,6 @@ export const IACP_CARDS = [
   "elite": false,
   "note": "",
   "back": "back-mini"
- },
- {
-  "id": "at-rt-s4",
-  "name": "AT-RT",
-  "type": "deployment",
-  "faction": "rebel",
-  "season": "4",
-  "size": "standard",
-  "orient": "portrait",
-  "elite": true,
-  "note": "",
-  "back": "back-standard",
-  "replacedBy": "at-rt-s11"
  },
  {
   "id": "at-rt-s11",
@@ -315,19 +276,6 @@ export const IACP_CARDS = [
   "elite": true,
   "note": "",
   "back": "back-standard"
- },
- {
-  "id": "bossk-s4",
-  "name": "Bossk",
-  "type": "deployment",
-  "faction": "mercenary",
-  "season": "4",
-  "size": "standard",
-  "orient": "portrait",
-  "elite": true,
-  "note": "",
-  "back": "back-standard",
-  "replacedBy": "bossk-s8"
  },
  {
   "id": "bossk-s8",
@@ -594,19 +542,6 @@ export const IACP_CARDS = [
   "back": "back-standard"
  },
  {
-  "id": "ct-1701-s5-6",
-  "name": "CT-1701",
-  "type": "deployment",
-  "faction": "rebel",
-  "season": "5-6",
-  "size": "standard",
-  "orient": "portrait",
-  "elite": true,
-  "note": "",
-  "back": "back-standard",
-  "replacedBy": "ct-1701-s12"
- },
- {
   "id": "ct-1701-s12",
   "name": "CT-1701",
   "type": "deployment",
@@ -713,32 +648,6 @@ export const IACP_CARDS = [
   "elite": false,
   "note": "",
   "back": "back-mini"
- },
- {
-  "id": "dengar-s5-6",
-  "name": "Dengar",
-  "type": "deployment",
-  "faction": "mercenary",
-  "season": "5-6",
-  "size": "standard",
-  "orient": "portrait",
-  "elite": true,
-  "note": "",
-  "back": "back-standard",
-  "replacedBy": "dengar-s11"
- },
- {
-  "id": "dengar-s10",
-  "name": "Dengar",
-  "type": "deployment",
-  "faction": "mercenary",
-  "season": "10",
-  "size": "standard",
-  "orient": "portrait",
-  "elite": true,
-  "note": "",
-  "back": "back-standard",
-  "replacedBy": "dengar-s11"
  },
  {
   "id": "dengar-s11",
@@ -1245,19 +1154,6 @@ export const IACP_CARDS = [
   "back": "back-standard"
  },
  {
-  "id": "get-behind-me-s3",
-  "name": "Get Behind Me!",
-  "type": "command",
-  "faction": "neutral",
-  "season": "3",
-  "size": "mini",
-  "orient": "portrait",
-  "elite": false,
-  "note": "",
-  "back": "back-mini",
-  "replacedBy": "get-behind-me-s12"
- },
- {
   "id": "get-behind-me-s12",
   "name": "Get Behind Me!",
   "type": "command",
@@ -1594,32 +1490,6 @@ export const IACP_CARDS = [
   "back": "back-standard"
  },
  {
-  "id": "leia-organa-s1",
-  "name": "Leia Organa",
-  "type": "deployment",
-  "faction": "rebel",
-  "season": "1",
-  "size": "standard",
-  "orient": "portrait",
-  "elite": true,
-  "note": "",
-  "back": "back-standard",
-  "replacedBy": "leia-organa-s12"
- },
- {
-  "id": "leia-organa-s7",
-  "name": "Leia Organa",
-  "type": "deployment",
-  "faction": "rebel",
-  "season": "7",
-  "size": "standard",
-  "orient": "portrait",
-  "elite": true,
-  "note": "",
-  "back": "back-standard",
-  "replacedBy": "leia-organa-s12"
- },
- {
   "id": "leia-organa-s12",
   "name": "Leia Organa",
   "type": "deployment",
@@ -1788,19 +1658,6 @@ export const IACP_CARDS = [
   "back": "back-standard"
  },
  {
-  "id": "moff-gideon-s5-6",
-  "name": "Moff Gideon",
-  "type": "deployment",
-  "faction": "imperial",
-  "season": "5-6",
-  "size": "standard",
-  "orient": "portrait",
-  "elite": true,
-  "note": "",
-  "back": "back-standard",
-  "replacedBy": "moff-gideon-s10"
- },
- {
   "id": "moff-gideon-s10",
   "name": "Moff Gideon",
   "type": "deployment",
@@ -1811,19 +1668,6 @@ export const IACP_CARDS = [
   "elite": true,
   "note": "",
   "back": "back-standard"
- },
- {
-  "id": "mortar-trooper-s4",
-  "name": "Mortar Trooper",
-  "type": "deployment",
-  "faction": "imperial",
-  "season": "4",
-  "size": "standard",
-  "orient": "portrait",
-  "elite": true,
-  "note": "",
-  "back": "back-standard",
-  "replacedBy": "mortar-trooper-s12"
  },
  {
   "id": "mortar-trooper-s12",
@@ -1934,19 +1778,6 @@ export const IACP_CARDS = [
   "back": "back-mini"
  },
  {
-  "id": "overwatch-s4",
-  "name": "Overwatch",
-  "type": "upgrade",
-  "faction": "imperial",
-  "season": "4",
-  "size": "standard",
-  "orient": "portrait",
-  "elite": false,
-  "note": "",
-  "back": "back-standard",
-  "replacedBy": "overwatch-s8"
- },
- {
   "id": "overwatch-s8",
   "name": "Overwatch",
   "type": "upgrade",
@@ -2055,19 +1886,6 @@ export const IACP_CARDS = [
   "back": "back-standard"
  },
  {
-  "id": "purge-commander-s7",
-  "name": "Purge Commander",
-  "type": "deployment",
-  "faction": "imperial",
-  "season": "7",
-  "size": "standard",
-  "orient": "portrait",
-  "elite": true,
-  "note": "",
-  "back": "back-standard",
-  "replacedBy": "purge-commander-s11"
- },
- {
   "id": "purge-commander-s11",
   "name": "Purge Commander",
   "type": "deployment",
@@ -2090,19 +1908,6 @@ export const IACP_CARDS = [
   "elite": true,
   "note": "",
   "back": "back-standard"
- },
- {
-  "id": "rancor-s1",
-  "name": "Rancor",
-  "type": "deployment",
-  "faction": "mercenary",
-  "season": "1",
-  "size": "standard",
-  "orient": "portrait",
-  "elite": true,
-  "note": "",
-  "back": "back-standard",
-  "replacedBy": "rancor-s7"
  },
  {
   "id": "rancor-s7",
@@ -2163,19 +1968,6 @@ export const IACP_CARDS = [
   "elite": true,
   "note": "",
   "back": "back-standard"
- },
- {
-  "id": "rebel-trooper-s1",
-  "name": "Rebel Trooper",
-  "type": "deployment",
-  "faction": "rebel",
-  "season": "1",
-  "size": "standard",
-  "orient": "portrait",
-  "elite": true,
-  "note": "",
-  "back": "back-standard",
-  "replacedBy": "rebel-trooper-s12"
  },
  {
   "id": "rebel-trooper-s12",
@@ -2250,19 +2042,6 @@ export const IACP_CARDS = [
   "back": "back-mini"
  },
  {
-  "id": "rogue-one-s10",
-  "name": "Rogue One",
-  "type": "upgrade",
-  "faction": "rebel",
-  "season": "10",
-  "size": "standard",
-  "orient": "portrait",
-  "elite": false,
-  "note": "",
-  "back": "back-standard",
-  "replacedBy": "rogue-one-s11"
- },
- {
   "id": "rogue-one-s11",
   "name": "Rogue One",
   "type": "upgrade",
@@ -2287,19 +2066,6 @@ export const IACP_CARDS = [
   "back": "back-standard"
  },
  {
-  "id": "royal-guard-champion-s2",
-  "name": "Royal Guard Champion",
-  "type": "deployment",
-  "faction": "imperial",
-  "season": "2",
-  "size": "standard",
-  "orient": "portrait",
-  "elite": true,
-  "note": "",
-  "back": "back-standard",
-  "replacedBy": "royal-guard-champion-s11"
- },
- {
   "id": "royal-guard-champion-s11",
   "name": "Royal Guard Champion",
   "type": "deployment",
@@ -2310,19 +2076,6 @@ export const IACP_CARDS = [
   "elite": true,
   "note": "",
   "back": "back-standard"
- },
- {
-  "id": "saska-teft-s3",
-  "name": "Saska Teft",
-  "type": "deployment",
-  "faction": "rebel",
-  "season": "3",
-  "size": "standard",
-  "orient": "portrait",
-  "elite": true,
-  "note": "",
-  "back": "back-standard",
-  "replacedBy": "saska-teft-s8"
  },
  {
   "id": "saska-teft-s8",
@@ -2385,19 +2138,6 @@ export const IACP_CARDS = [
   "back": "back-standard"
  },
  {
-  "id": "scout-trooper-s3",
-  "name": "Scout Trooper",
-  "type": "deployment",
-  "faction": "imperial",
-  "season": "3",
-  "size": "standard",
-  "orient": "portrait",
-  "elite": true,
-  "note": "",
-  "back": "back-standard",
-  "replacedBy": "scout-trooper-s8"
- },
- {
   "id": "scout-trooper-s8",
   "name": "Scout Trooper",
   "type": "deployment",
@@ -2456,19 +2196,6 @@ export const IACP_CARDS = [
   "elite": false,
   "note": "",
   "back": "back-mini"
- },
- {
-  "id": "shoretrooper-s4",
-  "name": "Shoretrooper",
-  "type": "deployment",
-  "faction": "imperial",
-  "season": "4",
-  "size": "standard",
-  "orient": "portrait",
-  "elite": true,
-  "note": "",
-  "back": "back-standard",
-  "replacedBy": "shoretrooper-s7"
  },
  {
   "id": "shoretrooper-s7",
@@ -2735,19 +2462,6 @@ export const IACP_CARDS = [
   "back": "back-standard"
  },
  {
-  "id": "the-grand-inquisitor-s1",
-  "name": "The Grand Inquisitor",
-  "type": "deployment",
-  "faction": "imperial",
-  "season": "1",
-  "size": "standard",
-  "orient": "portrait",
-  "elite": true,
-  "note": "",
-  "back": "back-standard",
-  "replacedBy": "the-grand-inquisitor-s7"
- },
- {
   "id": "the-grand-inquisitor-s7",
   "name": "The Grand Inquisitor",
   "type": "deployment",
@@ -2832,19 +2546,6 @@ export const IACP_CARDS = [
   "back": "back-mini"
  },
  {
-  "id": "tress-hacnua-s10",
-  "name": "Tress Hacnua",
-  "type": "deployment",
-  "faction": "rebel",
-  "season": "10",
-  "size": "standard",
-  "orient": "portrait",
-  "elite": true,
-  "note": "",
-  "back": "back-standard",
-  "replacedBy": "tress-hacnua-s11"
- },
- {
   "id": "tress-hacnua-s11",
   "name": "Tress Hacnua",
   "type": "deployment",
@@ -2903,19 +2604,6 @@ export const IACP_CARDS = [
   "elite": false,
   "note": "",
   "back": "back-standard"
- },
- {
-  "id": "verena-talos-s4",
-  "name": "Verena Talos",
-  "type": "deployment",
-  "faction": "rebel",
-  "season": "4",
-  "size": "standard",
-  "orient": "portrait",
-  "elite": true,
-  "note": "",
-  "back": "back-standard",
-  "replacedBy": "verena-talos-s8"
  },
  {
   "id": "verena-talos-s8",
@@ -2978,19 +2666,6 @@ export const IACP_CARDS = [
   "back": "back-mini"
  },
  {
-  "id": "wing-guard-s1",
-  "name": "Wing Guard",
-  "type": "deployment",
-  "faction": "mercenary",
-  "season": "1",
-  "size": "standard",
-  "orient": "portrait",
-  "elite": true,
-  "note": "",
-  "back": "back-standard",
-  "replacedBy": "wing-guard-s10"
- },
- {
   "id": "wing-guard-s10",
   "name": "Wing Guard",
   "type": "deployment",
@@ -3027,19 +2702,6 @@ export const IACP_CARDS = [
   "back": "back-standard"
  },
  {
-  "id": "yoda-s3",
-  "name": "Yoda",
-  "type": "deployment",
-  "faction": "rebel",
-  "season": "3",
-  "size": "standard",
-  "orient": "portrait",
-  "elite": true,
-  "note": "",
-  "back": "back-standard",
-  "replacedBy": "yoda-s12"
- },
- {
   "id": "yoda-s12",
   "name": "Yoda",
   "type": "deployment",
@@ -3050,19 +2712,6 @@ export const IACP_CARDS = [
   "elite": true,
   "note": "",
   "back": "back-standard"
- },
- {
-  "id": "you-will-not-deny-me-s9",
-  "name": "You Will Not Deny Me",
-  "type": "command",
-  "faction": "imperial",
-  "season": "9",
-  "size": "mini",
-  "orient": "portrait",
-  "elite": false,
-  "note": "",
-  "back": "back-mini",
-  "replacedBy": "you-will-not-deny-me-s11"
  },
  {
   "id": "you-will-not-deny-me-s11",

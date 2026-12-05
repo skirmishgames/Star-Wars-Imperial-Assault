@@ -1,11 +1,11 @@
-import { IACP_CARDS } from './data/iacp.js?v=4413118e42';
-import { queue, settings, cards as customCards } from './store.js?v=4413118e42';
-import { makePdf, perPage } from './print.js?v=4413118e42';
-import { loadImage, renderTrimmed, customBack, TEMPLATES } from './render.js?v=4413118e42';
-import { skirmishView } from './skirmish.js?v=4413118e42';
-import { campaignView } from './campaign.js?v=4413118e42';
-import { creatorView } from './creator.js?v=4413118e42';
-import { h, toast, stepper, FACTIONS } from './ui.js?v=4413118e42';
+import { IACP_CARDS } from './data/iacp.js?v=d2dc2264b2';
+import { queue, settings, cards as customCards } from './store.js?v=d2dc2264b2';
+import { makePdf, perPage } from './print.js?v=d2dc2264b2';
+import { loadImage, renderTrimmed, customBack, TEMPLATES } from './render.js?v=d2dc2264b2';
+import { skirmishView } from './skirmish.js?v=d2dc2264b2';
+import { campaignView } from './campaign.js?v=d2dc2264b2';
+import { creatorView } from './creator.js?v=d2dc2264b2';
+import { h, toast, stepper, FACTIONS } from './ui.js?v=d2dc2264b2';
 
 const app = document.getElementById('app');
 const BY_ID = new Map(IACP_CARDS.map((c) => [c.id, c]));
@@ -33,7 +33,7 @@ function updateBadge() {
 queue.onChange(updateBadge);
 
 /* Library */
-const lib = { q: '', factions: new Set(), types: new Set(), seasons: new Set(), old: false };
+const lib = { q: '', factions: new Set(), types: new Set(), seasons: new Set() };
 
 function chip(label, on, onclick, sym) {
   return h('button', { type: 'button', class: 'chip' + (on ? ' on' : ''), 'aria-pressed': on ? 'true' : 'false', onclick },
@@ -42,8 +42,7 @@ function chip(label, on, onclick, sym) {
 
 function filtered() {
   const q = lib.q.trim().toLowerCase();
-  return IACP_CARDS.filter((c) => (lib.old || !c.replacedBy)
-    && (!lib.factions.size || lib.factions.has(c.faction))
+  return IACP_CARDS.filter((c) => (!lib.factions.size || lib.factions.has(c.faction))
     && (!lib.types.size || lib.types.has(c.type))
     && (!lib.seasons.size || lib.seasons.has(c.season))
     && (!q || c.name.toLowerCase().includes(q)));
@@ -66,8 +65,6 @@ function libraryView() {
       h('div', { class: 'chip-group' }, h('span', { class: 'chip-label' }, 'Season'),
         SEASONS.map((s) => chip(seasonLabel(s), lib.seasons.has(s), () => toggleSet(lib.seasons, s)))),
       h('div', { class: 'row' },
-        h('label', { class: 'toggle' }, h('input', { type: 'checkbox', checked: lib.old, onchange: (e) => { lib.old = e.target.checked; drawGrid(); } }),
-          'Show older versions replaced by a later season'),
         (lib.factions.size || lib.types.size || lib.seasons.size || lib.q)
           ? h('button', { type: 'button', class: 'btn small', onclick: () => { lib.factions.clear(); lib.types.clear(); lib.seasons.clear(); lib.q = ''; draw(); } }, 'Clear filters')
           : null),
@@ -93,7 +90,7 @@ function libraryView() {
         h('div', {}, h('div', { class: 'tile-name' }, c.name),
           h('div', { class: 'tile-meta' }, h('span', { class: 'tag' }, seasonLabel(c.season)), h('span', { class: 'tag' }, typeLabel(c.type)),
             c.note ? h('span', { class: 'tag' }, c.note) : null,
-            c.replacedBy ? h('span', { class: 'tag old', title: 'A later season changed this card' }, 'Older version') : null)),
+)),
         control));
     return t;
   }
@@ -139,7 +136,6 @@ function viewIacp(c, after) {
     img, backImg,
     h('div', { class: 'viewer-title' }, c.name),
     h('div', { class: 'viewer-sub' }, [FACTIONS.find((f) => f[0] === c.faction)[1], typeLabel(c.type), seasonLabel(c.season), c.note].filter(Boolean).join(' · ')),
-    c.replacedBy ? h('div', { class: 'viewer-sub' }, 'Replaced by the ', h('a', { href: '#', style: 'color:#fff', onclick: (e) => { e.preventDefault(); viewIacp(BY_ID.get(c.replacedBy), after); } }, seasonLabel(BY_ID.get(c.replacedBy).season) + ' version')) : null,
     h('div', { class: 'row' },
       backImg ? h('button', { type: 'button', class: 'btn', onclick: () => { img.hidden = !img.hidden; backImg.hidden = !backImg.hidden; } }, 'Flip') : null,
       stepper(() => queue.qty('iacp', c.id), (v) => { queue.set('iacp', c.id, v); after && after(); }),
