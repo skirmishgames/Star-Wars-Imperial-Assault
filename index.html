@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-CA" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Imperial Assault cards: print and create</title>
+<meta name="description" content="Fan tool for Star Wars: Imperial Assault. Print IA Continuity Project cards and make your own deployment and command cards.">
+<meta name="theme-color" content="#121726">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/styles.css?v=48bf1e7794">
+<script>
+  try { const s = JSON.parse(localStorage.getItem('swia-settings') || '{}'); if (s.theme) document.documentElement.dataset.theme = s.theme; } catch (e) {}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="#library" aria-label="Home">
+      <span class="brand-mark" aria-hidden="true">U</span>
+      <span class="brand-text"><span class="brand-small">Star Wars</span> Imperial Assault <span class="brand-tag">cards</span></span>
+    </a>
+    <button class="icon-btn" id="theme-btn" type="button" aria-label="Switch light or dark mode" title="Light or dark mode">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9c0-.5 0-1-.1-1.4A5.5 5.5 0 0 1 12.4 3.1L12 3Z"/></svg>
+    </button>
+  </div>
+  <nav class="tabs" aria-label="Sections">
+    <a href="#library" data-tab="library">IACP cards</a>
+    <a href="#create" data-tab="create">Create</a>
+    <a href="#print" data-tab="print">Print <span class="badge" id="queue-badge" hidden>0</span></a>
+    <a href="#about" data-tab="about">About</a>
+  </nav>
+</header>
+
+<main id="app" tabindex="-1"></main>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<dialog id="viewer" class="viewer"></dialog>
+
+<script src="vendor/jspdf.umd.min.js?v=48bf1e7794" defer></script>
+<script type="module" src="js/app.js?v=48bf1e7794"></script>
+</body>
+</html>

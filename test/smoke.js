@@ -1,0 +1,65 @@
+// Smoke test. Serve the site first: python3 -m http.server 8765
+// Run: node test/smoke.js [base url]   (needs the playwright package)
+const { chromium } = require('playwright');
+const fs = require('fs');
+
+const BASE = process.argv[2] || 'http://localhost:8765/';
+const SHOTS = process.env.SHOTS || '';
+
+(async () => {
+  const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined });
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, acceptDownloads: true });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+  const ok = (cond, msg) => { if (!cond) { throw new Error('FAIL: ' + msg); } console.log('ok -', msg); };
+
+  await page.goto(BASE + '#library');
+  await page.waitForSelector('.tile');
+  const tiles = await page.locator('.tile').count();
+  ok(tiles > 200, `library shows ${tiles} cards`);
+  await page.getByRole('button', { name: 'Rebel', exact: true }).click();
+  const rebels = await page.locator('.tile').count();
+  ok(rebels > 20 && rebels < tiles, `faction filter narrows to ${rebels}`);
+  await page.locator('.tile .add-btn').first().click();
+  await page.locator('.tile .add-btn').nth(1).click();
+  ok((await page.locator('#queue-badge').textContent()) === '2', 'two cards in queue');
+  if (SHOTS) await page.screenshot({ path: SHOTS + '/library.png' });
+
+  await page.goto(BASE + '#create');
+  await page.getByRole('button', { name: '+ Deployment card' }).click();
+  await page.waitForSelector('.preview-wrap canvas');
+  await page.waitForTimeout(1500);
+  const blank = await page.evaluate(() => {
+    const c = document.querySelector('.preview-wrap canvas');
+    const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+    let n = 0; for (let i = 0; i < d.length; i += 400) if (d[i] > 200) n++;
+    return n;
+  });
+  ok(blank > 50, 'deployment preview drew the frame');
+  await page.getByRole('button', { name: '+ Print queue' }).click();
+  if (SHOTS) await page.screenshot({ path: SHOTS + '/create.png', fullPage: true });
+
+  await page.goto(BASE + '#create');
+  await page.getByRole('button', { name: '+ Command card' }).click();
+  await page.waitForTimeout(1200);
+  await page.getByRole('button', { name: '+ Print queue' }).click();
+  if (SHOTS) await page.screenshot({ path: SHOTS + '/command.png', fullPage: true });
+
+  await page.goto(BASE + '#print');
+  await page.waitForSelector('.q-item');
+  ok((await page.locator('.q-item').count()) === 4, 'print queue lists 4 entries');
+  for (const mode of ['fold', 'separate', 'none']) {
+    await page.locator(`input[name=backs][value=${mode}]`).check();
+    const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 60000 }), page.getByRole('button', { name: 'Make PDF' }).click()]);
+    const p = (SHOTS || '/tmp') + `/test-${mode}.pdf`;
+    await dl.saveAs(p);
+    ok(fs.statSync(p).size > 50000, `PDF with backs=${mode} is ${Math.round(fs.statSync(p).size / 1024)} KB`);
+  }
+  if (SHOTS) await page.screenshot({ path: SHOTS + '/print.png', fullPage: true });
+  await page.goto(BASE + '#about');
+  ok(await page.getByText('IA Continuity Project').first().isVisible(), 'about page credits IACP');
+  ok(errors.length === 0, 'no console errors' + (errors.length ? ': ' + errors.join(' | ') : ''));
+  await browser.close();
+})().catch((e) => { console.error(e.message); process.exit(1); });

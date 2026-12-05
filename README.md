@@ -1,0 +1,31 @@
+# Imperial Assault cards
+
+A free fan tool for Star Wars: Imperial Assault, live at https://swia.skirmishgames.app
+
+- Print cards from the IA Continuity Project. Filter by faction, type and season, pick the cards and quantities you want, and make a print-ready PDF.
+- Make your own deployment cards, skirmish upgrades and command cards with your own art and text.
+- Print with no backs, with fold-over backs (the back sits above the front so you can fold and glue), or with backs on their own pages for double-sided printing.
+- Cards print at Standard American (56 x 87 mm) and Mini American (41 x 63 mm) with shared cut lines.
+
+Custom cards save in your browser. Use the backup buttons on the Create tab to move them to another device.
+
+Player aids and campaign tools are planned.
+
+## Credits
+
+- IACP card images by the [IA Continuity Project](https://ia-continuityproject.com/about-the-project/), hosted with their permission.
+- Card frames and layout for the creator come from the [Imperial Card Creator Suite](https://boardgamegeek.com/thread/3435842/imperial-card-creator-suite-v213) by [ToTaCe](https://boardgamegeek.com/profile/ToTaCe), who credits IACP, Bolt_Lightening's Republic Assault and template images by Jonathan.
+- Imperial Assault templates shared by TheCrazyEyes on Reddit were used as reference.
+- Fonts: Saira Condensed and Crimson Pro (SIL Open Font License).
+
+Star Wars: Imperial Assault is published by Fantasy Flight Games. Star Wars is owned by Lucasfilm. This site is not affiliated with or endorsed by either.
+
+Made by [Ivan](https://boardgamegeek.com/profile/slyfoxbgg). Contact: skirmishgames.app@gmail.com
+
+## Development
+
+Static site, no build step. Serve it locally with `python3 -m http.server` (canvas features do not work from `file://`).
+
+- `tools/build-iacp.py <IACP image folder>` rebuilds `assets/iacp/` and `js/data/iacp.js` from the printable MPC images and `tools/iacp-meta.json`.
+- `node tools/stamp.js` versions the CSS and JS links after a change.
+- `node test/smoke.js` runs the Playwright smoke test against a local server.

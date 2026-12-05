@@ -1,0 +1,2058 @@
+[
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Command Cards Professional Printing/Guild Programming Extended - Rebalanced.jpg",
+  "name": "Guild Programming",
+  "faction": "mercenary",
+  "season": "1-4",
+  "type": null,
+  "note": "Rebalanced"
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Command Cards Professional Printing/S1 Assassinate.jpg",
+  "name": "Assassinate",
+  "faction": "neutral",
+  "season": "1",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Command Cards Professional Printing/S1 On the lam.jpg",
+  "name": "On the Lam",
+  "faction": "neutral",
+  "season": "1",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Command Cards Professional Printing/S2 Deflection.jpg",
+  "name": "Deflection",
+  "faction": "neutral",
+  "season": "2",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Command Cards Professional Printing/S2 Knowledge and Defense.jpg",
+  "name": "Knowledge and Defense",
+  "faction": "rebel",
+  "season": "2",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Command Cards Professional Printing/S3 Close and Personal.jpg",
+  "name": "Close and Personal",
+  "faction": "rebel",
+  "season": "3",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Command Cards Professional Printing/S3 Findsman Meditation.jpg",
+  "name": "Findsman Meditation",
+  "faction": "mercenary",
+  "season": "3",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Command Cards Professional Printing/S3 Get behind me.jpg",
+  "name": "Get Behind Me!",
+  "faction": "neutral",
+  "season": "3",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Command Cards Professional Printing/S3 Iron Will.jpg",
+  "name": "Iron Will",
+  "faction": "neutral",
+  "season": "3",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Command Cards Professional Printing/S3 Mandalorian Tactics.jpg",
+  "name": "Mandalorian Tactics",
+  "faction": "mercenary",
+  "season": "3",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Command Cards Professional Printing/S3 Parry.jpg",
+  "name": "Parry",
+  "faction": "neutral",
+  "season": "3",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Command Cards Professional Printing/S3 Preservation Protocol.jpg",
+  "name": "Preservation Protocol",
+  "faction": "mercenary",
+  "season": "3",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Command Cards Professional Printing/S3 There is No Try.jpg",
+  "name": "There Is No Try",
+  "faction": "rebel",
+  "season": "3",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Command Cards Professional Printing/S4 Built on Hope.jpg",
+  "name": "Built on Hope",
+  "faction": "rebel",
+  "season": "4",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Command Cards Professional Printing/S4 Whistling Birds.jpg",
+  "name": "Whistling Birds",
+  "faction": "mercenary",
+  "season": "4",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Deployments Professional Printing/2022 Imperial Retrofitting.jpg",
+  "name": "Imperial Retrofitting",
+  "faction": "imperial",
+  "season": "1-4",
+  "type": "upgrade",
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Deployments Professional Printing/S1 Ahsoka Tano.jpg",
+  "name": "Ahsoka Tano",
+  "faction": "rebel",
+  "season": "1",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Deployments Professional Printing/S1 BT-1.jpg",
+  "name": "BT-1",
+  "faction": "imperial",
+  "season": "1",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Deployments Professional Printing/S1 Gamorrean Guard.jpg",
+  "name": "Gamorrean Guard",
+  "faction": "mercenary",
+  "season": "1",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Deployments Professional Printing/S1 Kanan Jarrus.jpg",
+  "name": "Kanan Jarrus",
+  "faction": "rebel",
+  "season": "1",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Deployments Professional Printing/S1 Kayn Somos.jpg",
+  "name": "Kayn Somos",
+  "faction": "imperial",
+  "season": "1",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Deployments Professional Printing/S1 Leia Organa.jpg",
+  "name": "Leia Organa",
+  "faction": "rebel",
+  "season": "1",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Deployments Professional Printing/S1 Luke Skywalker - Hero.jpg",
+  "name": "Luke Skywalker (Hero of the Rebellion)",
+  "faction": "rebel",
+  "season": "1",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Deployments Professional Printing/S1 Maul.jpg",
+  "name": "Maul",
+  "faction": "mercenary",
+  "season": "1",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Deployments Professional Printing/S1 Probe Droid.jpg",
+  "name": "Probe Droid",
+  "faction": "imperial",
+  "season": "1",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Deployments Professional Printing/S1 Rancor.jpg",
+  "name": "Rancor",
+  "faction": "mercenary",
+  "season": "1",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Deployments Professional Printing/S1 Rebel Trooper.jpg",
+  "name": "Rebel Trooper",
+  "faction": "rebel",
+  "season": "1",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Deployments Professional Printing/S1 Sentry Droid.jpg",
+  "name": "Sentry Droid",
+  "faction": "imperial",
+  "season": "1",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Deployments Professional Printing/S1 Shyla Varad.jpg",
+  "name": "Shyla Varad",
+  "faction": "mercenary",
+  "season": "1",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Deployments Professional Printing/S1 Stormtrooper.jpg",
+  "name": "Stormtrooper",
+  "faction": "imperial",
+  "season": "1",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Deployments Professional Printing/S1 Suppressive Fire.jpg",
+  "name": "Suppressive Fire",
+  "faction": "neutral",
+  "season": "1",
+  "type": "upgrade",
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Deployments Professional Printing/S1 The Grand Inquisitor.jpg",
+  "name": "The Grand Inquisitor",
+  "faction": "imperial",
+  "season": "1",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Deployments Professional Printing/S1 Wing Guard.jpg",
+  "name": "Wing Guard",
+  "faction": "mercenary",
+  "season": "1",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Deployments Professional Printing/S1 Wookiee Warrior.jpg",
+  "name": "Wookiee Warrior",
+  "faction": "rebel",
+  "season": "1",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Deployments Professional Printing/S2 Advanced Com Systems.jpg",
+  "name": "Advanced Com Systems",
+  "faction": "imperial",
+  "season": "2",
+  "type": "upgrade",
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Deployments Professional Printing/S2 Diala Passil - Final Approved.jpg",
+  "name": "Diala Passil",
+  "faction": "rebel",
+  "season": "2",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Deployments Professional Printing/S2 Gaarkhan.jpg",
+  "name": "Gaarkhan",
+  "faction": "rebel",
+  "season": "2",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Deployments Professional Printing/S2 General Weiss.jpg",
+  "name": "General Weiss",
+  "faction": "imperial",
+  "season": "2",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Deployments Professional Printing/S2 IACP Fenn Signis.jpg",
+  "name": "Fenn Signis",
+  "faction": "rebel",
+  "season": "2",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Deployments Professional Printing/S2 Jyn Odan.jpg",
+  "name": "Jyn Odan",
+  "faction": "rebel",
+  "season": "2",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Deployments Professional Printing/S2 Royal Guard Champion.jpg",
+  "name": "Royal Guard Champion",
+  "faction": "imperial",
+  "season": "2",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Deployments Professional Printing/S3 4-LOM.jpg",
+  "name": "4-LOM",
+  "faction": "mercenary",
+  "season": "3",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Deployments Professional Printing/S3 Boba Fett.jpg",
+  "name": "Boba Fett",
+  "faction": "mercenary",
+  "season": "3",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Deployments Professional Printing/S3 Obi-Wan Kenobi.jpg",
+  "name": "Obi-Wan Kenobi",
+  "faction": "rebel",
+  "season": "3",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Deployments Professional Printing/S3 Royal Guard.jpg",
+  "name": "Royal Guard",
+  "faction": "imperial",
+  "season": "3",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Deployments Professional Printing/S3 SC2-M Repulsor Tank.jpg",
+  "name": "SC2-M Repulsor Tank",
+  "faction": "imperial",
+  "season": "3",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Deployments Professional Printing/S3 Saska Teft.jpg",
+  "name": "Saska Teft",
+  "faction": "rebel",
+  "season": "3",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Deployments Professional Printing/S3 Scout Trooper.jpg",
+  "name": "Scout Trooper",
+  "faction": "imperial",
+  "season": "3",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Deployments Professional Printing/S3 Tusken Raider.jpg",
+  "name": "Tusken Raider",
+  "faction": "mercenary",
+  "season": "3",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Deployments Professional Printing/S3 Yoda.jpg",
+  "name": "Yoda",
+  "faction": "rebel",
+  "season": "3",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Deployments Professional Printing/S4 AT-RT.jpg",
+  "name": "AT-RT",
+  "faction": "rebel",
+  "season": "4",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Deployments Professional Printing/S4 Agent Blaise.jpg",
+  "name": "Agent Blaise",
+  "faction": "imperial",
+  "season": "4",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Deployments Professional Printing/S4 Bossk.jpg",
+  "name": "Bossk",
+  "faction": "mercenary",
+  "season": "4",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Deployments Professional Printing/S4 Clan of Two Extended - Errata.jpg",
+  "name": "Clan of Two",
+  "faction": "mercenary",
+  "season": "4",
+  "type": "upgrade",
+  "note": "Errata"
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Deployments Professional Printing/S4 Director Krennic.jpg",
+  "name": "Director Krennic",
+  "faction": "imperial",
+  "season": "4",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Deployments Professional Printing/S4 E-Web Engineer.jpg",
+  "name": "E-Web Engineer",
+  "faction": "imperial",
+  "season": "4",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Deployments Professional Printing/S4 General Sorin.jpg",
+  "name": "General Sorin",
+  "faction": "imperial",
+  "season": "4",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Deployments Professional Printing/S4 IG-11.jpg",
+  "name": "IG-11",
+  "faction": "mercenary",
+  "season": "4",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Deployments Professional Printing/S4 ISB Infiltrator.jpg",
+  "name": "ISB Infiltrator",
+  "faction": "imperial",
+  "season": "4",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Deployments Professional Printing/S4 Loku Kanoloa.jpg",
+  "name": "Loku Kanoloa",
+  "faction": "rebel",
+  "season": "4",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Deployments Professional Printing/S4 Mortar Trooper.jpg",
+  "name": "Mortar Trooper",
+  "faction": "imperial",
+  "season": "4",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Deployments Professional Printing/S4 Overwatch.jpg",
+  "name": "Overwatch",
+  "faction": "imperial",
+  "season": "4",
+  "type": "upgrade",
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Deployments Professional Printing/S4 Rebel Pathfinder.jpg",
+  "name": "Rebel Pathfinder",
+  "faction": "rebel",
+  "season": "4",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Deployments Professional Printing/S4 Rebel Saboteur.jpg",
+  "name": "Rebel Saboteur",
+  "faction": "rebel",
+  "season": "4",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Deployments Professional Printing/S4 Shoretrooper.jpg",
+  "name": "Shoretrooper",
+  "faction": "imperial",
+  "season": "4",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Deployments Professional Printing/S4 The Darksaber.jpg",
+  "name": "The Darksaber",
+  "faction": "neutral",
+  "season": "4",
+  "type": "upgrade",
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Deployments Professional Printing/S4 The Mandalorian.jpg",
+  "name": "The Mandalorian",
+  "faction": "mercenary",
+  "season": "4",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Deployments Professional Printing/S4 Trandoshan Hunter.jpg",
+  "name": "Trandoshan Hunter",
+  "faction": "mercenary",
+  "season": "4",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Deployments Professional Printing/S4 Verena Talos.jpg",
+  "name": "Verena Talos",
+  "faction": "rebel",
+  "season": "4",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S1-4 Professional Printing Images/S1-4 Deployments Professional Printing/The Child - Approved.jpg",
+  "name": "The Child",
+  "faction": "mercenary",
+  "season": "1-4",
+  "type": "companion",
+  "note": ""
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Command Cards/Command Card - Apex Predator Approved.png",
+  "name": "Apex Predator",
+  "faction": "neutral",
+  "season": "5-6",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Command Cards/Command Card - Blend In Approved.png",
+  "name": "Blend In",
+  "faction": "rebel",
+  "season": "5-6",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Command Cards/Command Card - Cavalry Charge Approved.png",
+  "name": "Cavalry Charge",
+  "faction": "imperial",
+  "season": "5-6",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Command Cards/Command Card - Definition Love Approved.png",
+  "name": "Definition: 'Love'",
+  "faction": "mercenary",
+  "season": "5-6",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Command Cards/Command Card - Deploy the Garrison Approved.png",
+  "name": "Deploy the Garrison",
+  "faction": "imperial",
+  "season": "5-6",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Command Cards/Command Card - Face Me! Approved.png",
+  "name": "Face Me!",
+  "faction": "imperial",
+  "season": "5-6",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Command Cards/Command Card - Feint Approved.png",
+  "name": "Feint",
+  "faction": "neutral",
+  "season": "5-6",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Command Cards/Command Card - Rapid Recalibration Approved.png",
+  "name": "Rapid Recalibration",
+  "faction": "neutral",
+  "season": "5-6",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Command Cards/Command Card - Reactive Loyalties Approved.png",
+  "name": "Reactive Loyalties",
+  "faction": "neutral",
+  "season": "5-6",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Command Cards/Command Card - Rest in Peace Approved.png",
+  "name": "Rest in Peace",
+  "faction": "neutral",
+  "season": "5-6",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Command Cards/Command Card - Sniper Configuration Approved.png",
+  "name": "Sniper Configuration",
+  "faction": "rebel",
+  "season": "5-6",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Command Cards/Command Card - Static Pulse Approved.png",
+  "name": "Static Pulse",
+  "faction": "imperial",
+  "season": "5-6",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Command Cards/Command Card - Windfall Approved.png",
+  "name": "Windfall",
+  "faction": "mercenary",
+  "season": "5-6",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Command Cards/IACP Command Card - Ambush.png",
+  "name": "Ambush",
+  "faction": "rebel",
+  "season": "5-6",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Command Cards/IACP Command Card - Covering Fire - Approved.png",
+  "name": "Covering Fire",
+  "faction": "neutral",
+  "season": "5-6",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Command Cards/IACP Command Card - De Wanna Wanga - Approved.png",
+  "name": "De Wanna Wanga",
+  "faction": "mercenary",
+  "season": "5-6",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Command Cards/IACP Command Card - Demoralizing Monologue - Approved.png",
+  "name": "Demoralizing Monologue",
+  "faction": "imperial",
+  "season": "5-6",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Command Cards/IACP Command Card - Expose Weakness - Approved.png",
+  "name": "Expose Weakness",
+  "faction": "neutral",
+  "season": "5-6",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Command Cards/IACP Command Card - Honoring the Fallen - Approved.png",
+  "name": "Honoring the Fallen",
+  "faction": "mercenary",
+  "season": "5-6",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Command Cards/Overwhelming Impact Extended - Rebalanced.png",
+  "name": "Overwhelming Impact",
+  "faction": "neutral",
+  "season": "5-6",
+  "type": null,
+  "note": "Rebalanced"
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Command Cards/Wild Fire CC Extended Errata.png",
+  "name": "Wild Fire",
+  "faction": "rebel",
+  "season": "5-6",
+  "type": null,
+  "note": "Errata"
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Deployments/Clawdite Form - Scout Approved - Extended borders.png",
+  "name": "Clawdite Form: Scout",
+  "faction": "mercenary",
+  "season": "5-6",
+  "type": "form",
+  "note": ""
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Deployments/Clawdite Form - Senator Approved - Extended borders.png",
+  "name": "Clawdite Form: Senator",
+  "faction": "mercenary",
+  "season": "5-6",
+  "type": "form",
+  "note": ""
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Deployments/Clawdite Form - Soldier Approved - Extended borders.png",
+  "name": "Clawdite Form: Soldier",
+  "faction": "mercenary",
+  "season": "5-6",
+  "type": "form",
+  "note": ""
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Deployments/Dark Trooper Mk III - Approved - MPC.png",
+  "name": "Dark Trooper Mk III",
+  "faction": "imperial",
+  "season": "5-6",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Deployments/Doctor Aphra - MPC Printable.png",
+  "name": "Doctor Aphra",
+  "faction": "mercenary",
+  "season": "5-6",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Deployments/IACP Companion Dio - Approved extended.png",
+  "name": "Dio",
+  "faction": "imperial",
+  "season": "5-6",
+  "type": "companion",
+  "note": ""
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Deployments/IACP Deployment Card - AT-ST Approved.png",
+  "name": "AT-ST",
+  "faction": "imperial",
+  "season": "5-6",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Deployments/IACP Deployment Card - Agent Blaise Approved.png",
+  "name": "Agent Blaise",
+  "faction": "imperial",
+  "season": "5-6",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Deployments/IACP Deployment Card - Agent Kallus Approved.png",
+  "name": "Agent Kallus",
+  "faction": "imperial",
+  "season": "5-6",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Deployments/IACP Deployment Card - Bib Fortuna - Approved.png",
+  "name": "Bib Fortuna",
+  "faction": "mercenary",
+  "season": "5-6",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Deployments/IACP Deployment Card - CT-1701 - Approved.png",
+  "name": "CT-1701",
+  "faction": "rebel",
+  "season": "5-6",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Deployments/IACP Deployment Card - Cara Dune - Approved.png",
+  "name": "Cara Dune",
+  "faction": "rebel",
+  "season": "5-6",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Deployments/IACP Deployment Card - Cassian Approved.png",
+  "name": "Cassian Andor",
+  "faction": "rebel",
+  "season": "5-6",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Deployments/IACP Deployment Card - Davith - Approved.png",
+  "name": "Davith Elso",
+  "faction": "rebel",
+  "season": "5-6",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Deployments/IACP Deployment Card - Dengar Approved.png",
+  "name": "Dengar",
+  "faction": "mercenary",
+  "season": "5-6",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Deployments/IACP Deployment Card - Dewback Rider - Approved.png",
+  "name": "Dewback Rider",
+  "faction": "imperial",
+  "season": "5-6",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Deployments/IACP Deployment Card - Echo Base Troopers - Approved.png",
+  "name": "Echo Base Troopers",
+  "faction": "rebel",
+  "season": "5-6",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Deployments/IACP Deployment Card - First Strike - Approved.png",
+  "name": "First Strike",
+  "faction": "mercenary",
+  "season": "5-6",
+  "type": "upgrade",
+  "note": ""
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Deployments/IACP Deployment Card - Flametrooper - Approved.png",
+  "name": "Flametrooper",
+  "faction": "imperial",
+  "season": "5-6",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Deployments/IACP Deployment Card - Heavy Stormtrooper Approved.png",
+  "name": "Heavy Stormtrooper",
+  "faction": "imperial",
+  "season": "5-6",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Deployments/IACP Deployment Card - Iden Versio Approved.png",
+  "name": "Iden Versio",
+  "faction": "imperial",
+  "season": "5-6",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Deployments/IACP Deployment Card - K-2SO Approved.png",
+  "name": "K-2SO",
+  "faction": "rebel",
+  "season": "5-6",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Deployments/IACP Deployment Card - Ko-Tun Feralo - Approved.png",
+  "name": "Ko-Tun Feralo",
+  "faction": "rebel",
+  "season": "5-6",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Deployments/IACP Deployment Card - Luke Skywalker Approved.png",
+  "name": "Luke Skywalker (Jedi Knight)",
+  "faction": "rebel",
+  "season": "5-6",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Deployments/IACP Deployment Card - Mara Jade Approved.png",
+  "name": "Mara Jade",
+  "faction": "neutral",
+  "season": "5-6",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Deployments/IACP Deployment Card - Migs Mayfeld - Approved.png",
+  "name": "Migs Mayfeld",
+  "faction": "mercenary",
+  "season": "5-6",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Deployments/IACP Deployment Card - Moff Gideon - Approved.png",
+  "name": "Moff Gideon",
+  "faction": "imperial",
+  "season": "5-6",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Deployments/IACP Deployment Card - Murne Approved.png",
+  "name": "Murne Rin",
+  "faction": "rebel",
+  "season": "5-6",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Deployments/IACP Deployment Card - Snowtrooper - Approved.png",
+  "name": "Snowtrooper",
+  "faction": "imperial",
+  "season": "5-6",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Deployments/IACP Deployment Card - Terro Approved.png",
+  "name": "Captain Terro",
+  "faction": "imperial",
+  "season": "5-6",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Deployments/IACP Deployment Card - Wampa Approved.png",
+  "name": "Wampa",
+  "faction": "mercenary",
+  "season": "5-6",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Deployments/IACP Deployment Card - Z-6 Trooper - Approved.png",
+  "name": "Z-6 Trooper",
+  "faction": "rebel",
+  "season": "5-6",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Deployments/IACP Deployment Card - Zuckuss Approved.png",
+  "name": "Zuckuss",
+  "faction": "mercenary",
+  "season": "5-6",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Deployments/IACP S5 Deployment Card - Biv Bohdrik Approved.png",
+  "name": "Biv Bohdrik",
+  "faction": "rebel",
+  "season": "5",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Deployments/IACP S5 Deployment Card - HK-47 Approved.png",
+  "name": "HK-47",
+  "faction": "mercenary",
+  "season": "5",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Deployments/IACP Upgrade Card - Fury of Kashyyk Approved.png",
+  "name": "Fury of Kashyyyk",
+  "faction": "rebel",
+  "season": "5-6",
+  "type": "upgrade",
+  "note": ""
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Deployments/IACP Upgrade Card - Generals Ranks Approved.png",
+  "name": "The General's Ranks",
+  "faction": "imperial",
+  "season": "5-6",
+  "type": "upgrade",
+  "note": ""
+ },
+ {
+  "src": "Approved S5-6 Professional Printing/Deployments/IACP Upgrade Card Under Duress Approved.png",
+  "name": "Under Duress",
+  "faction": "mercenary",
+  "season": "5-6",
+  "type": "upgrade",
+  "note": ""
+ },
+ {
+  "src": "Season 10 - Printable MPC/Capitalize Final.png",
+  "name": "Capitalize",
+  "faction": "neutral",
+  "season": "10",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 10 - Printable MPC/Close the Gap final.png",
+  "name": "Close the Gap",
+  "faction": "neutral",
+  "season": "10",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 10 - Printable MPC/Cross-Training final.png",
+  "name": "Cross-Training",
+  "faction": "imperial",
+  "season": "10",
+  "type": "upgrade",
+  "note": ""
+ },
+ {
+  "src": "Season 10 - Printable MPC/Dengar Final.png",
+  "name": "Dengar",
+  "faction": "mercenary",
+  "season": "10",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 10 - Printable MPC/Moff Gideon final.png",
+  "name": "Moff Gideon",
+  "faction": "imperial",
+  "season": "10",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 10 - Printable MPC/Nemik_s Manifesto Final.png",
+  "name": "Nemik's Manifesto",
+  "faction": "rebel",
+  "season": "10",
+  "type": "upgrade",
+  "note": ""
+ },
+ {
+  "src": "Season 10 - Printable MPC/Overheated Final.png",
+  "name": "Overheated",
+  "faction": "mercenary",
+  "season": "10",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 10 - Printable MPC/Paz Vizsla Final.png",
+  "name": "Paz Vizsla",
+  "faction": "mercenary",
+  "season": "10",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 10 - Printable MPC/Rogue One Final.png",
+  "name": "Rogue One",
+  "faction": "rebel",
+  "season": "10",
+  "type": "upgrade",
+  "note": ""
+ },
+ {
+  "src": "Season 10 - Printable MPC/Smoke Grenade Final.png",
+  "name": "Smoke Grenade",
+  "faction": "neutral",
+  "season": "10",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 10 - Printable MPC/Speeder Bike Final.png",
+  "name": "74-Z Speeder Bike",
+  "faction": "imperial",
+  "season": "10",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 10 - Printable MPC/Take Position Final.png",
+  "name": "Take Position",
+  "faction": "neutral",
+  "season": "10",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 10 - Printable MPC/Tauntaun Rider Final.png",
+  "name": "Tauntaun Rider",
+  "faction": "rebel",
+  "season": "10",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 10 - Printable MPC/Tress Hacnua Final.png",
+  "name": "Tress Hacnua",
+  "faction": "rebel",
+  "season": "10",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 10 - Printable MPC/Wing Guard Final.png",
+  "name": "Wing Guard",
+  "faction": "mercenary",
+  "season": "10",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 11 - Printable MPC/AT-RT [Elite] [IACP].png",
+  "name": "AT-RT",
+  "faction": "rebel",
+  "season": "11",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 11 - Printable MPC/Cloned Reinforcements [IACP].png",
+  "name": "Cloned Reinforcements",
+  "faction": "imperial",
+  "season": "11",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 11 - Printable MPC/Dengar [IACP].png",
+  "name": "Dengar",
+  "faction": "mercenary",
+  "season": "11",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 11 - Printable MPC/Disengage [IACP].png",
+  "name": "Disengage",
+  "faction": "rebel",
+  "season": "11",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 11 - Printable MPC/Dr. Royce Hemlock [IACP].png",
+  "name": "Dr. Royce Hemlock",
+  "faction": "imperial",
+  "season": "11",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 11 - Printable MPC/Explosive Armaments [IACP].png",
+  "name": "Explosive Armaments",
+  "faction": "mercenary",
+  "season": "11",
+  "type": "upgrade",
+  "note": ""
+ },
+ {
+  "src": "Season 11 - Printable MPC/Imperial Citadel [IACP].png",
+  "name": "Imperial Citadel",
+  "faction": "imperial",
+  "season": "11",
+  "type": "upgrade",
+  "note": ""
+ },
+ {
+  "src": "Season 11 - Printable MPC/Lord of the Sith [IACP].png",
+  "name": "Lord of the Sith",
+  "faction": "imperial",
+  "season": "11",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 11 - Printable MPC/Mak Eshka_rey [IACP].png",
+  "name": "Mak Eshka'rey",
+  "faction": "rebel",
+  "season": "11",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 11 - Printable MPC/Paid in Beskar [IACP].png",
+  "name": "Paid in Beskar",
+  "faction": "neutral",
+  "season": "11",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 11 - Printable MPC/Purge Commander [Elite] [IACP].png",
+  "name": "Purge Commander",
+  "faction": "imperial",
+  "season": "11",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 11 - Printable MPC/Rogue One [IACP].png",
+  "name": "Rogue One",
+  "faction": "rebel",
+  "season": "11",
+  "type": "upgrade",
+  "note": ""
+ },
+ {
+  "src": "Season 11 - Printable MPC/Royal Guard Champion [IACP].png",
+  "name": "Royal Guard Champion",
+  "faction": "imperial",
+  "season": "11",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 11 - Printable MPC/Self-Augmentation [IACP].png",
+  "name": "Self-Augmentation",
+  "faction": "neutral",
+  "season": "11",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 11 - Printable MPC/Tress Hacnua [IACP].png",
+  "name": "Tress Hacnua",
+  "faction": "rebel",
+  "season": "11",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 11 - Printable MPC/You Will Not Deny Me [IACP].png",
+  "name": "You Will Not Deny Me",
+  "faction": "neutral",
+  "season": "11",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 12 - Printable MPC/74-Z Speeder Bike [Elite] [IACP].png",
+  "name": "74-Z Speeder Bike",
+  "faction": "imperial",
+  "season": "12",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 12 - Printable MPC/Bantha Rider [Elite] [IACP].png",
+  "name": "Bantha Rider",
+  "faction": "mercenary",
+  "season": "12",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 12 - Printable MPC/Bo-Katan Kryze [IACP].png",
+  "name": "Bo-Katan Kryze",
+  "faction": "mercenary",
+  "season": "12",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 12 - Printable MPC/CT-1701 [IACP].png",
+  "name": "CT-1701",
+  "faction": "rebel",
+  "season": "12",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 12 - Printable MPC/Dioxis Fumes [IACP].png",
+  "name": "Dioxis Fumes",
+  "faction": "neutral",
+  "season": "12",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 12 - Printable MPC/Gauntlet Blade [IACP].png",
+  "name": "Gauntlet Blade",
+  "faction": "mercenary",
+  "season": "12",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 12 - Printable MPC/Get Behind Me [IACP].png",
+  "name": "Get Behind Me!",
+  "faction": "neutral",
+  "season": "12",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 12 - Printable MPC/KX-Series Security Droid [Elite] [IACP].png",
+  "name": "KX-Series Security Droid",
+  "faction": "imperial",
+  "season": "12",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 12 - Printable MPC/Leia Organa [IACP].png",
+  "name": "Leia Organa",
+  "faction": "rebel",
+  "season": "12",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 12 - Printable MPC/Mandalorian Steel [IACP].png",
+  "name": "Mandalorian Steel",
+  "faction": "mercenary",
+  "season": "12",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 12 - Printable MPC/Mortar Trooper [Elite] [IACP].png",
+  "name": "Mortar Trooper",
+  "faction": "imperial",
+  "season": "12",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 12 - Printable MPC/Rebel Trooper [IACP].png",
+  "name": "Rebel Trooper",
+  "faction": "rebel",
+  "season": "12",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 12 - Printable MPC/Stimulants [IACP].png",
+  "name": "Stimulants",
+  "faction": "neutral",
+  "season": "12",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 12 - Printable MPC/The Armorer [IACP].png",
+  "name": "The Armorer",
+  "faction": "mercenary",
+  "season": "12",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 12 - Printable MPC/Wookiee Rage [IACP].png",
+  "name": "Wookiee Rage",
+  "faction": "neutral",
+  "season": "12",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 12 - Printable MPC/Yoda [IACP].png",
+  "name": "Yoda",
+  "faction": "rebel",
+  "season": "12",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 7 - Printable MPC/S7 MPC - Command Cards/S7 Forbidden Knowledge - Printing.png",
+  "name": "Forbidden Knowledge",
+  "faction": "mercenary",
+  "season": "7",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 7 - Printable MPC/S7 MPC - Command Cards/S7 Guerilla Warfare - Printing.png",
+  "name": "Guerilla Warfare",
+  "faction": "rebel",
+  "season": "7",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 7 - Printable MPC/S7 MPC - Command Cards/S7 Karabast! - Printing.png",
+  "name": "Karabast!",
+  "faction": "rebel",
+  "season": "7",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 7 - Printable MPC/S7 MPC - Command Cards/S7 Lure of the Dark Side - Printing.png",
+  "name": "Lure of the Dark Side",
+  "faction": "imperial",
+  "season": "7",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 7 - Printable MPC/S7 MPC - Command Cards/S7 Of No Importance - Printing.png",
+  "name": "Of No Importance",
+  "faction": "neutral",
+  "season": "7",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 7 - Printable MPC/S7 MPC - Command Cards/S7 Reduce to Rubble - Printing.png",
+  "name": "Reduce to Rubble",
+  "faction": "neutral",
+  "season": "7",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 7 - Printable MPC/S7 MPC - Command Cards/S7 Savage Vigor - Printing.png",
+  "name": "Savage Vigor",
+  "faction": "neutral",
+  "season": "7",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 7 - Printable MPC/S7 MPC - Command Cards/S7 Still Faster Than You - Printing.png",
+  "name": "Still Faster Than You",
+  "faction": "mercenary",
+  "season": "7",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 7 - Printable MPC/S7 MPC - Command Cards/S7 There is Another - Printing.png",
+  "name": "There is Another",
+  "faction": "rebel",
+  "season": "7",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 7 - Printable MPC/S7 MPC - Command Cards/S7 Triangulate - Printing.png",
+  "name": "Triangulate",
+  "faction": "neutral",
+  "season": "7",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 7 - Printable MPC/S7 MPC - Deployments/S7 Cad Bane - mpc printable.png",
+  "name": "Cad Bane",
+  "faction": "mercenary",
+  "season": "7",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 7 - Printable MPC/S7 MPC - Deployments/S7 Electrobatons - mpc printable.png",
+  "name": "Electrobatons / Electrohammer",
+  "faction": "imperial",
+  "season": "7",
+  "type": "loadout",
+  "note": ""
+ },
+ {
+  "src": "Season 7 - Printable MPC/S7 MPC - Deployments/S7 Electrohammer - mpc printable.png",
+  "name": "Electrohammer / Electrostaff",
+  "faction": "imperial",
+  "season": "7",
+  "type": "loadout",
+  "note": ""
+ },
+ {
+  "src": "Season 7 - Printable MPC/S7 MPC - Deployments/S7 Electrostaff - mpc printable.png",
+  "name": "Electrostaff / Electrobatons",
+  "faction": "imperial",
+  "season": "7",
+  "type": "loadout",
+  "note": ""
+ },
+ {
+  "src": "Season 7 - Printable MPC/S7 MPC - Deployments/S7 HK Assassin Droid - mpc printable.png",
+  "name": "HK Assassin Droid",
+  "faction": "mercenary",
+  "season": "7",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 7 - Printable MPC/S7 MPC - Deployments/S7 Heir to the Jedi - mpc printable.png",
+  "name": "Heir to the Jedi",
+  "faction": "rebel",
+  "season": "7",
+  "type": "upgrade",
+  "note": ""
+ },
+ {
+  "src": "Season 7 - Printable MPC/S7 MPC - Deployments/S7 Hired Guns - mpc printable.png",
+  "name": "Hired Guns",
+  "faction": "mercenary",
+  "season": "7",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 7 - Printable MPC/S7 MPC - Deployments/S7 Leia Organa - mpc printable.png",
+  "name": "Leia Organa",
+  "faction": "rebel",
+  "season": "7",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 7 - Printable MPC/S7 MPC - Deployments/S7 Punishing Strike - mpc printable.png",
+  "name": "Punishing Strike",
+  "faction": "mercenary",
+  "season": "7",
+  "type": "upgrade",
+  "note": ""
+ },
+ {
+  "src": "Season 7 - Printable MPC/S7 MPC - Deployments/S7 Purge Commander - mpc printable.png",
+  "name": "Purge Commander",
+  "faction": "imperial",
+  "season": "7",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 7 - Printable MPC/S7 MPC - Deployments/S7 Purge Trooper - mpc printable.png",
+  "name": "Purge Trooper",
+  "faction": "imperial",
+  "season": "7",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 7 - Printable MPC/S7 MPC - Deployments/S7 Rancor - mpc printable.png",
+  "name": "Rancor",
+  "faction": "mercenary",
+  "season": "7",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 7 - Printable MPC/S7 MPC - Deployments/S7 Saw Gerrera - mpc printable.png",
+  "name": "Saw Gerrera",
+  "faction": "rebel",
+  "season": "7",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 7 - Printable MPC/S7 MPC - Deployments/S7 Shoretrooper - mpc printable.png",
+  "name": "Shoretrooper",
+  "faction": "imperial",
+  "season": "7",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 7 - Printable MPC/S7 MPC - Deployments/S7 Smuggling Compartment - mpc printable.png",
+  "name": "Smuggling Compartment",
+  "faction": "neutral",
+  "season": "7",
+  "type": "upgrade",
+  "note": ""
+ },
+ {
+  "src": "Season 7 - Printable MPC/S7 MPC - Deployments/S7 Taron Malicos  mpc printable.png",
+  "name": "Taron Malicos",
+  "faction": "mercenary",
+  "season": "7",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 7 - Printable MPC/S7 MPC - Deployments/S7 The Grand Inquisitor - mpc printable.png",
+  "name": "The Grand Inquisitor",
+  "faction": "imperial",
+  "season": "7",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 7 - Printable MPC/S7 MPC - Deployments/S7 Zeb Orrelios - mpc printable.png",
+  "name": "Zeb Orrelios",
+  "faction": "rebel",
+  "season": "7",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 8 - Printable MPC/All in a Days Work - MPC.png",
+  "name": "All in a Day's Work",
+  "faction": "neutral",
+  "season": "8",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 8 - Printable MPC/BD-1 Approved - MPC.png",
+  "name": "BD-1",
+  "faction": "rebel",
+  "season": "8",
+  "type": "companion",
+  "note": ""
+ },
+ {
+  "src": "Season 8 - Printable MPC/Baze Malbus Approved - MPC.png",
+  "name": "Baze Malbus",
+  "faction": "rebel",
+  "season": "8",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 8 - Printable MPC/Bossk Approved - MPC.png",
+  "name": "Bossk",
+  "faction": "mercenary",
+  "season": "8",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 8 - Printable MPC/Cal Kestis Approved - MPC.png",
+  "name": "Cal Kestis",
+  "faction": "rebel",
+  "season": "8",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 8 - Printable MPC/Cal_s Buddy approved - MPC.png",
+  "name": "Cal's Buddy",
+  "faction": "rebel",
+  "season": "8",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 8 - Printable MPC/Chirrut Imwe Approved - MPC.png",
+  "name": "Chirrut Imwe",
+  "faction": "rebel",
+  "season": "8",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 8 - Printable MPC/Choose a Side Approved - MPC.png",
+  "name": "Choose a Side",
+  "faction": "mercenary",
+  "season": "8",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 8 - Printable MPC/Del Meeko Approved - MPC.png",
+  "name": "Del Meeko",
+  "faction": "imperial",
+  "season": "8",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 8 - Printable MPC/Desperate Escape - MPC.png",
+  "name": "Desperate Escape",
+  "faction": "mercenary",
+  "season": "8",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 8 - Printable MPC/Disable Approved - MPC.png",
+  "name": "Disable",
+  "faction": "neutral",
+  "season": "8",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 8 - Printable MPC/Double or Nothing approved.png",
+  "name": "Double or Nothing",
+  "faction": "neutral",
+  "season": "8",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 8 - Printable MPC/Elusive approved - MPC.png",
+  "name": "Elusive",
+  "faction": "neutral",
+  "season": "8",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 8 - Printable MPC/Field Promotion approved - MPC.png",
+  "name": "Field Promotion",
+  "faction": "neutral",
+  "season": "8",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 8 - Printable MPC/Final Stand Approved - MPC.png",
+  "name": "Final Stand",
+  "faction": "rebel",
+  "season": "8",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 8 - Printable MPC/Force Drain Approved - MPC.png",
+  "name": "Force Drain",
+  "faction": "imperial",
+  "season": "8",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 8 - Printable MPC/Gar Saxon Approved - MPC.png",
+  "name": "Gar Saxon",
+  "faction": "mercenary",
+  "season": "8",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 8 - Printable MPC/Just Business approved - MPC.png",
+  "name": "Just Business",
+  "faction": "mercenary",
+  "season": "8",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 8 - Printable MPC/Kuill Approved - MPC.png",
+  "name": "Kuill",
+  "faction": "mercenary",
+  "season": "8",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 8 - Printable MPC/Lightbow Approved - MPC.png",
+  "name": "Lightbow",
+  "faction": "rebel",
+  "season": "8",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 8 - Printable MPC/Nexu Approved - MPC.png",
+  "name": "Nexu",
+  "faction": "mercenary",
+  "season": "8",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 8 - Printable MPC/Orbital Bombardment Approved - MPC.png",
+  "name": "Orbital Bombardment",
+  "faction": "neutral",
+  "season": "8",
+  "type": "upgrade",
+  "note": ""
+ },
+ {
+  "src": "Season 8 - Printable MPC/Overwatch Approved - MPC.png",
+  "name": "Overwatch",
+  "faction": "imperial",
+  "season": "8",
+  "type": "upgrade",
+  "note": ""
+ },
+ {
+  "src": "Season 8 - Printable MPC/Personal Energy Shield - MPC.png",
+  "name": "Personal Energy Shield",
+  "faction": "neutral",
+  "season": "8",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 8 - Printable MPC/Repair Approved - MPC.png",
+  "name": "Repair",
+  "faction": "neutral",
+  "season": "8",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 8 - Printable MPC/Reverse Engineer Approved - MPC.png",
+  "name": "Reverse Engineer",
+  "faction": "neutral",
+  "season": "8",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 8 - Printable MPC/Saska Teft Approved - MPC.png",
+  "name": "Saska Teft",
+  "faction": "rebel",
+  "season": "8",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 8 - Printable MPC/Scout Trooper Approved - MPC.png",
+  "name": "Scout Trooper",
+  "faction": "imperial",
+  "season": "8",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 8 - Printable MPC/Second Sister Approved - MPC.png",
+  "name": "Second Sister",
+  "faction": "imperial",
+  "season": "8",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 8 - Printable MPC/Set the Charge Approved - MPC.png",
+  "name": "Set the Charge",
+  "faction": "neutral",
+  "season": "8",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 8 - Printable MPC/Supercharge approved - MPC.png",
+  "name": "Supercharge",
+  "faction": "neutral",
+  "season": "8",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 8 - Printable MPC/Supercommando Approved - MPC.png",
+  "name": "Super Commando",
+  "faction": "mercenary",
+  "season": "8",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 8 - Printable MPC/Support Specialist approved - MPC.png",
+  "name": "Support Specialist",
+  "faction": "imperial",
+  "season": "8",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 8 - Printable MPC/Technician Training Approved - MPC.png",
+  "name": "Technician Training",
+  "faction": "neutral",
+  "season": "8",
+  "type": "upgrade",
+  "note": ""
+ },
+ {
+  "src": "Season 8 - Printable MPC/Trandoshan Terror Approved - MPC.png",
+  "name": "Trandoshan Terror",
+  "faction": "mercenary",
+  "season": "8",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 8 - Printable MPC/Vaders Finest Approved - MPC.png",
+  "name": "Vader's Finest",
+  "faction": "imperial",
+  "season": "8",
+  "type": "upgrade",
+  "note": ""
+ },
+ {
+  "src": "Season 8 - Printable MPC/Verena Approved - MPC.png",
+  "name": "Verena Talos",
+  "faction": "rebel",
+  "season": "8",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 9 - Printable MPC/A New Hope HD.png",
+  "name": "A New Hope",
+  "faction": "rebel",
+  "season": "9",
+  "type": "upgrade",
+  "note": ""
+ },
+ {
+  "src": "Season 9 - Printable MPC/Beatdown HD.png",
+  "name": "Beatdown",
+  "faction": "neutral",
+  "season": "9",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 9 - Printable MPC/Bodhi Rook HD.png",
+  "name": "Bodhi Rook",
+  "faction": "rebel",
+  "season": "9",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 9 - Printable MPC/Dangerous Prey HD.png",
+  "name": "Dangerous Prey",
+  "faction": "mercenary",
+  "season": "9",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 9 - Printable MPC/Disarm HD.png",
+  "name": "Disarm",
+  "faction": "mercenary",
+  "season": "9",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 9 - Printable MPC/Ewok Warrior HD.png",
+  "name": "Ewok Warrior",
+  "faction": "rebel",
+  "season": "9",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 9 - Printable MPC/Fennec Shand HD.png",
+  "name": "Fennec Shand",
+  "faction": "mercenary",
+  "season": "9",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 9 - Printable MPC/Fifth Brother HD.png",
+  "name": "Fifth Brother",
+  "faction": "imperial",
+  "season": "9",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 9 - Printable MPC/Imperial Officer HD.png",
+  "name": "Imperial Officer",
+  "faction": "imperial",
+  "season": "9",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 9 - Printable MPC/Jyn Erso HD.png",
+  "name": "Jyn Erso",
+  "faction": "rebel",
+  "season": "9",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 9 - Printable MPC/Krrsantan HD.png",
+  "name": "Krrsantan",
+  "faction": "mercenary",
+  "season": "9",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 9 - Printable MPC/Meditation HD.png",
+  "name": "Meditation",
+  "faction": "rebel",
+  "season": "9",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 9 - Printable MPC/Retaliation HD.png",
+  "name": "Retaliation",
+  "faction": "neutral",
+  "season": "9",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 9 - Printable MPC/Scavenged Walker HD.png",
+  "name": "Scavenged Walker",
+  "faction": "mercenary",
+  "season": "9",
+  "type": "upgrade",
+  "note": ""
+ },
+ {
+  "src": "Season 9 - Printable MPC/Transmit the Plans HD.png",
+  "name": "Transmit the Plans",
+  "faction": "rebel",
+  "season": "9",
+  "type": null,
+  "note": ""
+ },
+ {
+  "src": "Season 9 - Printable MPC/You will not deny me HD.png",
+  "name": "You Will Not Deny Me",
+  "faction": "imperial",
+  "season": "9",
+  "type": null,
+  "note": ""
+ }
+]
