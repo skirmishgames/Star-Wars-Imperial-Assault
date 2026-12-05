@@ -13,3 +13,15 @@ Things to confirm with the IACP community. Fix them in `tools/iacp-meta.json` an
 | Shyla Varad | S1 | Grey (regular) frame while other unique figures are red. Confirm this is intended. |
 | Older versions | Same name in a later season | The earlier card is marked "Older version" and hidden by default. Confirm each replacement (Dengar S5-6 and S10 by S11, Leia Organa S1 and S7 by S12, and so on). |
 | Electrobatons, Electrohammer, Electrostaff | S7 loadouts | Each file holds both faces. Front is the top face. Check the cut lines on a test print. |
+
+## Skirmish map puzzle guides
+
+Redrawn from Trevor Payton's PDFs by reading each grid. Check a few against the printed skirmish map sheets.
+
+| Map | What to check |
+|---|---|
+| All maps | Light blue spaces are shown as difficult terrain. Confirm that is what the guides mean. |
+| Chopper Base Atollon | The blue outline around one space near tile 10B is not shown. What does it mark? |
+| Temple Gardens | The guide has no tile numbers on the map, only the tile list. |
+| Tyrants of Lothal (Lothal Wastes), Wave 11 packs | Not in the guides, so not on the site yet. |
+| Tile list differs from the numbers on the map | 30th Floor Plaza (32B on map, not in list), Wasskah Hunting Ground (29B on map, 28B in list), Hangar Bay (29A on map only), Hoth Battlefield (03A in list only), Endor Defense Station (35A in list only), The Pit of Carkoon (17B in list only), Nal Hutta Borderlands (35B, 38B in list only), Tarkin Initiative Labs (37A, 38A, 39A x3 on map; 37B, 38B, 39B x3 in list). The site shows the guide's tile list. |

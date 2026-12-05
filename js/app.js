@@ -1,10 +1,11 @@
-import { IACP_CARDS } from './data/iacp.js?v=b8f714feab';
-import { queue, settings, cards as customCards } from './store.js?v=b8f714feab';
-import { makePdf, perPage } from './print.js?v=b8f714feab';
-import { loadImage, renderTrimmed, customBack, TEMPLATES } from './render.js?v=b8f714feab';
-import { campaignView } from './campaign.js?v=b8f714feab';
-import { creatorView } from './creator.js?v=b8f714feab';
-import { h, toast, stepper, FACTIONS } from './ui.js?v=b8f714feab';
+import { IACP_CARDS } from './data/iacp.js?v=9915b4bcb4';
+import { queue, settings, cards as customCards } from './store.js?v=9915b4bcb4';
+import { makePdf, perPage } from './print.js?v=9915b4bcb4';
+import { loadImage, renderTrimmed, customBack, TEMPLATES } from './render.js?v=9915b4bcb4';
+import { skirmishView } from './skirmish.js?v=9915b4bcb4';
+import { campaignView } from './campaign.js?v=9915b4bcb4';
+import { creatorView } from './creator.js?v=9915b4bcb4';
+import { h, toast, stepper, FACTIONS } from './ui.js?v=9915b4bcb4';
 
 const app = document.getElementById('app');
 const BY_ID = new Map(IACP_CARDS.map((c) => [c.id, c]));
@@ -298,13 +299,14 @@ function aboutView() {
   app.replaceChildren(h('section', { class: 'panel prose' },
     h('div', { class: 'eyebrow' }, 'About'),
     h('h1', {}, 'About this tool'),
-    h('p', {}, 'A free fan tool for Star Wars: Imperial Assault. Print cards from the IA Continuity Project, make your own deployment, skirmish upgrade and command cards, and look up campaign mission maps. Everything you make stays in your browser. Use the backup buttons on the Create tab to move your cards to another device.'),
+    h('p', {}, 'A free fan tool for Star Wars: Imperial Assault. Print cards from the IA Continuity Project, make your own deployment, skirmish upgrade and command cards, and look up campaign mission maps and skirmish map layouts. Everything you make stays in your browser. Use the backup buttons on the Create tab to move your cards to another device.'),
     h('p', {}, 'More player aids and campaign tools are planned.'),
     h('h2', {}, 'Credits'),
     h('ul', { class: 'credit-list' },
       h('li', {}, 'IACP card images by the ', h('a', { href: 'https://ia-continuityproject.com/about-the-project/', target: '_blank', rel: 'noopener' }, 'IA Continuity Project'), ', hosted with their permission. Visit their site for current rules, the map rotation and events.'),
       h('li', {}, 'Card frames and layout for the card creator come from the ', h('a', { href: 'https://boardgamegeek.com/thread/3435842/imperial-card-creator-suite-v213', target: '_blank', rel: 'noopener' }, 'Imperial Card Creator Suite'), ' by ', h('a', { href: 'https://boardgamegeek.com/profile/ToTaCe', target: '_blank', rel: 'noopener' }, 'ToTaCe'), '. ToTaCe credits resources from IACP, Bolt_Lightening\'s Republic Assault and template images by Jonathan, and thanks Juan Carlos Mateos and Eduardo Treto for the Spanish translation.'),
       h('li', {}, 'Campaign mission map data from ', h('a', { href: 'https://github.com/zackgomez/iamapbuilder', target: '_blank', rel: 'noopener' }, 'IA Map Builder'), ' by Zack Gomez, used under the MIT licence.'),
+      h('li', {}, 'Skirmish map layouts from the ', h('a', { href: 'https://ffg-forum-archive.entropicdreams.com/topic/187822-skirmish-map-puzzle-guides', target: '_blank', rel: 'noopener' }, 'Skirmish Map Puzzle Guides'), ' by Trevor Payton (thereisnotry), redrawn for this site.'),
       h('li', {}, 'Imperial Assault card templates shared by TheCrazyEyes on Reddit were used as reference.'),
       h('li', {}, 'Fonts: Saira Condensed and Crimson Pro (SIL Open Font License). Game symbols from the font bundled with the Imperial Card Creator Suite.')),
     h('p', { class: 'muted small' }, 'Star Wars: Imperial Assault is published by Fantasy Flight Games. Star Wars is owned by Lucasfilm. This site is not affiliated with or endorsed by either. No cards are sold here.'),
@@ -325,6 +327,7 @@ function route() {
   else if (tab === 'about') aboutView();
   else if (tab === 'create') creatorView(app, arg);
   else if (tab === 'campaign') campaignView(app, arg, arg2);
+  else if (tab === 'skirmish') skirmishView(app, arg, arg2);
   else libraryView();
   updateBadge();
   window.scrollTo(0, 0);
@@ -334,7 +337,7 @@ document.getElementById('theme-btn').addEventListener('click', () => {
   const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
   document.documentElement.dataset.theme = next;
   settings.set({ theme: next });
-  if (location.hash.startsWith('#campaign')) route();
+  if (/^#(campaign|skirmish)/.test(location.hash)) route();
 });
 window.addEventListener('hashchange', route);
 route();
