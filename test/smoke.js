@@ -80,6 +80,8 @@ const SHOTS = process.env.SHOTS || '';
   await page.locator('.mission').first().click();
   await page.waitForSelector('.map-holder svg');
   ok(await page.getByText('Tiles needed').isVisible(), 'skirmish map page shows tiles');
+  await page.goto(BASE + '#resources');
+  ok(await page.getByRole('heading', { name: 'Imperial Assault Data Vault' }).isVisible(), 'resources page lists the Data Vault');
   await page.goto(BASE + '#about');
   ok(await page.getByText('IA Continuity Project').first().isVisible(), 'about page credits IACP');
   ok(errors.length === 0, 'no console errors' + (errors.length ? ': ' + errors.join(' | ') : ''));

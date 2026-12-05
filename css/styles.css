@@ -267,3 +267,19 @@ code { background: var(--panel-2); border: 1px solid var(--line); padding: 0 4px
 @media (max-width: 520px) {
   .tabs a { padding: 8px 7px 9px; font-size: .9rem; letter-spacing: .03em; }
 }
+
+/* Resources */
+.res-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; margin-bottom: 18px; }
+.res-card { display: grid; gap: 10px; align-content: start; background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--red); box-shadow: var(--shadow); padding: 16px; clip-path: polygon(0 0, 100% 0, 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut))); }
+.res-card h2 { margin: 2px 0 2px; }
+.res-card p { margin: 0; }
+.res-card .row { margin-top: auto; }
+.res-grid.compact .res-card { border-top-color: var(--steel); }
+.res-grid.compact .res-card h2 { font-size: 1.15rem; }
+.res-grid.compact .res-card p { font-size: .92rem; color: var(--muted); }
+.res-sub { margin: 26px 0 12px; }
+@media (max-width: 520px) { .tabs a { padding: 8px 6px 9px; font-size: .86rem; letter-spacing: .02em; } }
+@media (max-width: 560px) {
+  .tabs { flex-wrap: wrap; justify-content: center; overflow: visible; row-gap: 0; }
+  .tabs a { padding: 7px 8px 8px; font-size: .92rem; }
+}

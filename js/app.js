@@ -1,11 +1,12 @@
-import { IACP_CARDS } from './data/iacp.js?v=d2dc2264b2';
-import { queue, settings, cards as customCards } from './store.js?v=d2dc2264b2';
-import { makePdf, perPage } from './print.js?v=d2dc2264b2';
-import { loadImage, renderTrimmed, customBack, TEMPLATES } from './render.js?v=d2dc2264b2';
-import { skirmishView } from './skirmish.js?v=d2dc2264b2';
-import { campaignView } from './campaign.js?v=d2dc2264b2';
-import { creatorView } from './creator.js?v=d2dc2264b2';
-import { h, toast, stepper, FACTIONS } from './ui.js?v=d2dc2264b2';
+import { IACP_CARDS } from './data/iacp.js?v=ddda067e17';
+import { queue, settings, cards as customCards } from './store.js?v=ddda067e17';
+import { makePdf, perPage } from './print.js?v=ddda067e17';
+import { loadImage, renderTrimmed, customBack, TEMPLATES } from './render.js?v=ddda067e17';
+import { resourcesView } from './resources.js?v=ddda067e17';
+import { skirmishView } from './skirmish.js?v=ddda067e17';
+import { campaignView } from './campaign.js?v=ddda067e17';
+import { creatorView } from './creator.js?v=ddda067e17';
+import { h, toast, stepper, FACTIONS } from './ui.js?v=ddda067e17';
 
 const app = document.getElementById('app');
 const BY_ID = new Map(IACP_CARDS.map((c) => [c.id, c]));
@@ -306,6 +307,7 @@ function aboutView() {
       h('li', {}, 'Imperial Assault card templates shared by TheCrazyEyes on Reddit were used as reference.'),
       h('li', {}, 'Fonts: Saira Condensed and Crimson Pro (SIL Open Font License). Game symbols from the font bundled with the Imperial Card Creator Suite.')),
     h('p', { class: 'muted small' }, 'Star Wars: Imperial Assault is published by Fantasy Flight Games. Star Wars is owned by Lucasfilm. This site is not affiliated with or endorsed by either. No cards are sold here.'),
+    h('p', {}, 'More community projects are on the ', h('a', { href: '#resources' }, 'Resources'), ' page.'),
     h('h2', {}, 'Contact'),
     h('p', {}, 'Made by ', h('a', { href: 'https://boardgamegeek.com/profile/slyfoxbgg', target: '_blank', rel: 'noopener' }, 'Ivan'), '. Questions, corrections or ideas: ', h('a', { href: 'mailto:skirmishgames.app@gmail.com' }, 'skirmishgames.app@gmail.com'), '.'),
     h('p', {}, h('a', { href: 'https://skirmishgames.app' }, 'More skirmish game tools')),
@@ -324,6 +326,7 @@ function route() {
   else if (tab === 'create') creatorView(app, arg);
   else if (tab === 'campaign') campaignView(app, arg, arg2);
   else if (tab === 'skirmish') skirmishView(app, arg, arg2);
+  else if (tab === 'resources') resourcesView(app);
   else libraryView();
   updateBadge();
   window.scrollTo(0, 0);

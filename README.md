@@ -7,6 +7,7 @@ A free fan toolkit for Star Wars: Imperial Assault, live at https://swia.skirmis
 - Print with no backs, with fold-over backs (the back sits above the front so you can fold and glue), or with backs on their own pages for double-sided printing.
 - Cards print at Standard American (56 x 87 mm) and Mini American (41 x 63 mm) with shared cut lines.
 - Skirmish tools: map puzzle guides for 47 skirmish maps with tile lists, filtered by box and player count, with search.
+- Resources: links to other community projects, such as the Imperial Assault Skirmish Map Project and the Imperial Assault Data Vault.
 - Campaign tools: mission maps for all 138 campaign missions with tile lists, filtered by box and mission type, with search.
 
 Custom cards save in your browser. Use the backup buttons on the Create tab to move them to another device.

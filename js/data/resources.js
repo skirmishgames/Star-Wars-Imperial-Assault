@@ -1,0 +1,31 @@
+// Community resources listed on the Resources page. Add new entries here.
+export const RESOURCES = [
+  {
+    id: 'skirmish-map-project',
+    title: 'Imperial Assault Skirmish Map Project',
+    by: 'Nick (nickv2002), from original maps by Ibsh, with scans and retouching by many community members',
+    kind: 'Skirmish maps',
+    text: 'High-resolution scans of every skirmish map at 300 dpi, as JPG and PDF. Print single maps as playmats, or download printable groups by wave and tournament rotation. Includes the four-player maps and the raid maps.',
+    links: [['GitHub', 'https://github.com/nickv2002/Imperial-Assault-Skirmish-Map-Project']],
+  },
+  {
+    id: 'data-vault',
+    title: 'Imperial Assault Data Vault',
+    by: 'lvisintini',
+    kind: 'Game data',
+    text: 'Data and images for the whole game as JSON: deployment, command, upgrade, class, agenda and supply cards, heroes, missions, map tiles and layouts, miniatures and products. Comes with a browser to look through the records. MIT licence.',
+    links: [['Data explorer', 'https://lvisintini.github.io/imperial-assault-data/'], ['GitHub', 'https://github.com/lvisintini/imperial-assault-data']],
+  },
+];
+
+// Sources this toolkit is built from. Shown under the community resources.
+export const USED_HERE = [
+  { title: 'IA Continuity Project', by: 'IACP', text: 'Community-run continuation of Imperial Assault skirmish: new cards, rules and events. Card images on this site are theirs, hosted with permission.',
+    links: [['Website', 'https://ia-continuityproject.com/about-the-project/']] },
+  { title: 'Imperial Card Creator Suite', by: 'ToTaCe', text: 'Windows app for making custom cards. The card creator on this site uses its frames and layout.',
+    links: [['BoardGameGeek thread', 'https://boardgamegeek.com/thread/3435842/imperial-card-creator-suite-v213']] },
+  { title: 'IA Map Builder', by: 'Zack Gomez', text: 'Map data for every campaign mission, used for the mission maps on this site. MIT licence.',
+    links: [['GitHub', 'https://github.com/zackgomez/iamapbuilder']] },
+  { title: 'Skirmish Map Puzzle Guides', by: 'Trevor Payton (thereisnotry)', text: 'Tile-by-tile guides for building each skirmish map, redrawn for the map puzzle guides on this site.',
+    links: [['Forum thread (archive)', 'https://ffg-forum-archive.entropicdreams.com/topic/187822-skirmish-map-puzzle-guides']] },
+];

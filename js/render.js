@@ -1,6 +1,6 @@
 // Canvas renderer for custom cards. Positions are in template pixels (about 300 dpi,
 // bleed included), taken from the layout of the Imperial Card Creator Suite by ToTaCe.
-import { layoutText, fitLine, DICE } from './markup.js?v=d2dc2264b2';
+import { layoutText, fitLine, DICE } from './markup.js?v=ddda067e17';
 
 export const TEMPLATES = {
   deployment: { w: 731, h: 1108, trim: { x: 32, y: 34, w: 667, h: 1040 }, size: 'standard' },
