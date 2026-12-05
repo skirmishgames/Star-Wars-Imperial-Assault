@@ -1,6 +1,14 @@
 // Community resources listed on the Resources page. Add new entries here.
 export const RESOURCES = [
   {
+    id: 'ibsh-maps',
+    title: "Ibsh's printable skirmish maps",
+    by: 'Ibrahim Shaath (Ibsh)',
+    kind: 'Skirmish maps',
+    text: 'The original high-resolution skirmish map images, at 300 pixels per inch, made for printing as playmats. Ibsh stopped adding maps in 2017; the Skirmish Map Project below took over and has the later maps.',
+    links: [['Website', 'http://ibrahimshaath.co.uk/imperialassault/'], ['Forum thread (archive)', 'https://ffg-forum-archive.entropicdreams.com/topic/186906-pre-assembled-skirmish-maps']],
+  },
+  {
     id: 'skirmish-map-project',
     title: 'Imperial Assault Skirmish Map Project',
     by: 'Nick (nickv2002), from original maps by Ibsh, with scans and retouching by many community members',
