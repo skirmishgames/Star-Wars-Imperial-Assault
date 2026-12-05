@@ -1,11 +1,11 @@
-import { IACP_CARDS } from './data/iacp.js?v=9915b4bcb4';
-import { queue, settings, cards as customCards } from './store.js?v=9915b4bcb4';
-import { makePdf, perPage } from './print.js?v=9915b4bcb4';
-import { loadImage, renderTrimmed, customBack, TEMPLATES } from './render.js?v=9915b4bcb4';
-import { skirmishView } from './skirmish.js?v=9915b4bcb4';
-import { campaignView } from './campaign.js?v=9915b4bcb4';
-import { creatorView } from './creator.js?v=9915b4bcb4';
-import { h, toast, stepper, FACTIONS } from './ui.js?v=9915b4bcb4';
+import { IACP_CARDS } from './data/iacp.js?v=4413118e42';
+import { queue, settings, cards as customCards } from './store.js?v=4413118e42';
+import { makePdf, perPage } from './print.js?v=4413118e42';
+import { loadImage, renderTrimmed, customBack, TEMPLATES } from './render.js?v=4413118e42';
+import { skirmishView } from './skirmish.js?v=4413118e42';
+import { campaignView } from './campaign.js?v=4413118e42';
+import { creatorView } from './creator.js?v=4413118e42';
+import { h, toast, stepper, FACTIONS } from './ui.js?v=4413118e42';
 
 const app = document.getElementById('app');
 const BY_ID = new Map(IACP_CARDS.map((c) => [c.id, c]));
@@ -298,8 +298,8 @@ async function printView() {
 function aboutView() {
   app.replaceChildren(h('section', { class: 'panel prose' },
     h('div', { class: 'eyebrow' }, 'About'),
-    h('h1', {}, 'About this tool'),
-    h('p', {}, 'A free fan tool for Star Wars: Imperial Assault. Print cards from the IA Continuity Project, make your own deployment, skirmish upgrade and command cards, and look up campaign mission maps and skirmish map layouts. Everything you make stays in your browser. Use the backup buttons on the Create tab to move your cards to another device.'),
+    h('h1', {}, 'About the Imperial Assault Toolkit'),
+    h('p', {}, 'A free fan toolkit for Star Wars: Imperial Assault. Print cards from the IA Continuity Project, make your own deployment, skirmish upgrade and command cards, and look up campaign mission maps and skirmish map layouts. Everything you make stays in your browser. Use the backup buttons on the Create tab to move your cards to another device.'),
     h('p', {}, 'More player aids and campaign tools are planned.'),
     h('h2', {}, 'Credits'),
     h('ul', { class: 'credit-list' },

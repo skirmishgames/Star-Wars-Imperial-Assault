@@ -1,6 +1,6 @@
 // Canvas renderer for custom cards. Positions are in template pixels (about 300 dpi,
 // bleed included), taken from the layout of the Imperial Card Creator Suite by ToTaCe.
-import { layoutText, fitLine, DICE } from './markup.js?v=9915b4bcb4';
+import { layoutText, fitLine, DICE } from './markup.js?v=4413118e42';
 
 export const TEMPLATES = {
   deployment: { w: 731, h: 1108, trim: { x: 32, y: 34, w: 667, h: 1040 }, size: 'standard' },
@@ -207,21 +207,25 @@ async function drawCommand(ctx, c, t) {
   const base = await loadImage(c.restriction ? 'assets/frames/command/base-restriction.png' : 'assets/frames/command/base.png');
   ctx.drawImage(base, 0, 0);
   centredLine(ctx, c.name || '', { ...F_TITLE, regWeight: 700 }, 44, 30, 272, 59, 392);
-  if (c.restriction) centredLine(ctx, c.restriction, F_TITLE, 31, 22, 272, 338, 338);
+  if (c.restriction) centredLine(ctx, c.restriction, F_TITLE, 31, 22, 272, 369, 338);
   if (c.text) {
     const lay = layoutText(ctx, c.text, { size: Number(c.fontSize) || 30, width: 375, fonts: F_BODY, diceImages: dice, lineHeight: 1.08 });
     lay.draw(ctx, 84, 415);
   }
-  ctx.save();
-  ctx.font = `800 34px "${TITLE}"`;
-  ctx.fillStyle = '#000';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(String(c.cost ?? 0), 77, 737);
-  ctx.font = `700 26px "${TITLE}"`;
-  ctx.fillStyle = '#fff';
+  // Cost in the white circle and limit squares on the dark tab, centred on their shapes.
+  centreText(ctx, String(c.cost ?? 0), 75.5, 730, `800 40px "${TITLE}"`, '#000');
   const lim = Math.max(1, Math.min(3, Number(c.limit) || 1));
-  ctx.fillText('■'.repeat(lim), 129, 735);
+  centreText(ctx, '\u25A0'.repeat(lim), 135, 730, `700 26px "${TITLE}"`, '#fff');
+}
+
+function centreText(ctx, text, cx, cy, font, colour) {
+  ctx.save();
+  ctx.font = font;
+  ctx.fillStyle = colour;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'alphabetic';
+  const m = ctx.measureText(text);
+  ctx.fillText(text, cx, cy + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2);
   ctx.restore();
 }
 

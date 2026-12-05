@@ -1,6 +1,6 @@
-# Imperial Assault cards
+# Imperial Assault Toolkit
 
-A free fan tool for Star Wars: Imperial Assault, live at https://swia.skirmishgames.app
+A free fan toolkit for Star Wars: Imperial Assault, live at https://swia.skirmishgames.app
 
 - Print cards from the IA Continuity Project. Filter by faction, type and season, pick the cards and quantities you want, and make a print-ready PDF.
 - Make your own deployment cards, skirmish upgrades and command cards with your own art and text.
