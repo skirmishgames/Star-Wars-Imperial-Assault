@@ -283,3 +283,56 @@ code { background: var(--panel-2); border: 1px solid var(--line); padding: 0 4px
   .tabs { flex-wrap: wrap; justify-content: center; overflow: visible; row-gap: 0; }
   .tabs a { padding: 7px 8px 8px; font-size: .92rem; }
 }
+
+/* Rules reference */
+.s-rrg { --sc: #4a6fa5; } .s-faq { --sc: #2f8a4c; } .s-other { --sc: #c98a1b; } .s-pasi { --sc: #8a3fd1; }
+[data-theme="dark"] .s-rrg { --sc: #7fa3d8; } [data-theme="dark"] .s-faq { --sc: #5cc27e; } [data-theme="dark"] .s-pasi { --sc: #b98af0; }
+.src-pill { display: inline-block; font: 700 .66rem/1.5 var(--sys); letter-spacing: .04em; text-transform: uppercase; color: var(--sc); border: 1px solid var(--sc); padding: 0 5px; border-radius: 8px; vertical-align: 1px; white-space: nowrap; }
+.src-chip .src-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--sc); display: inline-block; }
+.src-chip.on { background: var(--sc); border-color: var(--sc); }
+.src-chip.on .src-dot { background: #fff; }
+.src-legend { padding-left: 1.1em; }
+.src-legend li { margin-bottom: 4px; }
+.pasi { color: #8a3fd1; }
+[data-theme="dark"] .pasi { color: #c39bf5; }
+.no-tags .rule-block .src-pill { display: none; }
+.no-tags .rule-block { border-left-color: transparent; }
+.rules-layout { display: grid; gap: 16px; }
+@media (min-width: 900px) {
+  .rules-layout { grid-template-columns: 250px minmax(0, 1fr); align-items: start; }
+  .rules-aside { position: sticky; top: 110px; max-height: calc(100vh - 124px); overflow: auto; }
+}
+.toc-wrap { background: var(--panel); border: 1px solid var(--line); padding: 8px 12px; }
+.toc-wrap summary { font-family: var(--head); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
+.rules-toc .toc-sec { font-family: var(--head); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .8rem; color: var(--red); margin: 10px 0 2px; }
+.rules-toc ul { list-style: none; margin: 0; padding: 0; }
+.rules-toc li a { display: block; padding: 2px 0; color: var(--text); text-decoration: none; font-size: .9rem; }
+.rules-toc li a:hover { color: var(--red); }
+.rules-section-title { font-size: 1rem; letter-spacing: .25em; text-transform: uppercase; color: var(--red); margin: 6px 0 10px; }
+.rule { background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow); padding: 14px 16px; margin-bottom: 12px; scroll-margin-top: 120px; }
+.rule.flash { animation: flash 1.6s ease-out; }
+@keyframes flash { from { box-shadow: 0 0 0 3px var(--red); } to { box-shadow: var(--shadow); } }
+.rule-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.rule-head h2 { margin: 0; font-size: 1.45rem; }
+.rule-head .anchor { color: var(--line); text-decoration: none; margin-right: 6px; font-size: 1rem; }
+.rule-head .anchor:hover { color: var(--red); }
+.rule-tools { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.rule-block { margin: 0 0 7px; padding-left: 10px; border-left: 3px solid var(--sc, transparent); line-height: 1.5; }
+.rule-block.k-li { margin-left: 14px; position: relative; }
+.rule-block.k-li::before { content: ""; position: absolute; left: -12px; top: .62em; width: 5px; height: 5px; background: var(--muted); transform: rotate(45deg); }
+.rule-block.k-li2 { margin-left: 34px; position: relative; }
+.rule-block.k-li2::before { content: ""; position: absolute; left: -12px; top: .7em; width: 7px; height: 2px; background: var(--muted); }
+.rule-block.dim { opacity: .35; }
+.rule-sub { font-size: 1.1rem; margin: 14px 0 6px; color: var(--text); scroll-margin-top: 120px; }
+h4.rule-sub { font-size: 1rem; color: var(--muted); letter-spacing: .04em; }
+.rule .sym, .rrg-box .sym { font-family: IASymbols; font-size: 1.05em; line-height: 1; }
+.rule a { color: var(--red); }
+.rule-related { font-size: .9rem; color: var(--muted); margin: 10px 0 0; }
+.rule-related span { font-weight: 700; }
+.rule-fig { margin: 10px 0; }
+.rule-fig img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); }
+.rule-icon { float: right; width: 56px; height: auto; margin: 0 0 6px 10px; }
+.rule::after { content: ""; display: block; clear: both; }
+.rrg-box { margin: 6px 0 12px; padding: 10px 12px; background: var(--panel-2); border: 1px dashed var(--steel); font-family: 'Crimson Pro', Georgia, serif; font-size: 1.06rem; }
+.rrg-box .rule-block { border-left: 0; }
+mark { background: #ffe27a; color: #111; padding: 0 1px; }

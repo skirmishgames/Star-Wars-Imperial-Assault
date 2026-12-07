@@ -25,3 +25,13 @@ Redrawn from Trevor Payton's PDFs by reading each grid. Check a few against the 
 | Temple Gardens | The guide has no tile numbers on the map, only the tile list. |
 | Tyrants of Lothal (Lothal Wastes), Wave 11 packs | Not in the guides, so not on the site yet. |
 | Tile list differs from the numbers on the map | 30th Floor Plaza (32B on map, not in list), Wasskah Hunting Ground (29B on map, 28B in list), Hangar Bay (29A on map only), Hoth Battlefield (03A in list only), Endor Defense Station (35A in list only), The Pit of Carkoon (17B in list only), Nal Hutta Borderlands (35B, 38B in list only), Tarkin Initiative Labs (37A, 38A, 39A x3 on map; 37B, 38B, 39B x3 in list). The site shows the guide's tile list. |
+
+## Rules reference
+
+Source tags are set by a script that compares wording, not by hand. Pasi reworded the rules to be gender neutral and merged in expansion rules, so some tags will be wrong.
+
+| Area | What to check |
+|---|---|
+| Paragraphs tagged Expansions | Some are reworded RRG or FAQ text. Report any that should be RRG or FAQ. |
+| RRG wording button | Shown on 123 entries where the RRG has an entry of the same name. Entries with a different name in the RRG have no button. |
+| Images | Taken from Pasi's document. The RRG appendix diagrams may be sharper if anyone wants to swap them. |

@@ -6,6 +6,7 @@ A free fan toolkit for Star Wars: Imperial Assault, live at https://swia.skirmis
 - Make your own deployment cards, skirmish upgrades and command cards with your own art and text.
 - Print with no backs, with fold-over backs (the back sits above the front so you can fold and glue), or with backs on their own pages for double-sided printing.
 - Cards print at Standard American (56 x 87 mm) and Mini American (41 x 63 mm) with shared cut lines.
+- Rules reference: the complete rules from Pasi Ojala's Consolidated Rules, searchable, with each paragraph tagged by source (Rules Reference Guide, FAQ 4.0, expansions and rulings, Pasi's notes) and the original RRG wording on request.
 - Skirmish tools: map puzzle guides for 47 skirmish maps with tile lists, filtered by box and player count, with search.
 - Resources: links to other community projects, such as the Imperial Assault Skirmish Map Project and the Imperial Assault Data Vault.
 - Campaign tools: mission maps for all 138 campaign missions with tile lists, filtered by box and mission type, with search.
@@ -19,6 +20,7 @@ More player aids and campaign tools are planned.
 - IACP card images by the [IA Continuity Project](https://ia-continuityproject.com/about-the-project/), hosted with their permission.
 - Card frames and layout for the creator come from the [Imperial Card Creator Suite](https://boardgamegeek.com/thread/3435842/imperial-card-creator-suite-v213) by [ToTaCe](https://boardgamegeek.com/profile/ToTaCe), who credits IACP, Bolt_Lightening's Republic Assault and template images by Jonathan.
 - Imperial Assault templates shared by TheCrazyEyes on Reddit were used as reference.
+- Rules text from The Consolidated Star Wars: Imperial Assault Rules (v1.4) by Pasi 'a1bert' Ojala. Original wording from the Rules Reference Guide and FAQ 4.0, (c) Fantasy Flight Games.
 - Campaign mission map data from [IA Map Builder](https://github.com/zackgomez/iamapbuilder) by Zack Gomez (MIT licence, see THIRD-PARTY.md).
 - Skirmish map layouts from the Skirmish Map Puzzle Guides by Trevor Payton (thereisnotry on the FFG forums), redrawn for this site.
 - Fonts: Saira Condensed and Crimson Pro (SIL Open Font License).
@@ -34,5 +36,6 @@ Static site, no build step. Serve it locally with `python3 -m http.server` (canv
 - `tools/build-iacp.py <IACP image folder>` rebuilds `assets/iacp/` and `js/data/iacp.js` from the printable MPC images and `tools/iacp-meta.json`.
 - `tools/build-maps.py <iamapbuilder clone>` rebuilds `js/data/campaign-maps.js`.
 - `tools/build-skirmish.py <Skirmish Maps Puzzle Guides folder>` rebuilds `js/data/skirmish-maps.js` from the guide PDFs.
+- `tools/build-rules.py <folder with pasi.pdf, rrg.pdf, faq.pdf>` rebuilds `js/data/rules.js` and `assets/rules/`.
 - `node tools/stamp.js` versions the CSS and JS links after a change.
 - `node test/smoke.js` runs the Playwright smoke test against a local server.

@@ -1,12 +1,13 @@
-import { IACP_CARDS } from './data/iacp.js?v=ddda067e17';
-import { queue, settings, cards as customCards } from './store.js?v=ddda067e17';
-import { makePdf, perPage } from './print.js?v=ddda067e17';
-import { loadImage, renderTrimmed, customBack, TEMPLATES } from './render.js?v=ddda067e17';
-import { resourcesView } from './resources.js?v=ddda067e17';
-import { skirmishView } from './skirmish.js?v=ddda067e17';
-import { campaignView } from './campaign.js?v=ddda067e17';
-import { creatorView } from './creator.js?v=ddda067e17';
-import { h, toast, stepper, FACTIONS } from './ui.js?v=ddda067e17';
+import { IACP_CARDS } from './data/iacp.js?v=8199f2ffb7';
+import { queue, settings, cards as customCards } from './store.js?v=8199f2ffb7';
+import { makePdf, perPage } from './print.js?v=8199f2ffb7';
+import { loadImage, renderTrimmed, customBack, TEMPLATES } from './render.js?v=8199f2ffb7';
+import { rulesView } from './rules.js?v=8199f2ffb7';
+import { resourcesView } from './resources.js?v=8199f2ffb7';
+import { skirmishView } from './skirmish.js?v=8199f2ffb7';
+import { campaignView } from './campaign.js?v=8199f2ffb7';
+import { creatorView } from './creator.js?v=8199f2ffb7';
+import { h, toast, stepper, FACTIONS } from './ui.js?v=8199f2ffb7';
 
 const app = document.getElementById('app');
 const BY_ID = new Map(IACP_CARDS.map((c) => [c.id, c]));
@@ -296,12 +297,13 @@ function aboutView() {
   app.replaceChildren(h('section', { class: 'panel prose' },
     h('div', { class: 'eyebrow' }, 'About'),
     h('h1', {}, 'About the Imperial Assault Toolkit'),
-    h('p', {}, 'A free fan toolkit for Star Wars: Imperial Assault. Print cards from the IA Continuity Project, make your own deployment, skirmish upgrade and command cards, and look up campaign mission maps and skirmish map layouts. Everything you make stays in your browser. Use the backup buttons on the Create tab to move your cards to another device.'),
+    h('p', {}, 'A free fan toolkit for Star Wars: Imperial Assault. Print cards from the IA Continuity Project, make your own deployment, skirmish upgrade and command cards, look up the rules, and find campaign mission maps and skirmish map layouts. Everything you make stays in your browser. Use the backup buttons on the Create tab to move your cards to another device.'),
     h('p', {}, 'More player aids and campaign tools are planned.'),
     h('h2', {}, 'Credits'),
     h('ul', { class: 'credit-list' },
       h('li', {}, 'IACP card images by the ', h('a', { href: 'https://ia-continuityproject.com/about-the-project/', target: '_blank', rel: 'noopener' }, 'IA Continuity Project'), ', hosted with their permission. Visit their site for current rules, the map rotation and events.'),
       h('li', {}, 'Card frames and layout for the card creator come from the ', h('a', { href: 'https://boardgamegeek.com/thread/3435842/imperial-card-creator-suite-v213', target: '_blank', rel: 'noopener' }, 'Imperial Card Creator Suite'), ' by ', h('a', { href: 'https://boardgamegeek.com/profile/ToTaCe', target: '_blank', rel: 'noopener' }, 'ToTaCe'), '. ToTaCe credits resources from IACP, Bolt_Lightening\'s Republic Assault and template images by Jonathan, and thanks Juan Carlos Mateos and Eduardo Treto for the Spanish translation.'),
+      h('li', {}, 'Rules reference built from ', h('i', {}, 'The Consolidated Star Wars: Imperial Assault Rules'), ' by Pasi \u2018a1bert\u2019 Ojala (', h('a', { href: 'https://boardgamegeek.com/profile/a1bert', target: '_blank', rel: 'noopener' }, 'a1bert on BoardGameGeek'), '), with the original wording of the Rules Reference Guide and FAQ 4.0 by Fantasy Flight Games.'),
       h('li', {}, 'Campaign mission map data from ', h('a', { href: 'https://github.com/zackgomez/iamapbuilder', target: '_blank', rel: 'noopener' }, 'IA Map Builder'), ' by Zack Gomez, used under the MIT licence.'),
       h('li', {}, 'Skirmish map layouts from the ', h('a', { href: 'https://ffg-forum-archive.entropicdreams.com/topic/187822-skirmish-map-puzzle-guides', target: '_blank', rel: 'noopener' }, 'Skirmish Map Puzzle Guides'), ' by Trevor Payton (thereisnotry), redrawn for this site.'),
       h('li', {}, 'Imperial Assault card templates shared by TheCrazyEyes on Reddit were used as reference.'),
@@ -327,9 +329,10 @@ function route() {
   else if (tab === 'campaign') campaignView(app, arg, arg2);
   else if (tab === 'skirmish') skirmishView(app, arg, arg2);
   else if (tab === 'resources') resourcesView(app);
+  else if (tab === 'rules') rulesView(app, arg);
   else libraryView();
   updateBadge();
-  window.scrollTo(0, 0);
+  if (!(tab === 'rules' && arg)) window.scrollTo(0, 0);
 }
 
 document.getElementById('theme-btn').addEventListener('click', () => {
