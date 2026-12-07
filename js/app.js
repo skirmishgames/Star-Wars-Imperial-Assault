@@ -1,13 +1,13 @@
-import { IACP_CARDS } from './data/iacp.js?v=8199f2ffb7';
-import { queue, settings, cards as customCards } from './store.js?v=8199f2ffb7';
-import { makePdf, perPage } from './print.js?v=8199f2ffb7';
-import { loadImage, renderTrimmed, customBack, TEMPLATES } from './render.js?v=8199f2ffb7';
-import { rulesView } from './rules.js?v=8199f2ffb7';
-import { resourcesView } from './resources.js?v=8199f2ffb7';
-import { skirmishView } from './skirmish.js?v=8199f2ffb7';
-import { campaignView } from './campaign.js?v=8199f2ffb7';
-import { creatorView } from './creator.js?v=8199f2ffb7';
-import { h, toast, stepper, FACTIONS } from './ui.js?v=8199f2ffb7';
+import { IACP_CARDS } from './data/iacp.js?v=8dc7fd63f5';
+import { queue, settings, cards as customCards } from './store.js?v=8dc7fd63f5';
+import { makePdf, perPage } from './print.js?v=8dc7fd63f5';
+import { loadImage, renderTrimmed, customBack, TEMPLATES } from './render.js?v=8dc7fd63f5';
+import { rulesView } from './rules.js?v=8dc7fd63f5';
+import { resourcesView } from './resources.js?v=8dc7fd63f5';
+import { skirmishView } from './skirmish.js?v=8dc7fd63f5';
+import { campaignView } from './campaign.js?v=8dc7fd63f5';
+import { creatorView } from './creator.js?v=8dc7fd63f5';
+import { h, toast, stepper, FACTIONS } from './ui.js?v=8dc7fd63f5';
 
 const app = document.getElementById('app');
 const BY_ID = new Map(IACP_CARDS.map((c) => [c.id, c]));
@@ -297,7 +297,7 @@ function aboutView() {
   app.replaceChildren(h('section', { class: 'panel prose' },
     h('div', { class: 'eyebrow' }, 'About'),
     h('h1', {}, 'About the Imperial Assault Toolkit'),
-    h('p', {}, 'A free fan toolkit for Star Wars: Imperial Assault. Print cards from the IA Continuity Project, make your own deployment, skirmish upgrade and command cards, look up the rules, and find campaign mission maps and skirmish map layouts. Everything you make stays in your browser. Use the backup buttons on the Create tab to move your cards to another device.'),
+    h('p', {}, 'A free fan toolkit for Star Wars: Imperial Assault. Print cards from the IA Continuity Project, make your own deployment, skirmish upgrade and command cards, look up the rules, find campaign mission maps and skirmish map layouts, and read tips and tactics for both modes. Everything you make stays in your browser. Use the backup buttons on the Create tab to move your cards to another device.'),
     h('p', {}, 'More player aids and campaign tools are planned.'),
     h('h2', {}, 'Credits'),
     h('ul', { class: 'credit-list' },
@@ -306,6 +306,7 @@ function aboutView() {
       h('li', {}, 'Rules reference built from ', h('i', {}, 'The Consolidated Star Wars: Imperial Assault Rules'), ' by Pasi \u2018a1bert\u2019 Ojala (', h('a', { href: 'https://boardgamegeek.com/profile/a1bert', target: '_blank', rel: 'noopener' }, 'a1bert on BoardGameGeek'), '), with the original wording of the Rules Reference Guide and FAQ 4.0 by Fantasy Flight Games.'),
       h('li', {}, 'Campaign mission map data from ', h('a', { href: 'https://github.com/zackgomez/iamapbuilder', target: '_blank', rel: 'noopener' }, 'IA Map Builder'), ' by Zack Gomez, used under the MIT licence.'),
       h('li', {}, 'Skirmish map layouts from the ', h('a', { href: 'https://ffg-forum-archive.entropicdreams.com/topic/187822-skirmish-map-puzzle-guides', target: '_blank', rel: 'noopener' }, 'Skirmish Map Puzzle Guides'), ' by Trevor Payton (thereisnotry), redrawn for this site.'),
+      h('li', {}, 'Tips and tactics rewritten from community advice on BoardGameGeek, the FFG forums and r/ImperialAssaultTMG. Each guide lists its sources.'),
       h('li', {}, 'Imperial Assault card templates shared by TheCrazyEyes on Reddit were used as reference.'),
       h('li', {}, 'Fonts: Saira Condensed and Crimson Pro (SIL Open Font License). Game symbols from the font bundled with the Imperial Card Creator Suite.')),
     h('p', { class: 'muted small' }, 'Star Wars: Imperial Assault is published by Fantasy Flight Games. Star Wars is owned by Lucasfilm. This site is not affiliated with or endorsed by either. No cards are sold here.'),

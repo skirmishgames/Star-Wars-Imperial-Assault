@@ -1,6 +1,6 @@
 // Resources page: community projects worth knowing about, and the sources this toolkit uses.
-import { h } from './ui.js?v=8199f2ffb7';
-import { RESOURCES, USED_HERE } from './data/resources.js?v=8199f2ffb7';
+import { h } from './ui.js?v=8dc7fd63f5';
+import { RESOURCES, USED_HERE } from './data/resources.js?v=8dc7fd63f5';
 
 function card(r) {
   return h('article', { class: 'res-card' },

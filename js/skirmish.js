@@ -1,11 +1,12 @@
 // Skirmish section: a hub page plus skirmish tools. First tool: map puzzle guides.
-import { h } from './ui.js?v=8199f2ffb7';
-import { mapDataUrl } from './maprender.js?v=8199f2ffb7';
-import { mapListView, mapDetailView, toolCard } from './maps-view.js?v=8199f2ffb7';
+import { h } from './ui.js?v=8dc7fd63f5';
+import { mapDataUrl } from './maprender.js?v=8dc7fd63f5';
+import { mapListView, mapDetailView, toolCard } from './maps-view.js?v=8dc7fd63f5';
+import { guidesView, guidesFor, tipCount, factionArt } from './guides-view.js';
 
 let MAPS = null;
 async function load() {
-  if (!MAPS) MAPS = (await import('./data/skirmish-maps.js?v=8199f2ffb7')).SKIRMISH_MAPS;
+  if (!MAPS) MAPS = (await import('./data/skirmish-maps.js?v=8dc7fd63f5')).SKIRMISH_MAPS;
   return MAPS;
 }
 
@@ -30,6 +31,7 @@ const CFG = {
 export async function skirmishView(app, sub, arg) {
   if (sub === 'maps' && arg) return mapDetailView(app, CFG, arg);
   if (sub === 'maps') return mapListView(app, CFG);
+  if (sub === 'tips') return guidesView(app, 'skirmish', arg);
   const n = (await load()).length;
   app.replaceChildren(
     h('section', { class: 'panel' },
@@ -39,5 +41,8 @@ export async function skirmishView(app, sub, arg) {
     h('div', { class: 'tool-grid' },
       toolCard({ href: '#skirmish/maps', eyebrow: `${n} maps`, title: 'Map puzzle guides',
         text: 'Tile-by-tile layouts and tile lists for every skirmish map. Filter by box and player count, or search by name or tile number.',
-        art: async () => mapDataUrl((await load()).find((x) => x.id === 'mos-eisley-outskirts'), { theme: 'dark' }) })));
+        art: async () => mapDataUrl((await load()).find((x) => x.id === 'mos-eisley-outskirts'), { theme: 'dark' }) }),
+      toolCard({ href: '#skirmish/tips', eyebrow: `${guidesFor('skirmish').length} guides, ${tipCount('skirmish')} tips`, title: 'Tips and tactics',
+        text: 'Skirmish tactics for maps, list building and play, plus the rules that catch new players out.',
+        art: () => factionArt('imperial', 'mercenary') })));
 }

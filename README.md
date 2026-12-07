@@ -7,9 +7,9 @@ A free fan toolkit for Star Wars: Imperial Assault, live at https://swia.skirmis
 - Print with no backs, with fold-over backs (the back sits above the front so you can fold and glue), or with backs on their own pages for double-sided printing.
 - Cards print at Standard American (56 x 87 mm) and Mini American (41 x 63 mm) with shared cut lines.
 - Rules reference: the complete rules from Pasi Ojala's Consolidated Rules, searchable, with each paragraph tagged by source (Rules Reference Guide, FAQ 4.0, expansions and rulings, Pasi's notes) and the original RRG wording on request.
-- Skirmish tools: map puzzle guides for 47 skirmish maps with tile lists, filtered by box and player count, with search.
+- Skirmish tools: map puzzle guides for 47 skirmish maps with tile lists, filtered by box and player count, with search. Tips and tactics for list building and play, and rules reminders.
 - Resources: links to other community projects, such as the Imperial Assault Skirmish Map Project and the Imperial Assault Data Vault.
-- Campaign tools: mission maps for all 138 campaign missions with tile lists, filtered by box and mission type, with search.
+- Campaign tools: mission maps for all 138 campaign missions with tile lists, filtered by box and mission type, with search. Tips and tactics for both sides, rules groups often get wrong, and optional house rules.
 
 Custom cards save in your browser. Use the backup buttons on the Create tab to move them to another device.
 
@@ -23,6 +23,7 @@ More player aids and campaign tools are planned.
 - Rules text from The Consolidated Star Wars: Imperial Assault Rules (v1.4) by Pasi 'a1bert' Ojala. Original wording from the Rules Reference Guide and FAQ 4.0, (c) Fantasy Flight Games.
 - Campaign mission map data from [IA Map Builder](https://github.com/zackgomez/iamapbuilder) by Zack Gomez (MIT licence, see THIRD-PARTY.md).
 - Skirmish map layouts from the Skirmish Map Puzzle Guides by Trevor Payton (thereisnotry on the FFG forums), redrawn for this site.
+- Tips and tactics rewritten from community advice on BoardGameGeek, the FFG forums and r/ImperialAssaultTMG. Each guide lists its sources.
 - Fonts: Saira Condensed and Crimson Pro (SIL Open Font License).
 
 Star Wars: Imperial Assault is published by Fantasy Flight Games. Star Wars is owned by Lucasfilm. This site is not affiliated with or endorsed by either.

@@ -336,3 +336,19 @@ h4.rule-sub { font-size: 1rem; color: var(--muted); letter-spacing: .04em; }
 .rrg-box { margin: 6px 0 12px; padding: 10px 12px; background: var(--panel-2); border: 1px dashed var(--steel); font-family: 'Crimson Pro', Georgia, serif; font-size: 1.06rem; }
 .rrg-box .rule-block { border-left: 0; }
 mark { background: #ffe27a; color: #111; padding: 0 1px; }
+
+/* Tips and tactics */
+.guides { display: grid; gap: 16px; }
+.guide { scroll-margin-top: 80px; }
+.guide-head { display: flex; gap: 12px; align-items: center; }
+.guide-head h2 { margin: 0; }
+.guide-icon { width: 44px; height: 44px; object-fit: contain; }
+[data-theme="dark"] .guide-icon { filter: invert(1); }
+.guide-head + p { margin-top: 8px; }
+.guide-jump { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
+.guide-jump a.chip { text-decoration: none; }
+.tip-group h3 { margin: 16px 0 6px; color: var(--red); font-size: 1rem; letter-spacing: .06em; text-transform: uppercase; }
+.tips { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+.tips li::marker { color: var(--red); }
+.guide-sources { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 8px; font-size: .9rem; }
+.guide-sources summary { cursor: pointer; font-weight: 700; }
