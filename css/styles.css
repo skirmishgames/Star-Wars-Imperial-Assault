@@ -274,10 +274,7 @@ code { background: var(--panel-2); border: 1px solid var(--line); padding: 0 4px
 .res-card h2 { margin: 2px 0 2px; }
 .res-card p { margin: 0; }
 .res-card .row { margin-top: auto; }
-.res-grid.compact .res-card { border-top-color: var(--steel); }
-.res-grid.compact .res-card h2 { font-size: 1.15rem; }
-.res-grid.compact .res-card p { font-size: .92rem; color: var(--muted); }
-.res-sub { margin: 26px 0 12px; }
+.res-sub { margin: 26px 0 12px; scroll-margin-top: 80px; border-bottom: 2px solid var(--red); padding-bottom: 4px; }
 @media (max-width: 520px) { .tabs a { padding: 8px 6px 9px; font-size: .86rem; letter-spacing: .02em; } }
 @media (max-width: 560px) {
   .tabs { flex-wrap: wrap; justify-content: center; overflow: visible; row-gap: 0; }

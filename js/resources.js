@@ -1,11 +1,11 @@
 // Resources page: community projects worth knowing about, and the sources this toolkit uses.
-import { h } from './ui.js?v=8dc7fd63f5';
-import { RESOURCES, USED_HERE } from './data/resources.js?v=8dc7fd63f5';
+import { h } from './ui.js?v=668c158c4f';
+import { RESOURCES, USED_HERE, CATEGORIES } from './data/resources.js?v=668c158c4f';
 
 function card(r) {
   return h('article', { class: 'res-card' },
     h('div', { class: 'res-head' },
-      r.kind ? h('div', { class: 'eyebrow' }, r.kind) : null,
+      r.used ? h('div', { class: 'eyebrow' }, 'Used in this toolkit') : null,
       h('h2', {}, r.title),
       h('div', { class: 'muted small' }, 'By ', r.by)),
     h('p', {}, r.text),
@@ -14,12 +14,20 @@ function card(r) {
 }
 
 export function resourcesView(app) {
+  const all = [...RESOURCES, ...USED_HERE];
+  // Within a category, other projects first, then the ones this toolkit is built from.
+  const cats = CATEGORIES.map(([id, label]) => [id, label, all.filter((r) => r.cat === id).sort((a, b) => !!a.used - !!b.used)])
+    .filter(([, , list]) => list.length);
   app.replaceChildren(
     h('section', { class: 'panel' },
       h('div', { class: 'eyebrow' }, 'Resources'),
       h('h1', {}, 'Community resources'),
-      h('p', { class: 'muted' }, 'Projects by other Imperial Assault fans. Each one opens on its own site.')),
-    h('div', { class: 'res-grid' }, RESOURCES.map(card)),
-    h('h2', { class: 'res-sub' }, 'Used in this toolkit'),
-    h('div', { class: 'res-grid compact' }, USED_HERE.map(card)));
+      h('p', { class: 'muted' }, 'Projects by other Imperial Assault fans, including the ones this toolkit is built from. Each one opens on its own site.'),
+      h('nav', { class: 'guide-jump no-print', 'aria-label': 'Categories' },
+        cats.map(([id, label, list]) => h('a', { class: 'chip', href: '#res-' + id,
+          onclick: (e) => { e.preventDefault(); document.getElementById('res-' + id).scrollIntoView({ behavior: 'smooth' }); } },
+          `${label} (${list.length})`)))),
+    ...cats.flatMap(([id, label, list]) => [
+      h('h2', { class: 'res-sub', id: 'res-' + id }, label),
+      h('div', { class: 'res-grid' }, list.map(card))]));
 }
