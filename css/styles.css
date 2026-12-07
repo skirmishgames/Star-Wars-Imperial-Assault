@@ -292,8 +292,15 @@ code { background: var(--panel-2); border: 1px solid var(--line); padding: 0 4px
 .src-legend li { margin-bottom: 4px; }
 .pasi { color: #8a3fd1; }
 [data-theme="dark"] .pasi { color: #c39bf5; }
-.no-tags .rule-block .src-pill { display: none; }
-.no-tags .rule-block { border-left-color: transparent; }
+.seg { display: flex; align-items: center; gap: 0; margin: 10px 0 4px; flex-wrap: wrap; }
+.seg .chip-label { margin-right: 10px; }
+.seg-btn { font: 600 .9rem/1 var(--sys); padding: 8px 14px; border: 1px solid var(--line); background: var(--panel); color: var(--text); cursor: pointer; }
+.seg-btn + .seg-btn { border-left: 0; }
+.seg-btn.on { background: var(--red); border-color: var(--red); color: #fff; }
+/* Text-only view: no source tags, colours, filters or RRG buttons. */
+.plain .src-pill, .plain .rrg-btn, .plain .rrg-box, .plain .chip-group, .plain .help { display: none !important; }
+.plain .rule-block { border-left-color: transparent; padding-left: 0; }
+.plain .pasi { color: inherit; }
 .rules-layout { display: grid; gap: 16px; }
 @media (min-width: 900px) {
   .rules-layout { grid-template-columns: 250px minmax(0, 1fr); align-items: start; }

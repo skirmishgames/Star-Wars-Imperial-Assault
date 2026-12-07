@@ -1,13 +1,13 @@
-import { IACP_CARDS } from './data/iacp.js?v=026ad24881';
-import { queue, settings, cards as customCards } from './store.js?v=026ad24881';
-import { makePdf, perPage } from './print.js?v=026ad24881';
-import { loadImage, renderTrimmed, customBack, TEMPLATES } from './render.js?v=026ad24881';
-import { rulesView } from './rules.js?v=026ad24881';
-import { resourcesView } from './resources.js?v=026ad24881';
-import { skirmishView } from './skirmish.js?v=026ad24881';
-import { campaignView } from './campaign.js?v=026ad24881';
-import { creatorView } from './creator.js?v=026ad24881';
-import { h, toast, stepper, FACTIONS } from './ui.js?v=026ad24881';
+import { IACP_CARDS } from './data/iacp.js?v=8d5bd117ef';
+import { queue, settings, cards as customCards } from './store.js?v=8d5bd117ef';
+import { makePdf, perPage } from './print.js?v=8d5bd117ef';
+import { loadImage, renderTrimmed, customBack, TEMPLATES } from './render.js?v=8d5bd117ef';
+import { rulesView } from './rules.js?v=8d5bd117ef';
+import { resourcesView } from './resources.js?v=8d5bd117ef';
+import { skirmishView } from './skirmish.js?v=8d5bd117ef';
+import { campaignView } from './campaign.js?v=8d5bd117ef';
+import { creatorView } from './creator.js?v=8d5bd117ef';
+import { h, toast, stepper, FACTIONS } from './ui.js?v=8d5bd117ef';
 
 const app = document.getElementById('app');
 const BY_ID = new Map(IACP_CARDS.map((c) => [c.id, c]));

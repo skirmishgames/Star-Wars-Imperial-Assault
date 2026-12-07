@@ -1,6 +1,7 @@
 // Rules reference: Pasi's consolidated rules with source tags, the original RRG wording on request,
 // search, source filters and an index.
-import { h } from './ui.js?v=026ad24881';
+import { h } from './ui.js?v=8d5bd117ef';
+import { settings } from './store.js?v=8d5bd117ef';
 
 export const SOURCES = [
   ['rrg', 'RRG', 'Rules Reference Guide', 'Matches the wording of the Rules Reference Guide.'],
@@ -12,11 +13,11 @@ const SRC = Object.fromEntries(SOURCES.map((s) => [s[0], s]));
 
 let DATA = null;
 let index = null; // [{ entry, section, text, blocksText[] }]
-const state = { q: '', only: new Set(), tags: true };
+const state = { q: '', only: new Set(), plain: !!settings.get().rulesPlain };
 
 async function load() {
   if (!DATA) {
-    DATA = (await import('./data/rules.js?v=026ad24881')).RULES;
+    DATA = (await import('./data/rules.js?v=8d5bd117ef')).RULES;
     const strip = (s) => (s || '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').toLowerCase();
     index = [];
     for (const sec of DATA.sections) {
@@ -58,7 +59,7 @@ function entryEl(e, only) {
     h('h2', {}, h('a', { href: `#rules/${e.id}`, class: 'anchor', 'aria-label': 'Link to ' + e.title }, '#'), e.title),
     h('div', { class: 'rule-tools' },
       SOURCES.filter(([k]) => e.sources.includes(k)).map(([k]) => srcPill(k)),
-      e.rrg ? h('button', { type: 'button', class: 'btn small', 'aria-expanded': 'false', onclick: (ev) => {
+      e.rrg ? h('button', { type: 'button', class: 'btn small rrg-btn', 'aria-expanded': 'false', onclick: (ev) => {
         const open = rrgBox.hidden;
         rrgBox.hidden = !open;
         ev.currentTarget.setAttribute('aria-expanded', String(open));
@@ -100,8 +101,7 @@ export async function rulesView(app, target) {
   function drawFilters() {
     filters.replaceChildren(h('span', { class: 'chip-label' }, 'Source'),
       ...SOURCES.map(([k, short, long, desc]) => h('button', { type: 'button', title: desc, class: `chip src-chip s-${k}` + (state.only.has(k) ? ' on' : ''), 'aria-pressed': state.only.has(k) ? 'true' : 'false',
-        onclick: () => { if (state.only.has(k)) state.only.delete(k); else state.only.add(k); drawFilters(); draw(); } }, h('span', { class: 'src-dot', 'aria-hidden': 'true' }), long)),
-      h('label', { class: 'toggle' }, h('input', { type: 'checkbox', checked: state.tags, onchange: (e) => { state.tags = e.target.checked; root.classList.toggle('no-tags', !state.tags); } }), 'Show source tags'));
+        onclick: () => { if (state.only.has(k)) state.only.delete(k); else state.only.add(k); drawFilters(); draw(); } }, h('span', { class: 'src-dot', 'aria-hidden': 'true' }), long)));
   }
 
   function draw() {
@@ -142,12 +142,26 @@ export async function rulesView(app, target) {
   search.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { state.q = search.value; draw(); }, 180); });
 
   const c = data.counts;
-  const root = h('div', { id: 'rules-root', class: state.tags ? '' : 'no-tags' },
+  const viewBtn = (plain, label) => h('button', { type: 'button', class: 'seg-btn' + (state.plain === plain ? ' on' : ''), 'aria-pressed': String(state.plain === plain),
+    onclick: () => setPlain(plain) }, label);
+  const viewSwitch = h('div', { class: 'seg', role: 'group', 'aria-label': 'Reading view' });
+  const drawSwitch = () => viewSwitch.replaceChildren(h('span', { class: 'chip-label' }, 'View'), viewBtn(false, 'With sources'), viewBtn(true, 'Text only'));
+  function setPlain(plain) {
+    state.plain = plain;
+    settings.set({ rulesPlain: plain });
+    root.classList.toggle('plain', plain);
+    // Source filters are hidden in text-only view, so clear them rather than filter silently.
+    if (plain && state.only.size) { state.only.clear(); drawFilters(); draw(); }
+    drawSwitch();
+  }
+  drawSwitch();
+  const root = h('div', { id: 'rules-root', class: state.plain ? 'plain' : '' },
     h('section', { class: 'panel' },
       h('div', { class: 'eyebrow' }, 'Rules reference'),
       h('h1', {}, 'Imperial Assault rules'),
       h('p', { class: 'muted' }, 'Every rule in one place, from The Consolidated Star Wars: Imperial Assault Rules by Pasi ‘a1bert’ Ojala. Pasi merged the Rules Reference Guide, FAQ 4.0 and the expansion rulebooks into one text. Each paragraph is tagged with where it comes from, and you can open the original Rules Reference Guide wording on most entries.'),
       search,
+      viewSwitch,
       filters,
       h('details', { class: 'help small' }, h('summary', {}, 'What the source tags mean'),
         h('ul', { class: 'src-legend' }, SOURCES.map(([k, short, long, desc]) => h('li', {}, srcPill(k), ' ', h('b', {}, long), ': ', desc))),
