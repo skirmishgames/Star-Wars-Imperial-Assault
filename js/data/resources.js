@@ -37,7 +37,7 @@ export const RESOURCES = [
 // Sources this toolkit is built from.
 export const USED_HERE = [
   { cat: 'rules', used: true, title: 'The Consolidated Star Wars: Imperial Assault Rules', by: "Pasi 'a1bert' Ojala", text: 'All the rules merged into one document: the Rules Reference Guide, FAQ, expansion rulebooks and rulesheets, and known rulings, with clear notes where no official ruling exists. The rules reference on this site is built from it.',
-    links: [['a1bert on BoardGameGeek', 'https://boardgamegeek.com/profile/a1bert']] },
+    links: [['BoardGameGeek file', 'https://boardgamegeek.com/filepage/168240/the-consolidated-star-wars-imperial-assaulttm-rule'], ['a1bert on BoardGameGeek', 'https://boardgamegeek.com/profile/a1bert']] },
   { cat: 'cards', used: true, title: 'IA Continuity Project', by: 'IACP', text: 'Community-run continuation of Imperial Assault skirmish: new cards, rules and events. Card images on this site are theirs, hosted with permission.',
     links: [['Website', 'https://ia-continuityproject.com/about-the-project/']] },
   { cat: 'cards', used: true, title: 'Imperial Card Creator Suite', by: 'ToTaCe', text: 'Windows app for making custom cards. The card creator on this site uses its frames and layout.',

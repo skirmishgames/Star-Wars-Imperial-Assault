@@ -20,7 +20,7 @@ More player aids and campaign tools are planned.
 - IACP card images by the [IA Continuity Project](https://ia-continuityproject.com/about-the-project/), hosted with their permission.
 - Card frames and layout for the creator come from the [Imperial Card Creator Suite](https://boardgamegeek.com/thread/3435842/imperial-card-creator-suite-v213) by [ToTaCe](https://boardgamegeek.com/profile/ToTaCe), who credits IACP, Bolt_Lightening's Republic Assault and template images by Jonathan.
 - Imperial Assault templates shared by TheCrazyEyes on Reddit were used as reference.
-- Rules text from The Consolidated Star Wars: Imperial Assault Rules (v1.4) by Pasi 'a1bert' Ojala. Original wording from the Rules Reference Guide and FAQ 4.0, (c) Fantasy Flight Games.
+- Rules text from [The Consolidated Star Wars: Imperial Assault Rules](https://boardgamegeek.com/filepage/168240/the-consolidated-star-wars-imperial-assaulttm-rule) (v1.4) by Pasi 'a1bert' Ojala. Original wording from the Rules Reference Guide and FAQ 4.0, (c) Fantasy Flight Games.
 - Campaign mission map data from [IA Map Builder](https://github.com/zackgomez/iamapbuilder) by Zack Gomez (MIT licence, see THIRD-PARTY.md).
 - Skirmish map layouts from the Skirmish Map Puzzle Guides by Trevor Payton (thereisnotry on the FFG forums), redrawn for this site.
 - Tips and tactics rewritten from community advice on BoardGameGeek, the FFG forums and r/ImperialAssaultTMG. Each guide lists its sources.

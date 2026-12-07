@@ -1,6 +1,6 @@
 // Rules reference: Pasi's consolidated rules with source tags, the original RRG wording on request,
 // search, source filters and an index.
-import { h } from './ui.js?v=668c158c4f';
+import { h } from './ui.js?v=026ad24881';
 
 export const SOURCES = [
   ['rrg', 'RRG', 'Rules Reference Guide', 'Matches the wording of the Rules Reference Guide.'],
@@ -16,7 +16,7 @@ const state = { q: '', only: new Set(), tags: true };
 
 async function load() {
   if (!DATA) {
-    DATA = (await import('./data/rules.js?v=668c158c4f')).RULES;
+    DATA = (await import('./data/rules.js?v=026ad24881')).RULES;
     const strip = (s) => (s || '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').toLowerCase();
     index = [];
     for (const sec of DATA.sections) {
@@ -158,7 +158,7 @@ export async function rulesView(app, target) {
       h('aside', { class: 'rules-aside' }, h('details', { class: 'toc-wrap', open: window.innerWidth >= 900 }, h('summary', {}, 'Contents'), toc)),
       body),
     h('p', { class: 'muted small source-note' },
-      'Rules text: The Consolidated Star Wars: Imperial Assault Rules (v1.4) by Pasi ‘a1bert’ Ojala (',
+      'Rules text: ', h('a', { href: 'https://boardgamegeek.com/filepage/168240/the-consolidated-star-wars-imperial-assaulttm-rule', target: '_blank', rel: 'noopener' }, 'The Consolidated Star Wars: Imperial Assault Rules'), ' (v1.4) by Pasi ‘a1bert’ Ojala (',
       h('a', { href: 'https://boardgamegeek.com/profile/a1bert', target: '_blank', rel: 'noopener' }, 'a1bert on BoardGameGeek'),
       '). Original wording: Rules Reference Guide and FAQ 4.0, © Fantasy Flight Games. Star Wars © & ™ Lucasfilm Ltd. For tournaments, the official documents and the current IACP rules apply.'));
   drawFilters();
