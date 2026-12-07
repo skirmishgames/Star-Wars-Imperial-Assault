@@ -2,7 +2,7 @@
 import { h } from './ui.js?v=8dc7fd63f5';
 import { mapDataUrl } from './maprender.js?v=8dc7fd63f5';
 import { mapListView, mapDetailView, toolCard } from './maps-view.js?v=8dc7fd63f5';
-import { guidesView, guidesFor, tipCount, factionArt } from './guides-view.js';
+import { guidesView, guidesFor, tipCount, factionArt } from './guides-view.js?v=8dc7fd63f5';
 
 const GROUPS = [
   ['story', 'Story'], ['forced', 'Forced'], ['red', 'Red side'], ['green', 'Green side'], ['grey', 'Grey side'],
