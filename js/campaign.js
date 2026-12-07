@@ -1,8 +1,8 @@
 // Campaign section: a hub page plus campaign tools. First tool: mission maps.
-import { h } from './ui.js?v=8d5bd117ef';
-import { mapDataUrl } from './maprender.js?v=8d5bd117ef';
-import { mapListView, mapDetailView, toolCard } from './maps-view.js?v=8d5bd117ef';
-import { guidesView, guidesFor, tipCount, factionArt } from './guides-view.js?v=8d5bd117ef';
+import { h } from './ui.js?v=7ee94e2f2e';
+import { mapDataUrl } from './maprender.js?v=7ee94e2f2e';
+import { mapListView, mapDetailView, toolCard } from './maps-view.js?v=7ee94e2f2e';
+import { guidesView, guidesFor, tipCount, factionArt } from './guides-view.js?v=7ee94e2f2e';
 
 const GROUPS = [
   ['story', 'Story'], ['forced', 'Forced'], ['red', 'Red side'], ['green', 'Green side'], ['grey', 'Grey side'],
@@ -11,7 +11,7 @@ const GROUPS = [
 
 let MAPS = null;
 async function load() {
-  if (!MAPS) MAPS = (await import('./data/campaign-maps.js?v=8d5bd117ef')).MAPS;
+  if (!MAPS) MAPS = (await import('./data/campaign-maps.js?v=7ee94e2f2e')).MAPS;
   return MAPS;
 }
 

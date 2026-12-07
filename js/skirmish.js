@@ -1,12 +1,12 @@
 // Skirmish section: a hub page plus skirmish tools. First tool: map puzzle guides.
-import { h } from './ui.js?v=8d5bd117ef';
-import { mapDataUrl } from './maprender.js?v=8d5bd117ef';
-import { mapListView, mapDetailView, toolCard } from './maps-view.js?v=8d5bd117ef';
-import { guidesView, guidesFor, tipCount, factionArt } from './guides-view.js?v=8d5bd117ef';
+import { h } from './ui.js?v=7ee94e2f2e';
+import { mapDataUrl } from './maprender.js?v=7ee94e2f2e';
+import { mapListView, mapDetailView, toolCard } from './maps-view.js?v=7ee94e2f2e';
+import { guidesView, guidesFor, tipCount, factionArt } from './guides-view.js?v=7ee94e2f2e';
 
 let MAPS = null;
 async function load() {
-  if (!MAPS) MAPS = (await import('./data/skirmish-maps.js?v=8d5bd117ef')).SKIRMISH_MAPS;
+  if (!MAPS) MAPS = (await import('./data/skirmish-maps.js?v=7ee94e2f2e')).SKIRMISH_MAPS;
   return MAPS;
 }
 

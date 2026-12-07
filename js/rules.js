@@ -1,7 +1,7 @@
 // Rules reference: Pasi's consolidated rules with source tags, the original RRG wording on request,
 // search, source filters and an index.
-import { h } from './ui.js?v=8d5bd117ef';
-import { settings } from './store.js?v=8d5bd117ef';
+import { h } from './ui.js?v=7ee94e2f2e';
+import { settings } from './store.js?v=7ee94e2f2e';
 
 export const SOURCES = [
   ['rrg', 'RRG', 'Rules Reference Guide', 'Matches the wording of the Rules Reference Guide.'],
@@ -17,7 +17,7 @@ const state = { q: '', only: new Set(), plain: !!settings.get().rulesPlain };
 
 async function load() {
   if (!DATA) {
-    DATA = (await import('./data/rules.js?v=8d5bd117ef')).RULES;
+    DATA = (await import('./data/rules.js?v=7ee94e2f2e')).RULES;
     const strip = (s) => (s || '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').toLowerCase();
     index = [];
     for (const sec of DATA.sections) {
@@ -45,6 +45,7 @@ function blockEl(b, only) {
       b.links.map(([name, id], i) => [i ? ', ' : '', id ? h('a', { href: `#rules/${id}` }, name) : name]));
   }
   if (b.kind === 'h3' || b.kind === 'h4') return h(b.kind, { id: b.id, class: 'rule-sub', html: b.html });
+  if (!b.src) return h('p', { class: 'rule-block', html: b.html });
   const dim = only && only.size && !(only.has(b.src) || (only.has('pasi') && b.note));
   const el = h(b.kind === 'p' ? 'p' : 'div', { class: `rule-block k-${b.kind} s-${b.src}${dim ? ' dim' : ''}`, 'data-src': b.src, html: b.html });
   el.append(' ', srcPill(b.src));
@@ -159,7 +160,7 @@ export async function rulesView(app, target) {
     h('section', { class: 'panel' },
       h('div', { class: 'eyebrow' }, 'Rules reference'),
       h('h1', {}, 'Imperial Assault rules'),
-      h('p', { class: 'muted' }, 'Every rule in one place, from The Consolidated Star Wars: Imperial Assault Rules by Pasi ‘a1bert’ Ojala. Pasi merged the Rules Reference Guide, FAQ 4.0 and the expansion rulebooks into one text. Each paragraph is tagged with where it comes from, and you can open the original Rules Reference Guide wording on most entries.'),
+      h('p', { class: 'muted' }, 'Every Imperial Assault rule in one place, combined from the Rules Reference Guide, FAQ 4.0 and the expansion rulebooks. See ', h('a', { href: '#rules/about' }, 'About this rules reference'), ' for where the text comes from.'),
       search,
       viewSwitch,
       filters,
