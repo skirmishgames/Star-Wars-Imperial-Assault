@@ -1,7 +1,7 @@
 // Shared list and detail views for map tools (campaign missions, skirmish maps).
-import { h, toast } from './ui.js?v=47f7fb9866';
-import { settings } from './store.js?v=47f7fb9866';
-import { mapSvg, mapDataUrl, LEGEND, legendSwatch } from './maprender.js?v=47f7fb9866';
+import { h, toast } from './ui.js?v=f41875f35f';
+import { settings } from './store.js?v=f41875f35f';
+import { mapSvg, mapDataUrl, LEGEND, legendSwatch } from './maprender.js?v=f41875f35f';
 
 export const BOXES = [
   ['core', 'Core Game'], ['twin-shadows', 'Twin Shadows'], ['return-to-hoth', 'Return to Hoth'],

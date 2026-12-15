@@ -357,8 +357,4 @@ mark { background: #ffe27a; color: #111; padding: 0 1px; }
 .guide-sources { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 8px; font-size: .9rem; }
 .guide-sources summary { cursor: pointer; font-weight: 700; }
 
-/* Site footer */
-.site-foot { max-width: 1200px; margin: 32px auto 0; padding: 16px; border-top: 1px solid var(--line); text-align: center; font-size: .85rem; color: var(--muted); }
-.site-foot a { color: inherit; }
 .btn.coffee { display: inline-block; text-decoration: none; }
-@media print { .site-foot { display: none; } }
