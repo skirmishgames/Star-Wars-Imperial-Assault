@@ -1,13 +1,13 @@
-import { IACP_CARDS } from './data/iacp.js?v=7ee94e2f2e';
-import { queue, settings, cards as customCards } from './store.js?v=7ee94e2f2e';
-import { makePdf, perPage } from './print.js?v=7ee94e2f2e';
-import { loadImage, renderTrimmed, customBack, TEMPLATES } from './render.js?v=7ee94e2f2e';
-import { rulesView } from './rules.js?v=7ee94e2f2e';
-import { resourcesView } from './resources.js?v=7ee94e2f2e';
-import { skirmishView } from './skirmish.js?v=7ee94e2f2e';
-import { campaignView } from './campaign.js?v=7ee94e2f2e';
-import { creatorView } from './creator.js?v=7ee94e2f2e';
-import { h, toast, stepper, FACTIONS } from './ui.js?v=7ee94e2f2e';
+import { IACP_CARDS } from './data/iacp.js?v=47f7fb9866';
+import { queue, settings, cards as customCards } from './store.js?v=47f7fb9866';
+import { makePdf, perPage } from './print.js?v=47f7fb9866';
+import { loadImage, renderTrimmed, customBack, TEMPLATES } from './render.js?v=47f7fb9866';
+import { rulesView } from './rules.js?v=47f7fb9866';
+import { resourcesView } from './resources.js?v=47f7fb9866';
+import { skirmishView } from './skirmish.js?v=47f7fb9866';
+import { campaignView } from './campaign.js?v=47f7fb9866';
+import { creatorView } from './creator.js?v=47f7fb9866';
+import { h, toast, stepper, FACTIONS } from './ui.js?v=47f7fb9866';
 
 const app = document.getElementById('app');
 const BY_ID = new Map(IACP_CARDS.map((c) => [c.id, c]));
@@ -314,6 +314,9 @@ function aboutView() {
     h('h2', {}, 'Contact'),
     h('p', {}, 'Made by ', h('a', { href: 'https://boardgamegeek.com/profile/slyfoxbgg', target: '_blank', rel: 'noopener' }, 'Ivan'), '. Questions, corrections or ideas: ', h('a', { href: 'mailto:skirmishgames.app@gmail.com' }, 'skirmishgames.app@gmail.com'), '.'),
     h('p', {}, h('a', { href: 'https://skirmishgames.app' }, 'More skirmish game tools')),
+    h('h2', {}, 'Support the toolkit'),
+    h('p', {}, 'The toolkit is free, with no ads or accounts. I build and run it in my spare time. If it helps at your table, a coffee helps keep it going.'),
+    h('p', {}, h('a', { class: 'btn coffee', href: 'https://buymeacoffee.com/skirmishgames', target: '_blank', rel: 'noopener' }, 'Buy me a coffee')),
   ));
 }
 

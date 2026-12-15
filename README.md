@@ -15,6 +15,8 @@ Custom cards save in your browser. Use the backup buttons on the Create tab to m
 
 More player aids and campaign tools are planned.
 
+The toolkit is free. If it helps at your table, you can [buy me a coffee](https://buymeacoffee.com/skirmishgames).
+
 ## Credits
 
 - IACP card images by the [IA Continuity Project](https://ia-continuityproject.com/about-the-project/), hosted with their permission.
