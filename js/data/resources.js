@@ -5,6 +5,7 @@ export const CATEGORIES = [
   ['cards', 'Cards'],
   ['maps', 'Maps'],
   ['data', 'Game data'],
+  ['video', 'Videos'],
 ];
 
 export const RESOURCES = [
@@ -31,6 +32,14 @@ export const RESOURCES = [
     cat: 'data',
     text: 'Data and images for the whole game as JSON: deployment, command, upgrade, class, agenda and supply cards, heroes, missions, map tiles and layouts, miniatures and products. Comes with a browser to look through the records. MIT licence.',
     links: [['Data explorer', 'https://lvisintini.github.io/imperial-assault-data/'], ['GitHub', 'https://github.com/lvisintini/imperial-assault-data']],
+  },
+  {
+    id: 'ia-command',
+    title: 'IA Command (YouTube)',
+    by: 'IA Command',
+    cat: 'video',
+    text: 'Gameplay and discussion videos, mostly about Imperial Assault skirmish. Also has unboxings, map reviews, interviews and strategy guides.',
+    links: [['YouTube channel', 'https://www.youtube.com/@iacommand9185']],
   },
 ];
 
