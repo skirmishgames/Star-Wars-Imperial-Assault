@@ -1,6 +1,6 @@
 // Draws a mission map on a canvas: tile art first, then tokens and figures.
-import { TILES, GROUPS } from '../data/editor.js?v=dd6e7167b9';
-import { tileShape, markSize, bounds, MARKS } from './model.js?v=dd6e7167b9';
+import { TILES, GROUPS } from '../data/editor.js?v=a5c4e425af';
+import { tileShape, markSize, bounds, MARKS } from './model.js?v=a5c4e425af';
 
 export const SQ = 64; // pixels per space in the tile art
 const INK = { red: '#c62f36', yellow: '#e2b020', green: '#2f9150', blue: '#2f6fc4' };

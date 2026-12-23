@@ -1,13 +1,13 @@
-import { IACP_CARDS } from './data/iacp.js?v=dd6e7167b9';
-import { queue, settings, cards as customCards } from './store.js?v=dd6e7167b9';
-import { makePdf, perPage } from './print.js?v=dd6e7167b9';
-import { loadImage, renderTrimmed, customBack, TEMPLATES } from './render.js?v=dd6e7167b9';
-import { rulesView } from './rules.js?v=dd6e7167b9';
-import { resourcesView } from './resources.js?v=dd6e7167b9';
-import { skirmishView } from './skirmish.js?v=dd6e7167b9';
-import { campaignView } from './campaign.js?v=dd6e7167b9';
-import { creatorView } from './creator.js?v=dd6e7167b9';
-import { h, toast, stepper, FACTIONS } from './ui.js?v=dd6e7167b9';
+import { IACP_CARDS } from './data/iacp.js?v=a5c4e425af';
+import { queue, settings, cards as customCards } from './store.js?v=a5c4e425af';
+import { makePdf, perPage } from './print.js?v=a5c4e425af';
+import { loadImage, renderTrimmed, customBack, TEMPLATES } from './render.js?v=a5c4e425af';
+import { rulesView } from './rules.js?v=a5c4e425af';
+import { resourcesView } from './resources.js?v=a5c4e425af';
+import { skirmishView } from './skirmish.js?v=a5c4e425af';
+import { campaignView } from './campaign.js?v=a5c4e425af';
+import { creatorView } from './creator.js?v=a5c4e425af';
+import { h, toast, stepper, FACTIONS } from './ui.js?v=a5c4e425af';
 
 const app = document.getElementById('app');
 const BY_ID = new Map(IACP_CARDS.map((c) => [c.id, c]));
@@ -187,8 +187,11 @@ async function resolveEntries(style) {
       if (!c) continue;
       const src = customBack(c);
       const t = TEMPLATES[c.kind];
-      out.push({ key: `custom-${c.id}-${c.updated}`, size: t.size, landscape: false, qty: q.qty, custom: c,
-        front: () => renderTrimmed(c), backKey: src, back: trimmed(src, t.trim, t.w, t.h), name: c.name || 'Untitled card' });
+      // A loadout card carries its own second side. The others get a printed back.
+      const two = c.kind === 'loadout';
+      out.push({ key: `custom-${c.id}-${c.updated}`, size: t.size, landscape: !!t.landscape, qty: q.qty, custom: c,
+        front: () => renderTrimmed(c), backKey: two ? `custom-${c.id}-${c.updated}-side2` : src,
+        back: two ? () => renderTrimmed(c, 1, 1) : trimmed(src, t.trim, t.w, t.h), name: c.name || 'Untitled card' });
     }
   }
   return out;
@@ -297,12 +300,13 @@ function aboutView() {
   app.replaceChildren(h('section', { class: 'panel prose' },
     h('div', { class: 'eyebrow' }, 'About'),
     h('h1', {}, 'About the Imperial Assault Toolkit'),
-    h('p', {}, 'A free fan toolkit for Star Wars: Imperial Assault. Print cards from the IA Continuity Project, make your own deployment, skirmish upgrade and command cards, look up the rules, find campaign mission maps and skirmish map layouts, and read tips and tactics for both modes. Everything you make stays in your browser. Use the backup buttons on the Create tab to move your cards to another device.'),
+    h('p', {}, 'A free fan toolkit for Star Wars: Imperial Assault. Print cards from the IA Continuity Project, make your own deployment, skirmish upgrade, command and loadout cards, look up the rules, find campaign mission maps and skirmish map layouts, and read tips and tactics for both modes. Everything you make stays in your browser. Use the backup buttons on the Create tab to move your cards to another device.'),
     h('p', {}, 'More player aids and campaign tools are planned.'),
     h('h2', {}, 'Credits'),
     h('ul', { class: 'credit-list' },
       h('li', {}, 'IACP card images by the ', h('a', { href: 'https://ia-continuityproject.com/about-the-project/', target: '_blank', rel: 'noopener' }, 'IA Continuity Project'), ', hosted with their permission. Visit their site for current rules, the map rotation and events.'),
       h('li', {}, 'Card frames and layout for the card creator come from the ', h('a', { href: 'https://boardgamegeek.com/thread/3435842/imperial-card-creator-suite-v213', target: '_blank', rel: 'noopener' }, 'Imperial Card Creator Suite'), ' by ', h('a', { href: 'https://boardgamegeek.com/profile/ToTaCe', target: '_blank', rel: 'noopener' }, 'ToTaCe'), '. ToTaCe credits resources from IACP, Bolt_Lightening\'s Republic Assault and template images by Jonathan, and thanks Juan Carlos Mateos and Eduardo Treto for the Spanish translation.'),
+      h('li', {}, 'The loadout card layout follows the loadout cards from the IA Continuity Project.'),
       h('li', {}, 'Rules reference built from ', h('a', { href: 'https://boardgamegeek.com/filepage/168240/the-consolidated-star-wars-imperial-assaulttm-rule', target: '_blank', rel: 'noopener' }, h('i', {}, 'The Consolidated Star Wars: Imperial Assault Rules')), ' by Pasi \u2018a1bert\u2019 Ojala (', h('a', { href: 'https://boardgamegeek.com/profile/a1bert', target: '_blank', rel: 'noopener' }, 'a1bert on BoardGameGeek'), '), with the original wording of the Rules Reference Guide and FAQ 4.0 by Fantasy Flight Games.'),
       h('li', {}, 'Map tile art, tile shapes and deployment card data for the mission builder come from ', h('a', { href: 'https://github.com/lvisintini/imperial-assault-data', target: '_blank', rel: 'noopener' }, 'Imperial Assault Data'), ' by Luis Visintini, used under the MIT licence. The tile art belongs to Fantasy Flight Games and Lucasfilm.'),
       h('li', {}, 'Map tokens are scanned from the Core Campaign Guide, and figure portraits are cut from deployment card art. Both belong to Fantasy Flight Games and Lucasfilm.'),

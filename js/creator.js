@@ -1,15 +1,28 @@
-import { h, toast, stepper, FACTIONS } from './ui.js?v=dd6e7167b9';
-import { cards, newId, queue, exportBackup, importBackup } from './store.js?v=dd6e7167b9';
-import { renderTrimmed, TEMPLATES } from './render.js?v=dd6e7167b9';
-import { SYMBOL_BUTTONS, SYMBOLS } from './markup.js?v=dd6e7167b9';
+import { h, toast, stepper, FACTIONS } from './ui.js?v=a5c4e425af';
+import { cards, newId, queue, exportBackup, importBackup } from './store.js?v=a5c4e425af';
+import { renderTrimmed, loadoutArt, TEMPLATES } from './render.js?v=a5c4e425af';
+import { SYMBOL_BUTTONS, SYMBOLS } from './markup.js?v=a5c4e425af';
 
 const KINDS = {
   deployment: 'Deployment card',
   upgrade: 'Skirmish upgrade',
   command: 'Command card',
+  loadout: 'Loadout card',
 };
 
+// A loadout card has a different weapon on each side, so its name is made from both.
+const loadoutName = (c) => c.sides.map((s) => s.name).filter(Boolean).join(' / ');
+
 function defaults(kind) {
+  if (kind === 'loadout') {
+    return { kind, name: 'Vibroblade / Shock Lance', faction: 'imperial', colour: '#3f3a5c', subtitle: 'Trooper - Loadout',
+      sides: [
+        { name: 'Vibroblade', boxes: ['<surge>: +1<damage>', '<surge>: Pierce 2'], keyword: '', fontSize: 28,
+          text: '<b>Press the Attack:</b> After you resolve an attack, you may move 1 space.\n<surge> <b>Sunder:</b> Apply -1<block> to the defense results.' },
+        { name: 'Shock Lance', boxes: ['<surge>: +1<damage>', '<surge>: Stun'], keyword: 'Reach', fontSize: 28,
+          text: '<b>Brace:</b> While defending, if you have not moved during this round, apply +1<block> to the defense results.' },
+      ] };
+  }
   if (kind === 'command') {
     return { kind, name: 'Hold the Line', restriction: 'Trooper', cost: 1, limit: 2, fontSize: 30,
       text: 'Use while defending.\nApply +1<block> to the defense results. If you are adjacent to another friendly <trait>Trooper</trait>, apply +1<evade> instead.' };
@@ -54,7 +67,7 @@ async function listView(app) {
     h('section', { class: 'panel' },
       h('div', { class: 'eyebrow' }, 'Card creator'),
       h('h1', {}, 'Create your own cards'),
-      h('p', { class: 'muted' }, 'Make deployment cards, skirmish upgrades and command cards with your own art and text. Cards save in this browser as you type.'),
+      h('p', { class: 'muted' }, 'Make deployment cards, skirmish upgrades, command cards and two-sided loadout cards with your own art and text. Cards save in this browser as you type.'),
       h('div', { class: 'row' },
         Object.entries(KINDS).map(([k, l]) => h('button', { type: 'button', class: 'btn primary', onclick: () => newCard(k) }, '+ ' + l)))),
     h('section', { class: 'panel' },
@@ -73,7 +86,7 @@ async function listView(app) {
     return;
   }
   grid.replaceChildren(...list.map((c) => {
-    const holder = h('div', { style: 'aspect-ratio:56/87;background:#111' });
+    const holder = h('div', { style: `aspect-ratio:${c.kind === 'loadout' ? '63/41' : '56/87'};background:#111` });
     renderTrimmed(c, 0.3).then((cv) => holder.replaceWith(cv)).catch(() => {});
     return h('button', { type: 'button', class: 'my-card', onclick: () => { location.hash = '#create/' + c.id; } },
       holder, h('b', {}, c.name || 'Untitled'), h('span', { class: 'muted small' }, KINDS[c.kind]));
@@ -110,8 +123,10 @@ function readImage(file) {
   });
 }
 
-function editView(app, card) {
+function editView(app, card, side = 0) {
   const t = TEMPLATES[card.kind];
+  const two = card.kind === 'loadout';
+  const face = two ? card.sides[side] : card; // where the picture and per-side text live
   const preview = h('canvas', { class: card.kind === 'command' ? 'mini' : '', width: t.trim.w, height: t.trim.h, 'aria-label': 'Card preview' });
   let lastTagField = null;
   let saveTimer = null;
@@ -122,7 +137,7 @@ function editView(app, card) {
     if (rendering) { again = true; return; }
     rendering = true;
     try {
-      const cv = await renderTrimmed(card, 1);
+      const cv = await renderTrimmed(card, 1, side);
       preview.width = cv.width;
       preview.height = cv.height;
       preview.getContext('2d').drawImage(cv, 0, 0);
@@ -131,29 +146,31 @@ function editView(app, card) {
     if (again) { again = false; redraw(); }
   }
   function changed() {
+    if (two) card.name = loadoutName(card);
     redraw();
     clearTimeout(saveTimer);
     saveTimer = setTimeout(() => cards.put(card), 500);
   }
 
-  const bind = (key, type = 'text') => (e) => {
+  const bind = (key, type = 'text', obj = card) => (e) => {
     const el = e.target;
-    card[key] = type === 'number' ? (el.value === '' ? '' : Number(el.value)) : type === 'check' ? el.checked : el.value;
+    obj[key] = type === 'number' ? (el.value === '' ? '' : Number(el.value)) : type === 'check' ? el.checked : el.value;
     changed();
   };
   const field = (label, key, opts = {}) => {
     const type = opts.type || 'text';
+    const obj = opts.obj || card;
     let input;
     if (type === 'textarea') {
-      input = h('textarea', { rows: opts.rows || 6, oninput: bind(key), onfocus: (e) => { lastTagField = e.target; } });
-      input.value = card[key] ?? '';
+      input = h('textarea', { rows: opts.rows || 6, oninput: bind(key, 'text', obj), onfocus: (e) => { lastTagField = e.target; } });
+      input.value = obj[key] ?? '';
     } else if (type === 'select') {
-      input = h('select', { onchange: bind(key) }, opts.options.map(([v, l]) => h('option', { value: v, selected: String(card[key]) === String(v) }, l)));
+      input = h('select', { onchange: bind(key, 'text', obj) }, opts.options.map(([v, l]) => h('option', { value: v, selected: String(obj[key]) === String(v) }, l)));
     } else if (type === 'check') {
       return h('label', { class: 'toggle' }, h('input', { type: 'checkbox', checked: !!card[key], onchange: bind(key, 'check') }), label);
     } else {
-      input = h('input', { type, value: card[key] ?? '', min: opts.min, max: opts.max, step: opts.step, inputmode: type === 'number' ? 'numeric' : null,
-        oninput: bind(key, type), onfocus: opts.tags ? (e) => { lastTagField = e.target; } : null });
+      input = h('input', { type, value: obj[key] ?? '', min: opts.min, max: opts.max, step: opts.step, inputmode: type === 'number' ? 'numeric' : null,
+        oninput: bind(key, type, obj), onfocus: opts.tags ? (e) => { lastTagField = e.target; } : null });
     }
     return h('label', { class: 'field' }, h('span', {}, label), input);
   };
@@ -186,33 +203,36 @@ function editView(app, card) {
     h('p', {}, 'The codes match the Imperial Card Creator Suite, so text copies between the two.'));
 
   // Art controls
-  const art = () => card.art || (card.art = { data: null, x: 0, y: 0, scale: 1 });
+  const art = () => face.art || (face.art = { data: null, x: 0, y: 0, scale: 1 });
+  // Side 2 of a loadout shows side 1's picture until it has its own.
+  const shown = () => (two ? loadoutArt(card, side) : card.art);
   const artFile = h('input', { type: 'file', accept: 'image/*', hidden: true, onchange: async (e) => {
     const f = e.target.files[0];
     if (!f) return;
     try {
       const data = await readImage(f);
-      card.art = { data, x: 0, y: 0, scale: 1 };
+      face.art = { data, x: 0, y: 0, scale: 1 };
       scale.value = 1;
       changed();
     } catch { toast('That picture could not be opened'); }
   } });
-  const scale = h('input', { type: 'range', min: 0.3, max: 4, step: 0.01, value: card.art?.scale || 1, 'aria-label': 'Picture size',
-    oninput: (e) => { art().scale = Number(e.target.value); changed(); } });
+  const scale = h('input', { type: 'range', min: 0.3, max: 4, step: 0.01, value: shown()?.scale || 1, 'aria-label': 'Picture size',
+    oninput: (e) => { (shown() || art()).scale = Number(e.target.value); changed(); } });
 
   // Drag the picture on the preview.
   let drag = null;
   preview.style.touchAction = 'none';
   preview.addEventListener('pointerdown', (e) => {
-    if (!card.art?.data) return;
-    drag = { x: e.clientX, y: e.clientY, ax: card.art.x || 0, ay: card.art.y || 0 };
+    const a = shown();
+    if (!a?.data) return;
+    drag = { x: e.clientX, y: e.clientY, a, ax: a.x || 0, ay: a.y || 0 };
     preview.setPointerCapture(e.pointerId);
   });
   preview.addEventListener('pointermove', (e) => {
     if (!drag) return;
     const k = t.trim.w / preview.getBoundingClientRect().width;
-    card.art.x = Math.round(drag.ax + (e.clientX - drag.x) * k);
-    card.art.y = Math.round(drag.ay + (e.clientY - drag.y) * k);
+    drag.a.x = Math.round(drag.ax + (e.clientX - drag.x) * k);
+    drag.a.y = Math.round(drag.ay + (e.clientY - drag.y) * k);
     redraw();
   });
   const endDrag = () => { if (drag) { drag = null; changed(); } };
@@ -222,8 +242,29 @@ function editView(app, card) {
   const factionOpts = [...FACTIONS.map(([v, l]) => [v, l]), ['republic', 'Republic'], ['separatist', 'Separatist']];
   const numbers = (pairs) => h('div', { class: 'cols' }, pairs.map(([l, k, min, max]) => field(l, k, { type: 'number', min, max })));
 
+  const flip = async (to) => {
+    clearTimeout(saveTimer);
+    await cards.put(card);
+    editView(app, card, to);
+  };
+
   let form;
-  if (card.kind === 'command') {
+  if (two) {
+    const boxInputs = [0, 1].map((i) => h('input', { type: 'text', value: face.boxes[i] || '', 'aria-label': `Surge box ${i + 1}`,
+      onfocus: (e) => { lastTagField = e.target; }, oninput: (e) => { face.boxes[i] = e.target.value; changed(); } }));
+    form = [
+      field('Card type line', 'subtitle'),
+      h('div', { class: 'cols' }, field('Faction symbol', 'faction', { type: 'select', options: factionOpts }), field('Frame colour', 'colour', { type: 'color' })),
+      h('div', { class: 'row', role: 'group', 'aria-label': 'Card side' }, [0, 1].map((i) =>
+        h('button', { type: 'button', class: 'btn small' + (i === side ? ' primary' : ''), 'aria-pressed': i === side ? 'true' : 'false', onclick: () => flip(i) }, `Side ${i + 1}`))),
+      field('Name', 'name', { obj: face }),
+      h('div', { class: 'field' }, h('span', {}, 'Surge boxes'), h('div', { class: 'cols' }, boxInputs)),
+      field('Keyword line (for example Reach)', 'keyword', { obj: face, tags: true }),
+      symBar, field('Card text', 'text', { type: 'textarea', rows: 7, obj: face }),
+      field('Text size (shrinks to fit)', 'fontSize', { type: 'number', min: 14, max: 40, obj: face }), help,
+      h('p', { class: 'muted small' }, 'To print both sides, choose fold-over or separate backs on the Print tab.'),
+    ];
+  } else if (card.kind === 'command') {
     form = [
       field('Name', 'name'),
       field('Restriction', 'restriction', { tags: true }),
@@ -274,21 +315,22 @@ function editView(app, card) {
       h('section', { class: 'panel preview-wrap' },
         preview,
         h('div', { class: 'art-tools' },
-          h('div', { class: 'row' }, h('button', { type: 'button', class: 'btn small', onclick: () => artFile.click() }, card.art?.data ? 'Change picture' : 'Add picture'),
-            h('button', { type: 'button', class: 'btn small', onclick: () => { card.art = null; changed(); } }, 'Remove picture'), artFile),
-          h('label', { class: 'field' }, h('span', {}, 'Picture size (drag the preview to move it)'), scale)),
+          h('div', { class: 'row' }, h('button', { type: 'button', class: 'btn small', onclick: () => artFile.click() }, face.art?.data ? 'Change picture' : 'Add picture'),
+            h('button', { type: 'button', class: 'btn small', onclick: () => { face.art = null; changed(); } }, 'Remove picture'), artFile),
+          h('label', { class: 'field' }, h('span', {}, two ? 'Portrait size (drag the preview to move it)' : 'Picture size (drag the preview to move it)'), scale)),
         qtyBox,
         h('div', { class: 'row' },
           h('button', { type: 'button', class: 'btn primary', onclick: async () => { await cards.put(card); queue.add('custom', card.id); toast('Added to the print queue'); drawQty(); } }, '+ Print queue'),
           h('button', { type: 'button', class: 'btn', onclick: async () => {
-            const cv = await renderTrimmed(card, 1);
-            cv.toBlob((b) => download(b, `${(card.name || 'card').replace(/[^\w -]+/g, '').trim() || 'card'}.png`), 'image/png');
-          } }, 'Save PNG')),
+            const cv = await renderTrimmed(card, 1, side);
+            cv.toBlob((b) => download(b, `${(face.name || 'card').replace(/[^\w -]+/g, '').trim() || 'card'}.png`), 'image/png');
+          } }, two ? `Save side ${side + 1} as PNG` : 'Save PNG')),
         h('div', { class: 'row' },
           h('button', { type: 'button', class: 'btn small', onclick: async () => {
             const copy = JSON.parse(JSON.stringify(card));
             copy.id = newId();
-            copy.name = (copy.name || 'Card') + ' copy';
+            if (two) { copy.sides[0].name = (copy.sides[0].name || 'Card') + ' copy'; copy.name = loadoutName(copy); }
+            else copy.name = (copy.name || 'Card') + ' copy';
             await cards.put(copy);
             location.hash = '#create/' + copy.id;
           } }, 'Duplicate'),

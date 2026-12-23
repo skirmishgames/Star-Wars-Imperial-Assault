@@ -1,11 +1,13 @@
 // Canvas renderer for custom cards. Positions are in template pixels (about 300 dpi,
 // bleed included), taken from the layout of the Imperial Card Creator Suite by ToTaCe.
-import { layoutText, fitLine, DICE } from './markup.js?v=dd6e7167b9';
+import { layoutText, fitLine, DICE } from './markup.js?v=a5c4e425af';
 
 export const TEMPLATES = {
   deployment: { w: 731, h: 1108, trim: { x: 32, y: 34, w: 667, h: 1040 }, size: 'standard' },
   upgrade: { w: 731, h: 1108, trim: { x: 32, y: 34, w: 667, h: 1040 }, size: 'standard' },
   command: { w: 544, h: 804, trim: { x: 33, y: 30, w: 479, h: 745 }, size: 'mini' },
+  // Loadout cards are mini size, landscape and printed on both sides. No bleed, like the IACP files.
+  loadout: { w: 744, h: 484, trim: { x: 0, y: 0, w: 744, h: 484 }, size: 'mini', landscape: true },
 };
 
 const TITLE = 'Saira Condensed';
@@ -83,7 +85,7 @@ function centredLine(ctx, text, fonts, size, minSize, cx, top, maxW, colour = '#
   return lay;
 }
 
-export async function renderCard(card, scale = 1) {
+export async function renderCard(card, scale = 1, side = 0) {
   await loadFonts();
   const t = TEMPLATES[card.kind];
   const cv = document.createElement('canvas');
@@ -92,13 +94,14 @@ export async function renderCard(card, scale = 1) {
   const ctx = cv.getContext('2d');
   ctx.scale(scale, scale);
   if (card.kind === 'command') await drawCommand(ctx, card, t);
+  else if (card.kind === 'loadout') await drawLoadout(ctx, card, t, side);
   else await drawDeployment(ctx, card, t);
   return cv;
 }
 
-/** Card trimmed to its cut size, as a canvas. */
-export async function renderTrimmed(card, scale = 1) {
-  const full = await renderCard(card, scale);
+/** Card trimmed to its cut size, as a canvas. side picks the face of a two-sided card. */
+export async function renderTrimmed(card, scale = 1, side = 0) {
+  const full = await renderCard(card, scale, side);
   const t = TEMPLATES[card.kind].trim;
   const cv = document.createElement('canvas');
   cv.width = Math.round(t.w * scale);
@@ -227,6 +230,86 @@ function centreText(ctx, text, cx, cy, font, colour) {
   const m = ctx.measureText(text);
   ctx.fillText(text, cx, cy + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2);
   ctx.restore();
+}
+
+/** The picture for one side of a loadout card. Side 2 borrows side 1's if it has none. */
+export const loadoutArt = (card, side) => (card.sides[side]?.art?.data ? card.sides[side].art : card.sides[0]?.art);
+
+function panel(ctx, x, y, w, h) {
+  const g = ctx.createLinearGradient(x, 0, x + w, 0);
+  g.addColorStop(0, '#d2d2d2');
+  g.addColorStop(0.5, '#ffffff');
+  g.addColorStop(1, '#d2d2d2');
+  ctx.fillStyle = g;
+  ctx.fillRect(x, y, w, h);
+}
+
+async function drawLoadout(ctx, c, t, side) {
+  const s = c.sides[side] || c.sides[0];
+  const dice = await diceImages();
+  const bar = (y, h, colour) => { ctx.fillStyle = colour; ctx.fillRect(0, y, t.w, h); };
+  bar(0, t.h, c.colour || '#3f3a5c');
+  bar(0, 11, '#808080');
+  bar(12, 5, '#fff');
+
+  // Surge boxes, then the text panel under them.
+  const boxes = (s.boxes || []).filter((b) => b && b.trim()).slice(0, 2);
+  const boxW = boxes.length === 2 ? 307 : 619;
+  boxes.forEach((b, i) => {
+    const x = 61 + i * 312;
+    panel(ctx, x, 31, boxW, 45);
+    centredLine(ctx, '<b>' + b + '</b>', F_BODY, 26, 18, x + boxW / 2, 45, boxW - 16);
+  });
+  let y = boxes.length ? 79 : 31;
+  panel(ctx, 61, y, 619, 318 - y);
+  if (s.keyword && s.keyword.trim()) {
+    centredLine(ctx, '<b>' + s.keyword + '</b>', F_BODY, 27, 18, 371, y + 15, 590);
+    ctx.fillStyle = c.colour || '#3f3a5c';
+    ctx.fillRect(61, y + 45, 619, 3);
+    y += 48;
+  }
+  if (s.text) {
+    // Shrink the text until it fits the panel.
+    let size = Number(s.fontSize) || 28;
+    let lay;
+    do {
+      lay = layoutText(ctx, s.text, { size, width: 546, fonts: F_TITLE, diceImages: dice, lineHeight: 1.25, paraGap: 0.45 });
+      size -= 1;
+    } while (lay.height > 312 - (y + 13) && size >= 14);
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(61, y, 619, 318 - y);
+    ctx.clip();
+    lay.draw(ctx, 98, y + 13);
+    ctx.restore();
+  }
+
+  // Name bar, type line and the black foot.
+  bar(325, 3, 'rgba(0, 0, 0, .45)');
+  bar(333, 65, '#cbcbcb');
+  bar(398, 31, '#e2e2e2');
+  bar(446, 38, '#000');
+  bar(479, 3, '#fff');
+  centredLine(ctx, s.name || '', { ...F_TITLE, regWeight: 700 }, 40, 24, 371, 352, 450);
+  if (c.subtitle) centredLine(ctx, c.subtitle, F_TITLE, 24, 16, 371, 406, 560);
+
+  // Round portrait on the left, faction symbol on the right.
+  const cx = 87, cy = 365, r = 32;
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, 0, Math.PI * 2);
+  ctx.fillStyle = '#9a9a9a';
+  ctx.fill();
+  ctx.clip();
+  const a = loadoutArt(c, side);
+  if (a?.data) {
+    const im = await loadImage(a.data);
+    const k = Math.max((r * 2) / im.width, (r * 2) / im.height) * (a.scale || 1);
+    ctx.drawImage(im, cx - (im.width * k) / 2 + (a.x || 0), cy - (im.height * k) / 2 + (a.y || 0), im.width * k, im.height * k);
+  }
+  ctx.restore();
+  const sym = await loadImage(`assets/factions/${c.faction || 'neutral'}.png`);
+  if (sym) ctx.drawImage(sym, 622, 334, 62, 62);
 }
 
 /** Back image path for a custom card. */

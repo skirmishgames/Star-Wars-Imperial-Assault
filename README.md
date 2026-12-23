@@ -3,7 +3,7 @@
 A free fan toolkit for Star Wars: Imperial Assault, live at https://swia.skirmishgames.app
 
 - Print cards from the IA Continuity Project. Filter by faction, type and season, pick the cards and quantities you want, and make a print-ready PDF.
-- Make your own deployment cards, skirmish upgrades and command cards with your own art and text.
+- Make your own deployment cards, skirmish upgrades, command cards and two-sided loadout cards with your own art and text.
 - Print with no backs, with fold-over backs (the back sits above the front so you can fold and glue), or with backs on their own pages for double-sided printing.
 - Cards print at Standard American (56 x 87 mm) and Mini American (41 x 63 mm) with shared cut lines.
 - Rules reference: the complete rules from Pasi Ojala's Consolidated Rules, searchable, with each paragraph tagged by source (Rules Reference Guide, FAQ 4.0, expansions and rulings, Pasi's notes) and the original RRG wording on request.
@@ -21,6 +21,7 @@ More player aids and campaign tools are planned.
 
 - IACP card images by the [IA Continuity Project](https://ia-continuityproject.com/about-the-project/), hosted with their permission.
 - Card frames and layout for the creator come from the [Imperial Card Creator Suite](https://boardgamegeek.com/thread/3435842/imperial-card-creator-suite-v213) by [ToTaCe](https://boardgamegeek.com/profile/ToTaCe), who credits IACP, Bolt_Lightening's Republic Assault and template images by Jonathan.
+- The loadout card layout follows the loadout cards from the IA Continuity Project.
 - Imperial Assault templates shared by TheCrazyEyes on Reddit were used as reference.
 - Rules text from [The Consolidated Star Wars: Imperial Assault Rules](https://boardgamegeek.com/filepage/168240/the-consolidated-star-wars-imperial-assaulttm-rule) (v1.4) by Pasi 'a1bert' Ojala. Original wording from the Rules Reference Guide and FAQ 4.0, (c) Fantasy Flight Games.
 - Map tile art, tile shapes and deployment card data for the builder from [Imperial Assault Data](https://github.com/lvisintini/imperial-assault-data) by Luis Visintini (MIT licence, see THIRD-PARTY.md). The art itself belongs to Fantasy Flight Games and Lucasfilm.

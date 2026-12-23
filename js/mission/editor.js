@@ -1,12 +1,12 @@
 // Mission editor: map, deployment, story and a checked preview.
-import { h, toast } from '../ui.js?v=dd6e7167b9';
-import { crumbs } from '../maps-view.js?v=dd6e7167b9';
-import { GROUPS } from '../data/editor.js?v=dd6e7167b9';
-import { MISSION_TYPES, newId, slug, groupName } from './model.js?v=dd6e7167b9';
-import { validateMission } from './validate.js?v=dd6e7167b9';
-import { missionSheet, printSheets } from './sheet.js?v=dd6e7167b9';
-import { mapEditor } from './map-editor.js?v=dd6e7167b9';
-import { download } from './storage.js?v=dd6e7167b9';
+import { h, toast } from '../ui.js?v=a5c4e425af';
+import { crumbs } from '../maps-view.js?v=a5c4e425af';
+import { GROUPS } from '../data/editor.js?v=a5c4e425af';
+import { MISSION_TYPES, newId, slug, groupName } from './model.js?v=a5c4e425af';
+import { validateMission } from './validate.js?v=a5c4e425af';
+import { missionSheet, printSheets } from './sheet.js?v=a5c4e425af';
+import { mapEditor } from './map-editor.js?v=a5c4e425af';
+import { download } from './storage.js?v=a5c4e425af';
 
 const TABS = [['map', 'Map'], ['setup', 'Deployment'], ['story', 'Story'], ['preview', 'Preview']];
 let lastTab = { id: '', tab: 'map' };

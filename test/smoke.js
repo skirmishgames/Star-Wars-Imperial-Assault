@@ -47,9 +47,17 @@ const SHOTS = process.env.SHOTS || '';
   await page.getByRole('button', { name: '+ Print queue' }).click();
   if (SHOTS) await page.screenshot({ path: SHOTS + '/command.png', fullPage: true });
 
+  await page.goto(BASE + '#create');
+  await page.getByRole('button', { name: '+ Loadout card' }).click();
+  await page.waitForTimeout(1200);
+  await page.getByRole('button', { name: 'Side 2', exact: true }).click();
+  await page.waitForTimeout(800);
+  ok(await page.evaluate(() => { const c = document.querySelector('.preview-wrap canvas'); return c.width === 744 && c.height === 484; }), 'loadout card side 2 draws landscape');
+  await page.getByRole('button', { name: '+ Print queue' }).click();
+
   await page.goto(BASE + '#print');
   await page.waitForSelector('.q-item');
-  ok((await page.locator('.q-item').count()) === 4, 'print queue lists 4 entries');
+  ok((await page.locator('.q-item').count()) === 5, 'print queue lists 5 entries');
   for (const mode of ['fold', 'separate', 'none']) {
     await page.locator(`input[name=backs][value=${mode}]`).check();
     const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 60000 }), page.getByRole('button', { name: 'Make PDF' }).click()]);

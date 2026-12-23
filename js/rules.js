@@ -1,7 +1,7 @@
 // Rules reference: Pasi's consolidated rules with source tags, the original RRG wording on request,
 // search, source filters and an index.
-import { h } from './ui.js?v=dd6e7167b9';
-import { settings } from './store.js?v=dd6e7167b9';
+import { h } from './ui.js?v=a5c4e425af';
+import { settings } from './store.js?v=a5c4e425af';
 
 export const SOURCES = [
   ['rrg', 'RRG', 'Rules Reference Guide', 'Matches the wording of the Rules Reference Guide.'],
@@ -17,7 +17,7 @@ const state = { q: '', only: new Set(), plain: !!settings.get().rulesPlain };
 
 async function load() {
   if (!DATA) {
-    DATA = (await import('./data/rules.js?v=dd6e7167b9')).RULES;
+    DATA = (await import('./data/rules.js?v=a5c4e425af')).RULES;
     const strip = (s) => (s || '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').toLowerCase();
     index = [];
     for (const sec of DATA.sections) {
