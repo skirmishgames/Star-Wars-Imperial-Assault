@@ -24,6 +24,7 @@ More player aids and campaign tools are planned.
 - Imperial Assault templates shared by TheCrazyEyes on Reddit were used as reference.
 - Rules text from [The Consolidated Star Wars: Imperial Assault Rules](https://boardgamegeek.com/filepage/168240/the-consolidated-star-wars-imperial-assaulttm-rule) (v1.4) by Pasi 'a1bert' Ojala. Original wording from the Rules Reference Guide and FAQ 4.0, (c) Fantasy Flight Games.
 - Map tile art, tile shapes and deployment card data for the builder from [Imperial Assault Data](https://github.com/lvisintini/imperial-assault-data) by Luis Visintini (MIT licence, see THIRD-PARTY.md). The art itself belongs to Fantasy Flight Games and Lucasfilm.
+- Map tokens in `assets/markers/` are scanned from the Core Campaign Guide. Figure portraits in `assets/figures/` are cut from deployment card art. Both belong to Fantasy Flight Games and Lucasfilm.
 - Campaign mission map data from [IA Map Builder](https://github.com/zackgomez/iamapbuilder) by Zack Gomez (MIT licence, see THIRD-PARTY.md).
 - Skirmish map layouts from the Skirmish Map Puzzle Guides by Trevor Payton (thereisnotry on the FFG forums), redrawn for this site.
 - Tips and tactics rewritten from community advice on BoardGameGeek, the FFG forums and r/ImperialAssaultTMG. Each guide lists its sources.
@@ -41,7 +42,7 @@ Static site, no build step. Serve it locally with `python3 -m http.server` (canv
 - `tools/build-maps.py <iamapbuilder clone>` rebuilds `js/data/campaign-maps.js`.
 - `tools/build-skirmish.py <Skirmish Maps Puzzle Guides folder>` rebuilds `js/data/skirmish-maps.js` from the guide PDFs.
 - `tools/build-rules.py <folder with pasi.pdf, rrg.pdf, faq.pdf>` rebuilds `js/data/rules.js` and `assets/rules/`.
-- `tools/build-editor-data.py <imperial-assault-data clone>` rebuilds `assets/tiles/` and `js/data/editor.js`.
+- `tools/build-editor-data.py <imperial-assault-data clone>` rebuilds `assets/tiles/`, `assets/figures/` and `js/data/editor.js`.
 - `node tools/mission.js` checks and renders mission files, finds where a tile fits and adds submissions to `library/`.
 - `node tools/stamp.js` versions the CSS and JS links after a change.
 - `node test/smoke.js` runs the Playwright smoke test against a local server.

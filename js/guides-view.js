@@ -1,7 +1,7 @@
 // Tips and tactics pages for the Campaign and Skirmish sections.
-import { h } from './ui.js?v=60dd763d39';
-import { crumbs } from './maps-view.js?v=60dd763d39';
-import { GUIDES } from './data/guides.js?v=60dd763d39';
+import { h } from './ui.js?v=dd6e7167b9';
+import { crumbs } from './maps-view.js?v=dd6e7167b9';
+import { GUIDES } from './data/guides.js?v=dd6e7167b9';
 
 const SIDES = {
   rebel: ['Rebels', 'rebel'],

@@ -1,12 +1,12 @@
 // Campaign > Create, the campaign editor, the fan library and submissions.
-import { h, toast } from '../ui.js?v=60dd763d39';
-import { crumbs } from '../maps-view.js?v=60dd763d39';
-import { newMission, newCampaign, newId, normaliseMission, normaliseCampaign, parseFile, productsNeeded, slug } from './model.js?v=60dd763d39';
-import { validate, validateCampaign } from './validate.js?v=60dd763d39';
-import { items, download } from './storage.js?v=60dd763d39';
-import { missionEditor, field, textInput, textArea, markupHelp } from './editor.js?v=60dd763d39';
-import { missionSheet, campaignSheet, printSheets, typeName } from './sheet.js?v=60dd763d39';
-import { mapCanvas } from './render-map.js?v=60dd763d39';
+import { h, toast } from '../ui.js?v=dd6e7167b9';
+import { crumbs } from '../maps-view.js?v=dd6e7167b9';
+import { newMission, newCampaign, newId, normaliseMission, normaliseCampaign, parseFile, productsNeeded, slug } from './model.js?v=dd6e7167b9';
+import { validate, validateCampaign } from './validate.js?v=dd6e7167b9';
+import { items, download } from './storage.js?v=dd6e7167b9';
+import { missionEditor, field, textInput, textArea, markupHelp } from './editor.js?v=dd6e7167b9';
+import { missionSheet, campaignSheet, printSheets, typeName } from './sheet.js?v=dd6e7167b9';
+import { mapCanvas } from './render-map.js?v=dd6e7167b9';
 
 export const EMAIL = 'skirmishgames.app@gmail.com';
 const fileName = (item) => `${slug(item.title)}.${item.kind === 'campaign' ? 'iacampaign' : 'iamission'}.json`;

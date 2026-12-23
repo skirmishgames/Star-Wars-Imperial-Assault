@@ -1,13 +1,13 @@
-import { IACP_CARDS } from './data/iacp.js?v=60dd763d39';
-import { queue, settings, cards as customCards } from './store.js?v=60dd763d39';
-import { makePdf, perPage } from './print.js?v=60dd763d39';
-import { loadImage, renderTrimmed, customBack, TEMPLATES } from './render.js?v=60dd763d39';
-import { rulesView } from './rules.js?v=60dd763d39';
-import { resourcesView } from './resources.js?v=60dd763d39';
-import { skirmishView } from './skirmish.js?v=60dd763d39';
-import { campaignView } from './campaign.js?v=60dd763d39';
-import { creatorView } from './creator.js?v=60dd763d39';
-import { h, toast, stepper, FACTIONS } from './ui.js?v=60dd763d39';
+import { IACP_CARDS } from './data/iacp.js?v=dd6e7167b9';
+import { queue, settings, cards as customCards } from './store.js?v=dd6e7167b9';
+import { makePdf, perPage } from './print.js?v=dd6e7167b9';
+import { loadImage, renderTrimmed, customBack, TEMPLATES } from './render.js?v=dd6e7167b9';
+import { rulesView } from './rules.js?v=dd6e7167b9';
+import { resourcesView } from './resources.js?v=dd6e7167b9';
+import { skirmishView } from './skirmish.js?v=dd6e7167b9';
+import { campaignView } from './campaign.js?v=dd6e7167b9';
+import { creatorView } from './creator.js?v=dd6e7167b9';
+import { h, toast, stepper, FACTIONS } from './ui.js?v=dd6e7167b9';
 
 const app = document.getElementById('app');
 const BY_ID = new Map(IACP_CARDS.map((c) => [c.id, c]));
@@ -305,6 +305,7 @@ function aboutView() {
       h('li', {}, 'Card frames and layout for the card creator come from the ', h('a', { href: 'https://boardgamegeek.com/thread/3435842/imperial-card-creator-suite-v213', target: '_blank', rel: 'noopener' }, 'Imperial Card Creator Suite'), ' by ', h('a', { href: 'https://boardgamegeek.com/profile/ToTaCe', target: '_blank', rel: 'noopener' }, 'ToTaCe'), '. ToTaCe credits resources from IACP, Bolt_Lightening\'s Republic Assault and template images by Jonathan, and thanks Juan Carlos Mateos and Eduardo Treto for the Spanish translation.'),
       h('li', {}, 'Rules reference built from ', h('a', { href: 'https://boardgamegeek.com/filepage/168240/the-consolidated-star-wars-imperial-assaulttm-rule', target: '_blank', rel: 'noopener' }, h('i', {}, 'The Consolidated Star Wars: Imperial Assault Rules')), ' by Pasi \u2018a1bert\u2019 Ojala (', h('a', { href: 'https://boardgamegeek.com/profile/a1bert', target: '_blank', rel: 'noopener' }, 'a1bert on BoardGameGeek'), '), with the original wording of the Rules Reference Guide and FAQ 4.0 by Fantasy Flight Games.'),
       h('li', {}, 'Map tile art, tile shapes and deployment card data for the mission builder come from ', h('a', { href: 'https://github.com/lvisintini/imperial-assault-data', target: '_blank', rel: 'noopener' }, 'Imperial Assault Data'), ' by Luis Visintini, used under the MIT licence. The tile art belongs to Fantasy Flight Games and Lucasfilm.'),
+      h('li', {}, 'Map tokens are scanned from the Core Campaign Guide, and figure portraits are cut from deployment card art. Both belong to Fantasy Flight Games and Lucasfilm.'),
       h('li', {}, 'Campaign mission map data from ', h('a', { href: 'https://github.com/zackgomez/iamapbuilder', target: '_blank', rel: 'noopener' }, 'IA Map Builder'), ' by Zack Gomez, used under the MIT licence.'),
       h('li', {}, 'Skirmish map layouts from the ', h('a', { href: 'https://ffg-forum-archive.entropicdreams.com/topic/187822-skirmish-map-puzzle-guides', target: '_blank', rel: 'noopener' }, 'Skirmish Map Puzzle Guides'), ' by Trevor Payton (thereisnotry), redrawn for this site.'),
       h('li', {}, 'Tips and tactics rewritten from community advice on BoardGameGeek, the FFG forums and r/ImperialAssaultTMG. Each guide lists its sources.'),

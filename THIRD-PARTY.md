@@ -18,6 +18,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 Map tile art in `assets/tiles/`, and the tile, deployment card, hero and map layout data in `js/data/editor.js`, come from Imperial Assault Data by Luis Visintini, https://github.com/lvisintini/imperial-assault-data, released under the MIT licence. The licence covers the compiled data and code. The artwork is Fantasy Flight Games' and Lucasfilm's, and the licence does not grant rights to it.
 
+The figure portraits in `assets/figures/` are cropped from the deployment card images in the same repository. The map tokens in `assets/markers/` are scanned from the Imperial Assault Core Campaign Guide. Both are Fantasy Flight Games' and Lucasfilm's artwork.
+
 MIT License
 
 Copyright (c) 2018 Luis Visintini

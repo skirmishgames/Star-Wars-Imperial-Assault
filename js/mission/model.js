@@ -1,5 +1,5 @@
 // Mission and campaign file format, plus map geometry. No DOM here: the validator and tools use it from Node.
-import { TILES, GROUPS } from '../data/editor.js?v=60dd763d39';
+import { TILES, GROUPS } from '../data/editor.js?v=dd6e7167b9';
 
 export const FORMAT = 'swia-toolkit';
 export const VERSION = 1;

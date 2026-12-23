@@ -31,6 +31,8 @@ Redrawn from Trevor Payton's PDFs by reading each grid. Check a few against the 
 | Area | What to check |
 |---|---|
 | Tile joins | A tile edge with a tab must meet a notch. All 190 official layouts pass this check. Report any real board set-up the builder marks red. |
+| Map tokens | The blue deployment point, yellow Rebel token, green Imperial token and coloured neutral tokens are recoloured from other scans. Compare them with the cardboard. |
+| Figure portraits | Crops were set by eye. Report any figure whose face is cut off or hard to recognise. |
 | Deployment cards | Figure counts, costs and box names come from Imperial Assault Data. Spot check expansion groups against the cards. |
 | Example campaign Static over Kessra | Not played yet. Round limits, coupling health in Signal Fire and Commander Vash's extra health are guesses. |
 

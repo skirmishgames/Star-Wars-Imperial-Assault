@@ -3,7 +3,8 @@
 
     python3 tools/build-editor-data.py <clone of lvisintini/imperial-assault-data>
 
-Writes assets/tiles/<id><side>.webp (64 px per space) and js/data/editor.js.
+Writes assets/tiles/<id><side>.webp (64 px per space), assets/figures/*.webp (card art for figure
+portraits) and js/data/editor.js.
 """
 import json
 import re
@@ -27,6 +28,36 @@ BOXES = {
 TILE_PREFIX = {
     'core': 'core', 'twin-shadows': 'twin', 'return-to-hoth': 'hoth', 'bespin-gambit': 'bespin',
     'jabbas-realm': 'jabba', 'heart-of-the-empire': 'heart', 'tyrants-of-lothal': 'lothal',
+}
+
+
+# Where the head (or the hull) sits in each card's art: across (0 to 1), down (pixels), crop size (pixels),
+# all in the 476 x 226 art window of a 476 x 740 card. Elite cards share the entry of the regular card.
+FOCUS = {
+    '000': (.47, 48, 130), 'atdp': (.33, 55, 150), 'atst': (.37, 80, 170), 'agentblaisecampaign': (.435, 70, 140),
+    'ahsokatano': (.40, 70, 140), 'allianceranger': (.48, 65, 130), 'alliancesmuggler': (.33, 70, 130),
+    'bt1': (.47, 80, 160), 'bantharider': (.42, 118, 200), 'bobafett': (.515, 64, 130), 'bossk': (.35, 52, 125),
+    'c3po': (.48, 68, 130), 'c110p': (.50, 85, 170), 'captainterro': (.34, 60, 140), 'chewbacca': (.34, 68, 140),
+    'clawditeshapeshifter': (.39, 55, 120), 'darthvader': (.32, 54, 130), 'deathtroopercampaign': (.43, 60, 140),
+    'dengar': (.405, 55, 125), 'dewbackrider': (.31, 110, 210), 'ewebengineer': (.68, 105, 200),
+    'echobasetrooper': (.39, 60, 130), 'emperorpalpatine': (.27, 58, 130), 'ezrabridgercampaign': (.34, 75, 130),
+    'gamorreanguard': (.34, 76, 170), 'generalsorin': (.575, 52, 115), 'generalweiss': (.47, 90, 190),
+    'greedo': (.4, 74, 140), 'hkassassindroid': (.35, 75, 160), 'hansolo': (.28, 92, 135),
+    'heavystormtrooper': (.39, 62, 140), 'herasyndulla': (.375, 78, 130), 'hiredgun': (.41, 62, 140),
+    'hondoohnakacampaign': (.51, 55, 130), 'ig88': (.29, 62, 150), 'isbinfiltrator': (.36, 55, 120),
+    'imperialofficer': (.34, 66, 130), 'jabbathehuttcampaign': (.38, 90, 200), 'jawascavenger': (.34, 95, 170),
+    'jettrooper': (.40, 55, 130), 'kananjarruscampaign': (.50, 68, 130), 'kaynsomos': (.63, 75, 135),
+    'landocalrissian': (.30, 58, 130), 'leiaorganacampaign': (.56, 68, 135), 'lothcat': (.34, 95, 180),
+    'lukeskywalker': (.27, 72, 135), 'lukeskywalkerjedi': (.29, 68, 135), 'maul': (.35, 62, 135),
+    'nexu': (.30, 85, 160), 'obiwankenobicampaign': (.44, 52, 115), 'probedroid': (.49, 95, 190),
+    'r2d2campaign': (.33, 95, 200), 'rancorcampaign': (.36, 90, 200), 'rebelsaboteur': (.46, 68, 140),
+    'rebeltrooper': (.66, 58, 125), 'riottroopercampaign': (.39, 75, 160), 'royalguard': (.47, 72, 145),
+    'royalguardchampion': (.40, 68, 140), 'sc2mrepulsortank': (.45, 115, 220), 'sabinewrencampaign': (.47, 60, 125),
+    'sentrydroid': (.37, 75, 165), 'snowtrooper': (.49, 62, 140), 'stormtrooper': (.60, 62, 130),
+    'thegrandinquisitor': (.62, 68, 135), 'thrawncampaign': (.39, 70, 135), 'trandoshanhunter': (.39, 75, 150),
+    'tuskenraider': (.57, 70, 140), 'ugnaughttinkerer': (.37, 80, 150), 'wampa': (.57, 110, 180),
+    'weequaypirate': (.31, 45, 135), 'wingguard': (.51, 65, 130), 'wookieewarrior': (.36, 62, 145),
+    'zeborrelios': (.48, 60, 130),
 }
 
 
@@ -87,6 +118,7 @@ def main(repo):
 
     out_dir = ROOT / 'assets' / 'tiles'
     out_dir.mkdir(parents=True, exist_ok=True)
+    fig_dir = ROOT / 'assets' / 'figures'
 
     tiles = {}
     tile_key = {}
@@ -139,6 +171,17 @@ def main(repo):
         rec['product'] = product_name(rec['product'])
         while gid in groups:
             gid += 'x'
+        # Portrait for the map: the art window of the card, shared by the regular and elite versions.
+        base = gid[5:] if gid.startswith('elite') else gid
+        base = base if base in FOCUS else base.replace('campaign', '') if base.replace('campaign', '') in FOCUS else base + 'campaign'
+        if base in FOCUS:
+            fig_dir.mkdir(parents=True, exist_ok=True)
+            card = Image.open(repo / 'images' / 'large' / c['image']).convert('RGB').resize((476, 740), Image.LANCZOS)
+            card.crop((0, 92, 476, 318)).resize((357, 170), Image.LANCZOS).save(fig_dir / f'{base}.webp', 'WEBP', quality=80, method=5)
+            fx, fy, size = FOCUS[base]
+            rec['art'] = [base, fx, round(fy / 226, 3), round(size / 226, 3)]
+        else:
+            print('no portrait focus for', gid)
         groups[gid] = rec
 
     heroes = []

@@ -101,7 +101,7 @@ const lastWord = mission({
       mark('terminal', -7, 4, { c: 'red' }),
       mark('crate', 5, 0), mark('crate', -11, -2),
       mark('deploy', 0, 0, { c: 'red' }), mark('deploy', -11, -3, { c: 'green' }),
-      mark('label', 1, 1, { text: 'Hangar' }), mark('label', -7, 3, { text: 'Control' }), mark('label', -7, -2, { text: 'Command' }),
+      mark('label', 1, 1, { text: 'Hangar' }), mark('label', -7, 1, { text: 'Control' }), mark('label', -7, -2, { text: 'Command' }),
       ...figs('eliteimperialofficer', [[-7, -1]]),
       ...figs('elitestormtrooper', [[-6, 2], [-6, 3], [-5, 4]]),
       ...figs('stormtrooper', [[1, 3], [2, 2], [1, 4]]),

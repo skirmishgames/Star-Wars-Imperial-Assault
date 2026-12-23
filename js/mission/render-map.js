@@ -1,32 +1,44 @@
 // Draws a mission map on a canvas: tile art first, then tokens and figures.
-import { TILES, GROUPS } from '../data/editor.js?v=60dd763d39';
-import { tileShape, markSize, bounds, MARKS } from './model.js?v=60dd763d39';
+import { TILES, GROUPS } from '../data/editor.js?v=dd6e7167b9';
+import { tileShape, markSize, bounds, MARKS } from './model.js?v=dd6e7167b9';
 
 export const SQ = 64; // pixels per space in the tile art
 const INK = { red: '#c62f36', yellow: '#e2b020', green: '#2f9150', blue: '#2f6fc4' };
 
 const images = new Map();
-export function tileImage(id, side) {
-  const key = id + side;
-  if (!images.has(key)) {
-    images.set(key, new Promise((resolve, reject) => {
-      const im = new Image();
-      im.onload = () => resolve(im);
-      im.onerror = () => { images.delete(key); reject(new Error('Could not load tile ' + key)); };
-      im.src = `assets/tiles/${key}.webp`;
-    }).then((im) => { ready.set(key, im); return im; }));
-  }
-  return images.get(key);
-}
 const ready = new Map();
+function loadImage(src) {
+  if (!images.has(src)) {
+    images.set(src, new Promise((resolve, reject) => {
+      const im = new Image();
+      im.onload = () => { ready.set(src, im); resolve(im); };
+      im.onerror = () => { images.delete(src); reject(new Error('Could not load ' + src)); };
+      im.src = src;
+    }));
+  }
+  return images.get(src);
+}
+const tileSrc = (id, side) => `assets/tiles/${id}${side}.webp`;
+export const tileImage = (id, side) => loadImage(tileSrc(id, side));
+
+/** The picture for a mark: a scan of the official token, or the figure's card art. */
+function markSrc(k) {
+  const file = (name) => `assets/markers/${name}.webp`;
+  if (k.k === 'entrance' || k.k === 'terminal' || k.k === 'crate' || k.k === 'door') return file(k.k);
+  if (k.k === 'deploy') return file(`deploy-${k.c || 'red'}`);
+  if (k.k === 'token') return file(k.c ? `${k.f || 'neutral'}-${k.c}` : k.f || 'neutral');
+  if (k.k === 'figure' && GROUPS[k.g]?.art) return `assets/figures/${GROUPS[k.g].art[0]}.webp`;
+  return null;
+}
+const loadMark = (k) => { const src = markSrc(k); return src ? loadImage(src).catch(() => null) : null; };
 
 export async function loadMapArt(map) {
-  await Promise.all(map.tiles.map((p) => tileImage(p.t, p.s).catch(() => null)));
+  await Promise.all([...map.tiles.map((p) => tileImage(p.t, p.s).catch(() => null)), ...map.marks.map(loadMark)]);
   if (document.fonts) await Promise.all([document.fonts.load('700 30px "Saira Condensed"'), document.fonts.load('30px IASymbols')]).catch(() => null);
 }
 
 export function drawTile(ctx, p, cell) {
-  const im = ready.get(p.t + p.s);
+  const im = ready.get(tileSrc(p.t, p.s));
   const side = TILES[p.t].sides[p.s];
   const shape = tileShape(p);
   const k = cell / SQ;
@@ -67,8 +79,6 @@ function text(ctx, str, x, y, size, colour = '#fff', family = '"Saira Condensed"
   ctx.fillStyle = colour;
   ctx.fillText(str, x, y);
 }
-const symbol = (ctx, ch, x, y, size, colour) => text(ctx, ch, x, y, size, colour, 'IASymbols', 400);
-
 export function drawMark(ctx, k, cell) {
   const x = k.x * cell;
   const y = k.y * cell;
@@ -78,24 +88,28 @@ export function drawMark(ctx, k, cell) {
   const h = hu * c;
   ctx.save();
   ctx.lineJoin = 'round';
-  if (k.k === 'door' || k.k === 'wall') {
-    const len = MARKS[k.k].length * c;
-    const t = k.k === 'door' ? c * 0.24 : c * 0.14;
-    const [rx, ry, rw, rh] = k.dir === 'v' ? [x - t / 2, y, t, len] : [x, y - t / 2, len, t];
-    if (k.k === 'wall') {
-      ctx.fillStyle = '#3d9be9';
-      ctx.fillRect(rx, ry, rw, rh);
-    } else {
-      roundRect(ctx, rx, ry, rw, rh, t / 3);
-      ctx.fillStyle = '#d9dee8';
-      ctx.fill();
-      ctx.lineWidth = c * 0.05;
-      ctx.strokeStyle = '#161b27';
-      ctx.stroke();
-      ctx.fillStyle = '#c62f36';
-      if (k.dir === 'v') ctx.fillRect(x - t / 6, y + len * 0.3, t / 3, len * 0.4);
-      else ctx.fillRect(x + len * 0.3, y - t / 6, len * 0.4, t / 3);
+  const art = ready.get(markSrc(k));
+  // A token drawn at `size` spaces across, centred on its space.
+  const token = (size) => {
+    if (!art) return;
+    const s = (size * c) / Math.max(art.width, art.height);
+    ctx.drawImage(art, x + (c - art.width * s) / 2, y + (c - art.height * s) / 2, art.width * s, art.height * s);
+  };
+  if (k.k === 'door') {
+    // The door art stands upright and covers two spaces.
+    const len = MARKS.door.length * c;
+    if (art) {
+      const t = (len * art.width) / art.height;
+      ctx.translate(x, y);
+      if (k.dir !== 'v') ctx.rotate(-Math.PI / 2);
+      ctx.drawImage(art, -t / 2, 0, t, len);
     }
+  } else if (k.k === 'wall') {
+    const len = MARKS.wall.length * c;
+    const t = c * 0.14;
+    const [rx, ry, rw, rh] = k.dir === 'v' ? [x - t / 2, y, t, len] : [x, y - t / 2, len, t];
+    ctx.fillStyle = '#3d9be9';
+    ctx.fillRect(rx, ry, rw, rh);
   } else if (k.k === 'zone') {
     ctx.fillStyle = INK[k.c || 'red'];
     ctx.globalAlpha = 0.38;
@@ -109,74 +123,62 @@ export function drawMark(ctx, k, cell) {
     roundRect(ctx, x + c / 2 - tw / 2, y + c * 0.2, tw, c * 0.6, c * 0.08);
     ctx.fill();
     text(ctx, str, x + c / 2, y + c * 0.52, c * 0.42);
-  } else if (k.k === 'deploy') {
-    const cx = x + c / 2;
-    const cy = y + c / 2;
-    ctx.beginPath();
-    for (let i = 0; i < 16; i++) {
-      const a = (i * Math.PI) / 8;
-      const r = i % 2 ? c * 0.3 : c * 0.47;
-      ctx.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
-    }
-    ctx.closePath();
-    ctx.fillStyle = INK[k.c || 'red'];
-    ctx.fill();
-    ctx.lineWidth = c * 0.05;
-    ctx.strokeStyle = '#fff';
-    ctx.stroke();
-    symbol(ctx, 'U', cx, cy + c * 0.02, c * 0.36, '#fff');
-  } else if (k.k === 'entrance') {
-    roundRect(ctx, x + c * 0.07, y + c * 0.07, c * 0.86, c * 0.86, c * 0.16);
-    ctx.fillStyle = '#16325c';
-    ctx.fill();
-    ctx.lineWidth = c * 0.07;
-    ctx.strokeStyle = '#7fe0a4';
-    ctx.stroke();
-    symbol(ctx, 'V', x + c / 2, y + c * 0.53, c * 0.55, '#fff');
+  } else if (k.k === 'deploy' || k.k === 'entrance') {
+    token(0.96);
   } else if (k.k === 'terminal') {
-    roundRect(ctx, x + c * 0.1, y + c * 0.1, c * 0.8, c * 0.8, c * 0.1);
-    ctx.fillStyle = '#222a3c';
-    ctx.fill();
-    ctx.lineWidth = c * 0.05;
-    ctx.strokeStyle = '#e8ebf1';
-    ctx.stroke();
-    ctx.fillStyle = k.c ? INK[k.c] : '#8fb8d8';
-    ctx.fillRect(x + c * 0.24, y + c * 0.22, c * 0.52, c * 0.32);
-    ctx.fillStyle = '#e8ebf1';
-    for (let i = 0; i < 3; i++) ctx.fillRect(x + c * (0.26 + i * 0.18), y + c * 0.66, c * 0.12, c * 0.09);
+    token(0.92);
+    if (k.c) {
+      // The game's terminals are grey. A coloured dot tells two apart.
+      ctx.beginPath();
+      ctx.arc(x + c * 0.8, y + c * 0.8, c * 0.15, 0, Math.PI * 2);
+      ctx.fillStyle = INK[k.c];
+      ctx.fill();
+      ctx.lineWidth = c * 0.04;
+      ctx.strokeStyle = '#fff';
+      ctx.stroke();
+    }
   } else if (k.k === 'crate') {
-    roundRect(ctx, x + c * 0.14, y + c * 0.18, c * 0.72, c * 0.64, c * 0.07);
-    ctx.fillStyle = '#b9853a';
-    ctx.fill();
-    ctx.lineWidth = c * 0.06;
-    ctx.strokeStyle = '#2a1c08';
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(x + c * 0.14, y + c * 0.42); ctx.lineTo(x + c * 0.86, y + c * 0.42);
-    ctx.stroke();
-    ctx.fillStyle = '#f4e3b8';
-    ctx.fillRect(x + c * 0.42, y + c * 0.36, c * 0.16, c * 0.14);
+    token(0.84);
   } else if (k.k === 'token') {
-    const cx = x + c / 2;
-    const cy = y + c / 2;
-    ctx.beginPath();
-    ctx.arc(cx, cy, c * 0.4, 0, Math.PI * 2);
-    ctx.fillStyle = k.f === 'rebel' ? '#8e2028' : k.f === 'imperial' ? '#3b414d' : '#d8dbe2';
-    ctx.fill();
-    ctx.lineWidth = c * 0.09;
-    ctx.strokeStyle = k.c ? INK[k.c] : '#fff';
-    ctx.stroke();
-    symbol(ctx, k.f === 'rebel' ? 'V' : k.f === 'imperial' ? 'U' : 'X', cx, cy + c * 0.02, c * 0.45, k.f === 'neutral' || !k.f ? '#222' : '#fff');
+    token(0.82);
   } else if (k.k === 'figure') {
     const g = GROUPS[k.g];
-    const pad = c * 0.08;
-    roundRect(ctx, x + pad, y + pad, w - pad * 2, h - pad * 2, (Math.min(w, h) - pad * 2) / 2);
+    const pad = c * 0.07;
+    const bw = w - pad * 2;
+    const bh = h - pad * 2;
+    // Small figures are round, large ones are rounded rectangles.
+    const radius = wu === 1 && hu === 1 ? bw / 2 : c * 0.3;
+    roundRect(ctx, x + pad, y + pad, bw, bh, radius);
     ctx.fillStyle = !g ? '#555' : g.side === 'Rebel' ? '#1d3f73' : g.side === 'Mercenary' ? '#27442f' : '#1b1f29';
     ctx.fill();
+    if (art && g?.art) {
+      const [, fx, fy, size] = g.art;
+      // A square of `size` around the head, widened to the shape of the base and kept inside the art.
+      // The card's banner covers the bottom of the art window, so the crop stops above it.
+      const top = art.height * 0.04;
+      const usable = art.height * 0.8;
+      let sh = size * art.height * Math.max(1, Math.max(wu, hu) * 0.6);
+      let sw = (sh * bw) / bh;
+      const shrink = Math.min(1, art.width / sw, usable / sh);
+      sw *= shrink;
+      sh *= shrink;
+      const sx = Math.min(Math.max(fx * art.width - sw / 2, 0), art.width - sw);
+      const sy = Math.min(Math.max(fy * art.height - sh / 2, top), top + usable - sh);
+      ctx.save();
+      ctx.clip();
+      ctx.drawImage(art, sx, sy, sw, sh, x + pad, y + pad, bw, bh);
+      ctx.restore();
+    } else {
+      text(ctx, initials(g ? g.name : '?'), x + w / 2, y + h / 2 + c * 0.02, c * 0.38);
+    }
+    roundRect(ctx, x + pad, y + pad, bw, bh, radius);
     ctx.lineWidth = c * 0.1;
-    ctx.strokeStyle = g && g.elite ? '#e23b45' : '#aab2c2';
+    ctx.strokeStyle = g && g.elite ? '#d8232f' : '#c3c9d4';
     ctx.stroke();
-    text(ctx, initials(g ? g.name : '?'), x + w / 2, y + h / 2 + c * 0.02, c * 0.38);
+    ctx.lineWidth = c * 0.025;
+    ctx.strokeStyle = '#161b27';
+    roundRect(ctx, x + pad - c * 0.05, y + pad - c * 0.05, bw + c * 0.1, bh + c * 0.1, radius + c * 0.05);
+    ctx.stroke();
   }
   ctx.restore();
 }
@@ -232,6 +234,6 @@ export function markIcon(mark, size = 34) {
     }
   };
   draw();
-  if (document.fonts) document.fonts.load('20px IASymbols').then(draw).catch(() => null);
+  loadMark(mark)?.then(draw);
   return canvas;
 }

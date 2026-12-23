@@ -373,7 +373,7 @@ mark { background: #ffe27a; color: #111; padding: 0 1px; }
 .group-row { display: grid; grid-template-columns: minmax(0, 1fr) 62px auto; gap: 6px; width: 100%; max-width: 560px; }
 .group-row select, .group-row input { padding: 7px 8px; border: 1px solid var(--line); background: var(--panel-2); min-width: 0; }
 .group-info { grid-column: 1 / -1; margin-top: -4px; }
-.map-editor { display: grid; gap: 8px; min-width: 0; }
+.map-editor { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; min-width: 0; }
 .map-editor p { margin: 0; }
 .map-editor p:empty { display: none; }
 .spacer { flex: 1; }
@@ -382,7 +382,7 @@ mark { background: #ffe27a; color: #111; padding: 0 1px; }
 .mark-btn { flex: none; display: grid; justify-items: center; align-content: start; gap: 3px; width: 66px; min-height: 66px; padding: 5px 2px; border: 1px solid var(--line); background: var(--panel-2); cursor: pointer; font-size: .7rem; line-height: 1.15; }
 .mark-btn.on { border-color: var(--red); box-shadow: inset 0 0 0 2px var(--red); }
 .move-ico { font-size: 1.7rem; line-height: 34px; height: 34px; }
-.inline-field { display: inline-flex; align-items: center; gap: 6px; font-size: .88rem; max-width: 100%; }
+.inline-field { display: inline-flex; align-items: center; gap: 6px; font-size: .88rem; max-width: 100%; min-width: 0; }
 .inline-field select, .inline-field input { padding: 6px 8px; border: 1px solid var(--line); background: var(--panel-2); max-width: 100%; min-width: 0; }
 .tool-options:empty { display: none; }
 .canvas-wrap { border: 1px solid var(--line); background: #0d111c; height: 62vh; min-height: 320px; }
