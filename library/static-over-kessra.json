@@ -1,0 +1,737 @@
+{
+ "format": "swia-toolkit",
+ "version": 1,
+ "kind": "campaign",
+ "id": "c-kessra",
+ "title": "Static over Kessra",
+ "author": "Imperial Assault Toolkit",
+ "summary": "A short campaign for the Core Set: three new missions with official side missions between them.",
+ "intro": "Kessra is a small green moon with one thing worth taking: an Imperial signal station that hears every ship on this side of the sector.\n\nThe Alliance fleet passes this way in a week. It must not be heard.",
+ "period": "",
+ "rules": "- Play with the Core Set rules for campaigns. Side missions are drawn from the official side mission deck.\n- This campaign has three new missions and two side missions, so Imperial and Rebel upgrades come quickly.",
+ "playtested": false,
+ "log": [
+  {
+   "id": "s1",
+   "type": "introduction",
+   "label": "Introduction",
+   "threat": 2,
+   "rebel": "Tier 1 items, spend XP",
+   "imperial": "Agenda, spend XP",
+   "mission": "m-kessra-1",
+   "note": ""
+  },
+  {
+   "id": "s2",
+   "type": "side",
+   "label": "Side mission",
+   "threat": 2,
+   "rebel": "Tier 1 items, spend XP",
+   "imperial": "Agenda, spend XP",
+   "mission": "",
+   "note": "Draw any official side mission"
+  },
+  {
+   "id": "s3",
+   "type": "story",
+   "label": "Story mission 1",
+   "threat": 3,
+   "rebel": "Tier 1 items, spend XP",
+   "imperial": "Agenda, spend XP",
+   "mission": "m-kessra-2",
+   "note": ""
+  },
+  {
+   "id": "s4",
+   "type": "side",
+   "label": "Side mission",
+   "threat": 3,
+   "rebel": "Tier 1 and 2 items, spend XP",
+   "imperial": "Agenda, spend XP",
+   "mission": "",
+   "note": "Draw any official side mission"
+  },
+  {
+   "id": "s5",
+   "type": "finale",
+   "label": "Finale",
+   "threat": 4,
+   "rebel": "",
+   "imperial": "",
+   "mission": "m-kessra-3",
+   "note": ""
+  }
+ ],
+ "missions": [
+  {
+   "format": "swia-toolkit",
+   "version": 1,
+   "kind": "mission",
+   "id": "m-kessra-1",
+   "title": "Dead Air",
+   "author": "Imperial Assault Toolkit",
+   "type": "introduction",
+   "summary": "Pull three relay codes out of an Imperial signal station before the lockdown.",
+   "period": "",
+   "notes": "",
+   "playtested": false,
+   "map": {
+    "tiles": [
+     {
+      "t": "core-22",
+      "s": "b",
+      "x": 0,
+      "y": 0,
+      "r": 0
+     },
+     {
+      "t": "core-29",
+      "s": "b",
+      "x": -4,
+      "y": 1,
+      "r": 0
+     },
+     {
+      "t": "core-25",
+      "s": "b",
+      "x": -8,
+      "y": 0,
+      "r": 0
+     },
+     {
+      "t": "core-27",
+      "s": "a",
+      "x": -14,
+      "y": 0,
+      "r": 0
+     },
+     {
+      "t": "core-21",
+      "s": "a",
+      "x": -19,
+      "y": -1,
+      "r": 180
+     },
+     {
+      "t": "core-32",
+      "s": "b",
+      "x": -7,
+      "y": -2,
+      "r": 180
+     },
+     {
+      "t": "core-28",
+      "s": "a",
+      "x": -22,
+      "y": 0,
+      "r": 0
+     },
+     {
+      "t": "core-23",
+      "s": "a",
+      "x": -13,
+      "y": -4,
+      "r": 180
+     }
+    ],
+    "marks": [
+     {
+      "k": "entrance",
+      "x": 3,
+      "y": 1
+     },
+     {
+      "k": "door",
+      "x": -4,
+      "y": 1,
+      "dir": "v"
+     },
+     {
+      "k": "door",
+      "x": -14,
+      "y": 0,
+      "dir": "v"
+     },
+     {
+      "k": "terminal",
+      "x": -22,
+      "y": 1,
+      "c": "blue"
+     },
+     {
+      "k": "terminal",
+      "x": -11,
+      "y": -4,
+      "c": "green"
+     },
+     {
+      "k": "terminal",
+      "x": -6,
+      "y": -2,
+      "c": "yellow"
+     },
+     {
+      "k": "crate",
+      "x": -20,
+      "y": 2
+     },
+     {
+      "k": "crate",
+      "x": 3,
+      "y": 3
+     },
+     {
+      "k": "deploy",
+      "x": -18,
+      "y": -1,
+      "c": "red"
+     },
+     {
+      "k": "deploy",
+      "x": -13,
+      "y": -4,
+      "c": "yellow"
+     },
+     {
+      "k": "label",
+      "x": -21,
+      "y": 0,
+      "text": "Archive"
+     },
+     {
+      "k": "label",
+      "x": -17,
+      "y": 0,
+      "text": "Briefing room"
+     },
+     {
+      "k": "label",
+      "x": -12,
+      "y": -2,
+      "text": "Antenna room"
+     },
+     {
+      "k": "figure",
+      "x": -7,
+      "y": 1,
+      "g": "stormtrooper"
+     },
+     {
+      "k": "figure",
+      "x": -6,
+      "y": 2,
+      "g": "stormtrooper"
+     },
+     {
+      "k": "figure",
+      "x": -10,
+      "y": 1,
+      "g": "stormtrooper"
+     },
+     {
+      "k": "figure",
+      "x": -16,
+      "y": 1,
+      "g": "imperialofficer"
+     },
+     {
+      "k": "figure",
+      "x": -12,
+      "y": -1,
+      "g": "probedroid"
+     }
+    ]
+   },
+   "setup": {
+    "initial": [
+     {
+      "g": "stormtrooper",
+      "n": 1
+     },
+     {
+      "g": "imperialofficer",
+      "n": 1
+     },
+     {
+      "g": "probedroid",
+      "n": 1
+     }
+    ],
+    "reserved": [
+     {
+      "g": "stormtrooper",
+      "n": 1
+     }
+    ],
+    "open": 2,
+    "special": ""
+   },
+   "briefing": {
+    "story": "The Kessra station has been silent to Rebel listeners for nine days. Command thinks the Empire changed its codes, and that three terminals inside still hold the new ones.\n\nYour slicer gets you through the loading bay. After that you are on your own, and the night watch is already awake.",
+    "rules": "- A hero can interact with a terminal to copy its code. Each terminal can be copied once. Turn it around to show it is done.\n- Doors are closed to Rebel figures until a hero interacts with them. Imperial figures pass through freely.\n- The mission ends when all three codes are copied, at the end of Round 6, or when all heroes are wounded."
+   },
+   "events": [
+    {
+     "name": "Intruder alert",
+     "when": "The first time a code is copied",
+     "story": "\"Unauthorised access in sector two. All guards to stations.\"",
+     "rules": "> Deploy the reserved Stormtrooper group to the yellow point.\n> Increase <threat> by the threat level."
+    }
+   ],
+   "endings": [
+    {
+     "id": "e-k1-win",
+     "result": "rebel",
+     "when": "When all three codes are copied",
+     "story": "The last code lands on your datapad with a chime. You are through the loading bay before the sirens finish their first cycle.",
+     "rules": "> Heroes receive 50 credits per hero.",
+     "next": "m-kessra-2"
+    },
+    {
+     "id": "e-k1-loss",
+     "result": "imperial",
+     "when": "At the end of Round 6 or when all heroes are wounded",
+     "story": "Blast doors drop one after another. You get out through a maintenance vent with two codes short and the whole station looking for you.",
+     "rules": "> The Imperial player receives 2 influence.",
+     "next": "m-kessra-2"
+    }
+   ],
+   "rewards": "- Each player receives 1 XP. Heroes receive 100 credits per hero. The Imperial player receives 1 influence.",
+   "created": "2026-12-22T00:00:00.000Z",
+   "updated": "2026-12-22T00:00:00.000Z"
+  },
+  {
+   "format": "swia-toolkit",
+   "version": 1,
+   "kind": "mission",
+   "id": "m-kessra-2",
+   "title": "Signal Fire",
+   "author": "Imperial Assault Toolkit",
+   "type": "story",
+   "summary": "Bring down the jungle relay mast before its guards can call for help.",
+   "period": "",
+   "notes": "",
+   "playtested": false,
+   "map": {
+    "tiles": [
+     {
+      "t": "core-01",
+      "s": "a",
+      "x": 0,
+      "y": 0,
+      "r": 0
+     },
+     {
+      "t": "core-11",
+      "s": "a",
+      "x": -4,
+      "y": 2,
+      "r": 0
+     },
+     {
+      "t": "core-07",
+      "s": "a",
+      "x": -5,
+      "y": -2,
+      "r": 270
+     },
+     {
+      "t": "core-09",
+      "s": "a",
+      "x": 6,
+      "y": 2,
+      "r": 180
+     },
+     {
+      "t": "core-13",
+      "s": "a",
+      "x": -6,
+      "y": 2,
+      "r": 0
+     },
+     {
+      "t": "core-12",
+      "s": "a",
+      "x": 2,
+      "y": 6,
+      "r": 90
+     }
+    ],
+    "marks": [
+     {
+      "k": "entrance",
+      "x": -6,
+      "y": 2
+     },
+     {
+      "k": "token",
+      "x": -3,
+      "y": -1,
+      "c": "blue",
+      "f": "neutral"
+     },
+     {
+      "k": "token",
+      "x": 9,
+      "y": 2,
+      "c": "blue",
+      "f": "neutral"
+     },
+     {
+      "k": "token",
+      "x": 2,
+      "y": 9,
+      "c": "blue",
+      "f": "neutral"
+     },
+     {
+      "k": "crate",
+      "x": 5,
+      "y": 0
+     },
+     {
+      "k": "crate",
+      "x": -5,
+      "y": -2
+     },
+     {
+      "k": "deploy",
+      "x": 6,
+      "y": 5,
+      "c": "red"
+     },
+     {
+      "k": "deploy",
+      "x": 3,
+      "y": 8,
+      "c": "yellow"
+     },
+     {
+      "k": "label",
+      "x": -4,
+      "y": -2,
+      "text": "Spring"
+     },
+     {
+      "k": "label",
+      "x": 7,
+      "y": 4,
+      "text": "Ford"
+     },
+     {
+      "k": "figure",
+      "x": 3,
+      "y": 4,
+      "g": "stormtrooper"
+     },
+     {
+      "k": "figure",
+      "x": 4,
+      "y": 4,
+      "g": "stormtrooper"
+     },
+     {
+      "k": "figure",
+      "x": 4,
+      "y": 5,
+      "g": "stormtrooper"
+     },
+     {
+      "k": "figure",
+      "x": 2,
+      "y": 7,
+      "g": "imperialofficer"
+     },
+     {
+      "k": "figure",
+      "x": 7,
+      "y": 3,
+      "g": "probedroid"
+     }
+    ]
+   },
+   "setup": {
+    "initial": [
+     {
+      "g": "stormtrooper",
+      "n": 1
+     },
+     {
+      "g": "imperialofficer",
+      "n": 1
+     },
+     {
+      "g": "probedroid",
+      "n": 1
+     }
+    ],
+    "reserved": [
+     {
+      "g": "ewebengineer",
+      "n": 1
+     }
+    ],
+    "open": 2,
+    "special": ""
+   },
+   "briefing": {
+    "story": "The codes point to a relay mast in the jungle east of the station. While it stands, every patrol on Kessra can talk to the fleet.\n\nThree power couplings feed it. Cut all of them.",
+    "rules": "- Blue neutral mission tokens are power couplings. A Rebel figure can attack a coupling (Health: 6, Defense: 1 <black>). Discard it when it is destroyed.\n- A hero next to a coupling can spend 2 actions to make it suffer 4 <damage> instead of attacking.\n- The mission ends when all couplings are destroyed, at the end of Round 6, or when all heroes are wounded."
+   },
+   "events": [
+    {
+     "name": "Gun emplacement",
+     "when": "At the end of Round 3",
+     "story": "Something heavy clanks into place across the clearing.",
+     "rules": "> Deploy the reserved E-Web Engineer to the red point. It becomes Focused."
+    }
+   ],
+   "endings": [
+    {
+     "id": "e-k2-win",
+     "result": "rebel",
+     "when": "When all couplings are destroyed",
+     "story": "The mast groans, leans, and takes half the canopy down with it. Your comlink fills with friendly voices.",
+     "rules": "> Heroes receive 100 credits per hero.",
+     "next": "m-kessra-3"
+    },
+    {
+     "id": "e-k2-loss",
+     "result": "imperial",
+     "when": "At the end of Round 6 or when all heroes are wounded",
+     "story": "The mast is still humming as you fall back into the trees. Whatever it was sending has been sent.",
+     "rules": "> The Imperial player receives 2 influence.\n> In the next mission, the threat level is 1 higher.",
+     "next": "m-kessra-3"
+    }
+   ],
+   "rewards": "- Each player receives 1 XP. Heroes receive 100 credits per hero. The Imperial player receives 1 influence.",
+   "created": "2026-12-22T00:00:00.000Z",
+   "updated": "2026-12-22T00:00:00.000Z"
+  },
+  {
+   "format": "swia-toolkit",
+   "version": 1,
+   "kind": "mission",
+   "id": "m-kessra-3",
+   "title": "The Last Word",
+   "author": "Imperial Assault Toolkit",
+   "type": "finale",
+   "summary": "Storm the command level and stop the officer before she signals the fleet.",
+   "period": "",
+   "notes": "",
+   "playtested": false,
+   "map": {
+    "tiles": [
+     {
+      "t": "core-19",
+      "s": "a",
+      "x": 0,
+      "y": 0,
+      "r": 0
+     },
+     {
+      "t": "core-29",
+      "s": "a",
+      "x": -4,
+      "y": 2,
+      "r": 0
+     },
+     {
+      "t": "core-23",
+      "s": "a",
+      "x": -8,
+      "y": 1,
+      "r": 90
+     },
+     {
+      "t": "core-30",
+      "s": "a",
+      "x": 2,
+      "y": 6,
+      "r": 270
+     },
+     {
+      "t": "core-24",
+      "s": "a",
+      "x": -9,
+      "y": -3,
+      "r": 270
+     },
+     {
+      "t": "core-31",
+      "s": "a",
+      "x": -11,
+      "y": -3,
+      "r": 180
+     }
+    ],
+    "marks": [
+     {
+      "k": "entrance",
+      "x": 2,
+      "y": 9
+     },
+     {
+      "k": "door",
+      "x": -7,
+      "y": 1,
+      "dir": "h"
+     },
+     {
+      "k": "door",
+      "x": -4,
+      "y": 2,
+      "dir": "v"
+     },
+     {
+      "k": "terminal",
+      "x": -7,
+      "y": 4,
+      "c": "red"
+     },
+     {
+      "k": "crate",
+      "x": 5,
+      "y": 0
+     },
+     {
+      "k": "crate",
+      "x": -11,
+      "y": -2
+     },
+     {
+      "k": "deploy",
+      "x": 0,
+      "y": 0,
+      "c": "red"
+     },
+     {
+      "k": "deploy",
+      "x": -11,
+      "y": -3,
+      "c": "green"
+     },
+     {
+      "k": "label",
+      "x": 1,
+      "y": 1,
+      "text": "Hangar"
+     },
+     {
+      "k": "label",
+      "x": -7,
+      "y": 3,
+      "text": "Control"
+     },
+     {
+      "k": "label",
+      "x": -7,
+      "y": -2,
+      "text": "Command"
+     },
+     {
+      "k": "figure",
+      "x": -7,
+      "y": -1,
+      "g": "eliteimperialofficer"
+     },
+     {
+      "k": "figure",
+      "x": -6,
+      "y": 2,
+      "g": "elitestormtrooper"
+     },
+     {
+      "k": "figure",
+      "x": -6,
+      "y": 3,
+      "g": "elitestormtrooper"
+     },
+     {
+      "k": "figure",
+      "x": -5,
+      "y": 4,
+      "g": "elitestormtrooper"
+     },
+     {
+      "k": "figure",
+      "x": 1,
+      "y": 3,
+      "g": "stormtrooper"
+     },
+     {
+      "k": "figure",
+      "x": 2,
+      "y": 2,
+      "g": "stormtrooper"
+     },
+     {
+      "k": "figure",
+      "x": 1,
+      "y": 4,
+      "g": "stormtrooper"
+     }
+    ]
+   },
+   "setup": {
+    "initial": [
+     {
+      "g": "eliteimperialofficer",
+      "n": 1
+     },
+     {
+      "g": "elitestormtrooper",
+      "n": 1
+     },
+     {
+      "g": "stormtrooper",
+      "n": 1
+     }
+    ],
+    "reserved": [
+     {
+      "g": "royalguard",
+      "n": 1
+     }
+    ],
+    "open": 2,
+    "special": "The **elite Imperial Officer** is Commander Vash. She has extra Health equal to twice the number of heroes."
+   },
+   "briefing": {
+    "story": "Commander Vash has sealed herself on the command level. She needs time to raise the fleet on a backup channel, and her guards mean to buy it for her.\n\nYou take the hangar stairs two at a time.",
+    "rules": "- The doors are locked. A hero can interact with the red terminal to unlock the door to Command. The door to Control opens when a hero interacts with it.\n- Commander Vash cannot leave Command.\n- The mission ends when Commander Vash is defeated, at the end of Round 7, or when all heroes are wounded.\n- The pit in the Hangar is impassable."
+   },
+   "events": [
+    {
+     "name": "Honour guard",
+     "when": "When the door to Command opens",
+     "story": "\"You are too late,\" Vash says without looking up. Two red-robed figures step out of the shadows beside her.",
+     "rules": "> Deploy the reserved Royal Guard group to the green point.\n> Increase <threat> by twice the threat level and resolve an optional deployment."
+    }
+   ],
+   "endings": [
+    {
+     "id": "e-k3-win",
+     "result": "rebel",
+     "when": "When Commander Vash is defeated",
+     "story": "The backup channel hisses, unanswered. By the time anyone in the fleet wonders about Kessra, the Alliance will be long gone, and so will you.",
+     "rules": "> The Rebel players win the campaign.",
+     "next": ""
+    },
+    {
+     "id": "e-k3-loss",
+     "result": "imperial",
+     "when": "At the end of Round 7 or when all heroes are wounded",
+     "story": "\"Kessra station to fleet. We have guests.\" Above the clouds, something very large begins to turn.",
+     "rules": "> The Imperial player wins the campaign.",
+     "next": ""
+    }
+   ],
+   "rewards": "",
+   "created": "2026-12-22T00:00:00.000Z",
+   "updated": "2026-12-22T00:00:00.000Z"
+  }
+ ],
+ "created": "2026-12-22T00:00:00.000Z",
+ "updated": "2026-12-22T00:00:00.000Z"
+}

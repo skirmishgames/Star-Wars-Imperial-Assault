@@ -10,8 +10,10 @@ A free fan toolkit for Star Wars: Imperial Assault, live at https://swia.skirmis
 - Skirmish tools: map puzzle guides for 47 skirmish maps with tile lists, filtered by box and player count, with search. Tips and tactics for list building and play, and rules reminders.
 - Resources: links to other community projects, such as the Imperial Assault Skirmish Map Project and the Imperial Assault Data Vault.
 - Campaign tools: mission maps for all 138 campaign missions with tile lists, filtered by box and mission type, with search. Tips and tactics for both sides, rules groups often get wrong, and optional house rules.
+- Mission and campaign builder: lay out maps on the official tiles, set deployment, events and endings, chain missions into a campaign log, check the result for mistakes and print it in the style of a campaign guide.
+- Fan library: read, print and copy fan-made missions and campaigns. To add yours, use the Submit page and email the file.
 
-Custom cards save in your browser. Use the backup buttons on the Create tab to move them to another device.
+Custom cards, missions and campaigns save in your browser. Use the backup buttons on the Create tab to move them to another device.
 
 More player aids and campaign tools are planned.
 
@@ -21,6 +23,7 @@ More player aids and campaign tools are planned.
 - Card frames and layout for the creator come from the [Imperial Card Creator Suite](https://boardgamegeek.com/thread/3435842/imperial-card-creator-suite-v213) by [ToTaCe](https://boardgamegeek.com/profile/ToTaCe), who credits IACP, Bolt_Lightening's Republic Assault and template images by Jonathan.
 - Imperial Assault templates shared by TheCrazyEyes on Reddit were used as reference.
 - Rules text from [The Consolidated Star Wars: Imperial Assault Rules](https://boardgamegeek.com/filepage/168240/the-consolidated-star-wars-imperial-assaulttm-rule) (v1.4) by Pasi 'a1bert' Ojala. Original wording from the Rules Reference Guide and FAQ 4.0, (c) Fantasy Flight Games.
+- Map tile art, tile shapes and deployment card data for the builder from [Imperial Assault Data](https://github.com/lvisintini/imperial-assault-data) by Luis Visintini (MIT licence, see THIRD-PARTY.md). The art itself belongs to Fantasy Flight Games and Lucasfilm.
 - Campaign mission map data from [IA Map Builder](https://github.com/zackgomez/iamapbuilder) by Zack Gomez (MIT licence, see THIRD-PARTY.md).
 - Skirmish map layouts from the Skirmish Map Puzzle Guides by Trevor Payton (thereisnotry on the FFG forums), redrawn for this site.
 - Tips and tactics rewritten from community advice on BoardGameGeek, the FFG forums and r/ImperialAssaultTMG. Each guide lists its sources.
@@ -38,5 +41,7 @@ Static site, no build step. Serve it locally with `python3 -m http.server` (canv
 - `tools/build-maps.py <iamapbuilder clone>` rebuilds `js/data/campaign-maps.js`.
 - `tools/build-skirmish.py <Skirmish Maps Puzzle Guides folder>` rebuilds `js/data/skirmish-maps.js` from the guide PDFs.
 - `tools/build-rules.py <folder with pasi.pdf, rrg.pdf, faq.pdf>` rebuilds `js/data/rules.js` and `assets/rules/`.
+- `tools/build-editor-data.py <imperial-assault-data clone>` rebuilds `assets/tiles/` and `js/data/editor.js`.
+- `node tools/mission.js` checks and renders mission files, finds where a tile fits and adds submissions to `library/`.
 - `node tools/stamp.js` versions the CSS and JS links after a change.
 - `node test/smoke.js` runs the Playwright smoke test against a local server.

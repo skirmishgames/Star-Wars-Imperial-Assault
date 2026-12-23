@@ -1,0 +1,17 @@
+[
+ {
+  "slug": "static-over-kessra",
+  "file": "static-over-kessra.json",
+  "kind": "campaign",
+  "title": "Static over Kessra",
+  "author": "Imperial Assault Toolkit",
+  "summary": "A short campaign for the Core Set: three new missions with official side missions between them.",
+  "missions": 3,
+  "playtested": false,
+  "needs": [
+   "Core Set"
+  ],
+  "updated": "2026-12-22T00:00:00.000Z",
+  "thumb": "library/static-over-kessra.webp"
+ }
+]
