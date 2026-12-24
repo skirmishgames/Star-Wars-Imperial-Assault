@@ -1,9 +1,9 @@
 // Lays out a mission the way the campaign guides do, on screen and on paper.
-import { h } from '../ui.js?v=a5c4e425af';
-import { SYMBOLS } from '../markup.js?v=a5c4e425af';
-import { GROUPS } from '../data/editor.js?v=a5c4e425af';
-import { mapCanvas } from './render-map.js?v=a5c4e425af';
-import { MISSION_TYPES, tileList, productsNeeded, eventSummary, groupName, bounds } from './model.js?v=a5c4e425af';
+import { h } from '../ui.js?v=c825ec9277';
+import { SYMBOLS } from '../markup.js?v=c825ec9277';
+import { GROUPS } from '../data/editor.js?v=c825ec9277';
+import { mapCanvas } from './render-map.js?v=c825ec9277';
+import { MISSION_TYPES, tileList, productsNeeded, eventSummary, groupName, bounds } from './model.js?v=c825ec9277';
 
 export const typeName = (t) => (MISSION_TYPES.find((x) => x[0] === t) || [, 'Mission'])[1];
 const DICE = { red: '#c62f36', blue: '#2f6fc4', green: '#2f9150', yellow: '#e2b020', black: '#141414', white: '#f4f4f4' };

@@ -1,8 +1,8 @@
 // The map tab of the mission editor: place tiles and tokens on a grid.
-import { h, toast } from '../ui.js?v=a5c4e425af';
-import { TILES, GROUPS, LAYOUTS } from '../data/editor.js?v=a5c4e425af';
-import { MARKS, COLOURS, FACTIONS, BOX_NAMES, tileShape, tileCells, floorCells, markSize, bounds, groupName, badJoins } from './model.js?v=a5c4e425af';
-import { drawMap, loadMapArt, markIcon } from './render-map.js?v=a5c4e425af';
+import { h, toast } from '../ui.js?v=c825ec9277';
+import { TILES, GROUPS, LAYOUTS } from '../data/editor.js?v=c825ec9277';
+import { MARKS, COLOURS, FACTIONS, BOX_NAMES, tileShape, tileCells, floorCells, markSize, bounds, groupName, badJoins } from './model.js?v=c825ec9277';
+import { drawMap, loadMapArt, markIcon } from './render-map.js?v=c825ec9277';
 
 const PALETTE = ['entrance', 'deploy', 'door', 'figure', 'token', 'terminal', 'crate', 'wall', 'zone', 'label'];
 let lastBox = 'core';

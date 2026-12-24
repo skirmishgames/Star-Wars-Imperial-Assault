@@ -1,7 +1,7 @@
 // Rules reference: Pasi's consolidated rules with source tags, the original RRG wording on request,
 // search, source filters and an index.
-import { h } from './ui.js?v=a5c4e425af';
-import { settings } from './store.js?v=a5c4e425af';
+import { h } from './ui.js?v=c825ec9277';
+import { settings } from './store.js?v=c825ec9277';
 
 export const SOURCES = [
   ['rrg', 'RRG', 'Rules Reference Guide', 'Matches the wording of the Rules Reference Guide.'],
@@ -17,7 +17,7 @@ const state = { q: '', only: new Set(), plain: !!settings.get().rulesPlain };
 
 async function load() {
   if (!DATA) {
-    DATA = (await import('./data/rules.js?v=a5c4e425af')).RULES;
+    DATA = (await import('./data/rules.js?v=c825ec9277')).RULES;
     const strip = (s) => (s || '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').toLowerCase();
     index = [];
     for (const sec of DATA.sections) {
@@ -89,10 +89,30 @@ function highlight(root, terms) {
   }
 }
 
+// The data file is large, so say that it is loading, and say so if it fails.
 export async function rulesView(app, target) {
   const existing = document.getElementById('rules-root');
   if (existing && DATA) { jump(target); return; }
-  const data = await load();
+  const stillHere = () => /^#rules(\/|$)/.test(location.hash);
+  if (!DATA) app.replaceChildren(h('p', { class: 'empty', role: 'status' }, 'Loading the rules.'));
+  try {
+    const data = await load();
+    if (stillHere()) build(app, target, data);
+  } catch (err) {
+    console.error(err);
+    if (stillHere()) app.replaceChildren(loadError(err));
+  }
+}
+
+function loadError(err) {
+  return h('section', { class: 'panel' },
+    h('h1', {}, 'The rules did not load'),
+    h('p', {}, 'Check your connection, then reload the page. If it still fails, send the line below to skirmishgames.app@gmail.com.'),
+    h('p', { class: 'muted small' }, String((err && err.message) || err)),
+    h('button', { type: 'button', class: 'btn', onclick: () => location.reload() }, 'Reload'));
+}
+
+function build(app, target, data) {
   const body = h('div', { class: 'rules-body' });
   const toc = h('nav', { class: 'rules-toc', 'aria-label': 'Rules contents' });
   const count = h('span', { class: 'muted small' });

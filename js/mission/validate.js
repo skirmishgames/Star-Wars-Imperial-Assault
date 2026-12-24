@@ -1,6 +1,6 @@
 // Checks a mission or campaign. Errors stop it going into the library; warnings are worth a look.
-import { TILES, GROUPS } from '../data/editor.js?v=a5c4e425af';
-import { floorCells, markSize, MARKS, BOX_NAMES, groupName, tileShape, badJoins } from './model.js?v=a5c4e425af';
+import { TILES, GROUPS } from '../data/editor.js?v=c825ec9277';
+import { floorCells, markSize, MARKS, BOX_NAMES, groupName, tileShape, badJoins } from './model.js?v=c825ec9277';
 
 export function validateMission(m) {
   const errors = [];

@@ -1,11 +1,11 @@
 // Campaign section: a hub page plus campaign tools. First tool: mission maps.
-import { h } from './ui.js?v=a5c4e425af';
-import { mapDataUrl } from './maprender.js?v=a5c4e425af';
-import { mapListView, mapDetailView, toolCard } from './maps-view.js?v=a5c4e425af';
-import { createView, missionView, campaignEditorView, libraryView, submitView } from './mission/views.js?v=a5c4e425af';
-import { mapCanvas } from './mission/render-map.js?v=a5c4e425af';
-import { LAYOUTS } from './data/editor.js?v=a5c4e425af';
-import { guidesView, guidesFor, tipCount, factionArt } from './guides-view.js?v=a5c4e425af';
+import { h } from './ui.js?v=c825ec9277';
+import { mapDataUrl } from './maprender.js?v=c825ec9277';
+import { mapListView, mapDetailView, toolCard } from './maps-view.js?v=c825ec9277';
+import { createView, missionView, campaignEditorView, libraryView, submitView } from './mission/views.js?v=c825ec9277';
+import { mapCanvas } from './mission/render-map.js?v=c825ec9277';
+import { LAYOUTS } from './data/editor.js?v=c825ec9277';
+import { guidesView, guidesFor, tipCount, factionArt } from './guides-view.js?v=c825ec9277';
 
 const GROUPS = [
   ['story', 'Story'], ['forced', 'Forced'], ['red', 'Red side'], ['green', 'Green side'], ['grey', 'Grey side'],
@@ -14,7 +14,7 @@ const GROUPS = [
 
 let MAPS = null;
 async function load() {
-  if (!MAPS) MAPS = (await import('./data/campaign-maps.js?v=a5c4e425af')).MAPS;
+  if (!MAPS) MAPS = (await import('./data/campaign-maps.js?v=c825ec9277')).MAPS;
   return MAPS;
 }
 
